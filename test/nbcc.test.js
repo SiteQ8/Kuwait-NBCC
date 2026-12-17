@@ -2537,13 +2537,6 @@ test('cli filters the catalog by function and phase', () => {
 
 /* ------------------------------------------------------------------- film */
 
-function filmData() {
-  const site = buildSite();
-  const m = site.match(/const FILM = (\{[\s\S]*?\});\n/);
-  assert.ok(m, 'the page must carry the film data');
-  return { site, film: JSON.parse(m[1]) };
-}
-
 function parseVtt(text) {
   const sec = (x) => { const [h, m, s] = x.split(':'); return Number(h) * 3600 + Number(m) * 60 + Number(s); };
   return text.replace(/\r/g, '').split(/\n\n+/).slice(1).filter((b) => b.trim()).map((b) => {
@@ -2563,7 +2556,7 @@ test('the film ships with its poster, its subtitles and both encodes', () => {
     const mb = statSync(resolve(root, 'docs/film', f)).size / 1048576;
     assert.ok(mb < 16, `docs/film/${f} is ${mb.toFixed(1)} MB`);
   }
-  const { site } = filmData();
+  const site = buildSite();
   for (const f of ['film/film-av1.mp4', 'film/film-720.mp4', 'film/poster.jpg', 'film/film.en.vtt']) {
     assert.ok(site.includes(f), `the page never points at ${f}`);
   }
@@ -2572,29 +2565,28 @@ test('the film ships with its poster, its subtitles and both encodes', () => {
   assert.ok(!precacheList().some((f) => f.startsWith('film/')), 'the film must not be kept for use offline');
 });
 
-test('the subtitles say what the page prints, at the same times', () => {
-  const { film } = filmData();
-  const vtt = parseVtt(readFileSync(resolve(root, 'docs/film/film.en.vtt'), 'utf8'));
-  assert.equal(vtt.length, film.cues.length);
-  film.cues.forEach((c, i) => {
-    assert.equal(vtt[i].id, c.id);
-    assert.ok(Math.abs(vtt[i].start - c.start) < 0.01 && Math.abs(vtt[i].end - c.end) < 0.01, `${c.id} is out of time`);
-    assert.deepEqual(vtt[i].text, c.en, `${c.id} reads differently in the track`);
-    assert.ok(c.end > c.start && c.end <= film.total, `${c.id} runs past the end of the film`);
-  });
+test('the film opens the page, with nothing laid over it', () => {
+  // The owner placed the film where the cover photograph was, asked for no
+  // device in the masthead, and for no text or sources under the film.
+  const site = buildSite();
+  const hero = site.slice(site.indexOf('<section class="hero">'), site.indexOf('</section>', site.indexOf('<section class="hero">')));
+  assert.ok(/^<section class="hero">\s*<figure class="film" id="film">\s*<video/.test(hero),
+    'the film must be the first thing in the title page');
+  assert.ok(!hero.includes('class="seal"'), 'the masthead carries no device');
+  assert.ok(!hero.includes('<img'), 'there is no cover photograph beside the film');
+  assert.ok(!hero.includes('<details'), 'the film carries no text or sources beneath it');
+  assert.ok(!/\.hero \.sheet\{[^}]*margin-top:calc\(-/.test(site), 'nothing is laid over the foot of the film');
 });
 
-test('the film text is plain Arabic and plain English', () => {
-  const { film } = filmData();
-  const ar = film.cues.flatMap((c) => c.ar).concat(film.sources.map((s) => s.ar));
-  const en = film.cues.flatMap((c) => c.en).concat(film.sources.map((s) => s.en));
-  for (const line of ar) {
-    assert.ok(!/[\u064B-\u0652\u0640]/.test(line), `diacritics or tatweel in: ${line}`);
-    // A regional word on screen reads as odd; the lamps of the story are الفوانيس.
-    assert.ok(!line.includes('الكاز'), `a regional word in: ${line}`);
+test('the English subtitles stay inside the film and in plain English', () => {
+  const vtt = parseVtt(readFileSync(resolve(root, 'docs/film/film.en.vtt'), 'utf8'));
+  assert.ok(vtt.length >= 10, 'the track has lost its cues');
+  let last = 0;
+  for (const c of vtt) {
+    assert.ok(c.start >= last && c.end > c.start && c.end <= 94.02, `${c.id} is out of order or out of the film`);
+    last = c.end;
+    for (const line of c.text) assert.ok(!/[\u2013\u2014]/.test(line), `a long dash in: ${line}`);
   }
-  for (const line of en.concat(ar)) assert.ok(!/[\u2013\u2014]/.test(line), `a long dash in: ${line}`);
-  for (const s of film.sources) if (s.url) assert.ok(s.url.startsWith('https://'), s.url);
 });
 
 test('the service worker leaves the film to the network', () => {

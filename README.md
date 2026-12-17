@@ -1,4 +1,4 @@
-<img src="assets/logo.svg" width="96" alt="Kuwait NBCC mark, a gate of the old town wall of Kuwait">
+<a href="https://knbcc.3li.info/#film"><img src="docs/film/poster.jpg" width="100%" alt="Kerosene lanterns along the half built town wall of Kuwait at night in 1920, the opening of the short film that opens the workbench"></a>
 
 # Kuwait NBCC Toolkit
 
@@ -8,15 +8,13 @@ An open toolkit for the cybersecurity baseline that Kuwait made mandatory in 202
 
 **[Open the workbench at knbcc.3li.info](https://knbcc.3li.info/)** · no account, no upload, and it installs as an app that opens offline.
 
+**[Watch the short film](https://knbcc.3li.info/#film)** that opens the workbench, from the 1920 town wall to the national controls, 1 minute 34 seconds.
+
 ```bash
 npx github:SiteQ8/Kuwait-NBCC deadline
 npx github:SiteQ8/Kuwait-NBCC init
 npx github:SiteQ8/Kuwait-NBCC assess nbcc-assessment.json
 ```
-
-<a href="https://knbcc.3li.info/#film"><img src="docs/film/poster.jpg" width="100%" alt="Kerosene lanterns along the half built town wall of Kuwait at night in 1920, the opening of the short film on the workbench"></a>
-
-**[From the 1920 wall to the national controls](https://knbcc.3li.info/#film)**, a short film of 1 minute 34 seconds. In the summer of 1920 the people of Kuwait built a new town wall in about two months, each quarter building the stretch that faced its homes, working through the nights of Ramadan by lantern light. The film follows that story, as the sources record it, to the national controls of 2026. The words on screen are Arabic with English subtitles, the sound is effects only, and every statement is sourced beneath the player.
 
 ---
 

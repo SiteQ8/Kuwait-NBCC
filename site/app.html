@@ -34,9 +34,7 @@
      on white, its text and its marks take a deeper shade of the same hue. */
   --ink:#000000; --ink-2:#1A1F2B; --ink-3:#2C3445;
   --paper:#FFFFFF; --paper-2:#F4F6FA; --paper-3:#E8ECF3;
-  /* The plaster of the gate in the cover, shown while the photograph loads. */
-  --plaster:#D8C29E;
-  /* The night the film opens on, shown behind the player until it loads. */
+  /* The night the film opens on, behind the player and around it on a wide screen. */
   --film:#0B1220;
   --line:#DDE2EB; --line-2:#B9C2D1;
   --rule:#E7EBF2; --rule-2:#C5CDDA;
@@ -180,22 +178,21 @@ body.working .hero{display:none}
 .hero{background:var(--paper); color:var(--ink); padding:0 0 var(--s-9); position:relative;
   border-bottom:1px solid var(--rule)}
 .hero .wrap{display:flex; flex-direction:column}
-/* The cover is a gate of the kind the old town wall kept, the building the
- * mark is drawn from. It is the one photograph in the instrument, it carries
- * no text, and the title page is laid over its foot like a sheet on a desk. */
-.cover{margin:0; height:clamp(200px,34vw,440px); background:var(--plaster); overflow:hidden}
-.cover img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 62%}
-.hero .sheet{position:relative; background:var(--paper); margin-top:calc(-1 * var(--s-12));
-  padding-top:var(--s-10); border-radius:var(--r) var(--r) 0 0}
+/* The page opens on the film, where a cover photograph would sit: the whole
+ * picture at its own 2.39 to 1, edge to edge up to the width of the page and
+ * centred on the night it opens on beyond that, with nothing laid over it.
+ * Nothing is fetched until it is asked to play. */
+.film{margin:0; background:var(--film)}
+.film video{display:block; width:100%; max-width:var(--maxw); height:auto; aspect-ratio:1920/804;
+  margin:0 auto; background:var(--film)}
+.hero .sheet{padding-top:var(--s-10)}
 /* A national instrument names itself the way a state publication does: the
- * device, then the title in Arabic, which is the language of the State, then
- * the English, then the citation and the national flag, centred, closing on
- * the double rule that official printing has used for two centuries. The
- * device is this toolkit's own mark, never an emblem of the State, because the
- * page is a readiness aid; the flag says whose law the page is about. */
+ * title in Arabic, which is the language of the State, then the English, then
+ * the citation and the national flag, centred, closing on the double rule that
+ * official printing has used for two centuries. The flag says whose law the
+ * page is about; the page itself is a readiness aid. */
 .masthead{text-align:center; padding:var(--s-4) 0 0; margin-bottom:var(--s-9);
   border-bottom:3px double var(--ink)}
-.masthead .seal{display:block; width:96px; height:64px; margin:0 auto var(--s-6)}
 .masthead h1{font-family:var(--naskh); font-weight:700; font-size:clamp(1.6rem,3.4vw,2.5rem);
   line-height:1.5; margin:0 auto; max-width:26ch; color:var(--ink); letter-spacing:normal;
   direction:rtl}
@@ -221,38 +218,6 @@ body.working .hero{display:none}
   .front dt{padding-bottom:0; border-bottom:0}
   .front dd{padding-top:var(--s-1)}}
 .hero .note{margin:var(--s-7) 0 0; color:var(--slate); font-size:var(--t-md); max-width:62ch}
-
-/* The film, as a plate under the title page: a line saying what it is and how
- * long it runs, the heading, the picture at its own 2.39 to 1, and below it the
- * words on screen with their sources, for a reader who would rather read than
- * watch. Nothing is fetched until it is asked to play. */
-.film{margin:var(--s-11) 0 0; padding-top:var(--s-9); border-top:1px solid var(--rule);
-  scroll-margin-top:var(--s-6)}
-.film-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
-  gap:var(--s-5) var(--s-10); margin-bottom:var(--s-7)}
-.film-k{display:flex; align-items:baseline; gap:var(--s-5); margin:0 0 var(--s-3);
-  color:var(--gold-ink); font-size:var(--t-sm); font-weight:500}
-.film-k .dur{font-family:var(--mono); font-variant-numeric:tabular-nums; color:var(--slate);
-  direction:ltr; unicode-bidi:isolate}
-.film-head h2{font-family:var(--display); font-weight:600}
-html[lang=ar] .film-head h2{font-family:var(--naskh); font-weight:700; letter-spacing:normal; line-height:1.45}
-.film-p{margin:0; color:var(--slate); font-size:var(--t-md); max-width:54ch}
-.film-frame{margin:0; background:var(--film); border-radius:var(--r); overflow:hidden; aspect-ratio:1920/804}
-.film-frame video{display:block; width:100%; height:100%; background:var(--film)}
-.film-text{margin-top:var(--s-6); border-bottom:1px solid var(--rule)}
-.film-text > summary{cursor:pointer; padding:var(--s-5) 0; color:var(--ink-2); font-size:var(--t-md); font-weight:500}
-.film-text > summary:focus-visible{outline:2px solid var(--focus); outline-offset:3px}
-.film-cues{list-style:none; margin:var(--s-3) 0 var(--s-8); padding:0; display:grid; gap:var(--s-5); max-width:74ch}
-.film-cues li{display:grid; grid-template-columns:3rem minmax(0,1fr); gap:var(--s-6)}
-.film-cues time{font-family:var(--mono); font-size:var(--t-sm); color:var(--slate-2);
-  font-variant-numeric:tabular-nums; padding-top:var(--s-1); direction:ltr; text-align:start}
-.film-cues p{margin:0}
-.film-cues .k{display:block; color:var(--gold-ink); font-size:var(--t-sm); font-weight:500}
-.film-note{margin:0 0 var(--s-7); color:var(--slate); font-size:var(--t-sm); max-width:74ch}
-.film-src-h{margin:0 0 var(--s-4); font-size:var(--t-md); font-weight:600}
-.film-src{margin:0 0 var(--s-8); padding-inline-start:var(--s-8); color:var(--slate); font-size:var(--t-sm); max-width:84ch}
-.film-src li{margin:var(--s-1) 0}
-.film-src a{display:inline-block; padding-block:var(--s-2)}
 
 /* ---------- panels ---------- */
 .panel{display:none; padding:var(--s-10) 0 var(--s-12)}
@@ -616,13 +581,8 @@ footer :focus-visible{outline-color:var(--gold)}
   .hero{padding-bottom:var(--s-8)}
   .hero .kick .issue{display:none}
   .masthead{margin-bottom:var(--s-8)}
-  .masthead .seal{width:78px; height:52px; margin-bottom:var(--s-5)}
   .masthead .flag{width:40px; height:20px; margin-bottom:var(--s-7)}
-  .hero .sheet{margin-top:calc(-1 * var(--s-10)); padding-top:var(--s-8)}
-  .film{margin-top:var(--s-10)}
-  .film-head{display:block}
-  .film-p{margin-top:var(--s-4)}
-  .film-cues li{grid-template-columns:2.6rem minmax(0,1fr); gap:var(--s-5)}
+  .hero .sheet{padding-top:var(--s-8)}
   .ctl > summary{grid-template-columns:auto minmax(0,1fr); row-gap:var(--s-2)}
   .ctl > summary .kn{grid-column:2}
   .check{grid-template-columns:2.2rem minmax(0,1fr)}
@@ -697,16 +657,15 @@ footer :focus-visible{outline-color:var(--gold)}
 </header>
 
 <section class="hero">
-  <figure class="cover" aria-hidden="true">
-    <picture>
-      <source type="image/avif" srcset="img/gate-1360.avif 1360w, img/gate-2720.avif 2720w" sizes="100vw">
-      <img src="img/gate-1360.jpg" srcset="img/gate-1360.jpg 1360w, img/gate-2720.jpg 2720w" sizes="100vw"
-        width="2720" height="1536" alt="" fetchpriority="high" decoding="async">
-    </picture>
+  <figure class="film" id="film">
+    <video id="filmVideo" controls playsinline preload="none" poster="film/poster.jpg" width="1920" height="804">
+      <source src="film/film-av1.mp4" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
+      <source src="film/film-720.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
+      <track kind="subtitles" srclang="en" label="English" src="film/film.en.vtt">
+    </video>
   </figure>
   <div class="wrap sheet">
     <div class="masthead">
-      <svg class="seal" viewBox="__VIEWBOX__" aria-hidden="true"><path class="gate-walls" d="__GATE__"/><path class="gate-door" d="__DOOR__"/></svg>
       <h1 id="heroTitle"></h1>
       <p class="alt" id="heroTitleAlt"></p>
       <p class="cite" id="heroCite"></p>
@@ -714,33 +673,6 @@ footer :focus-visible{outline-color:var(--gold)}
     </div>
     <dl class="front" id="frontMatter"></dl>
     <p class="note" id="heroLede"></p>
-
-    <figure class="film" id="film" aria-labelledby="filmH">
-      <div class="film-head">
-        <div>
-          <p class="film-k"><span id="filmK"></span><span class="dur" id="filmDur"></span></p>
-          <h2 id="filmH"></h2>
-        </div>
-        <p class="film-p" id="filmP"></p>
-      </div>
-      <div class="film-frame">
-        <video id="filmVideo" controls playsinline preload="none" poster="film/poster.jpg"
-          width="1920" height="804" aria-labelledby="filmH" aria-describedby="filmP">
-          <source src="film/film-av1.mp4" type='video/mp4; codecs="av01.0.08M.10, mp4a.40.2"'>
-          <source src="film/film-720.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>
-          <track kind="subtitles" srclang="en" label="English" src="film/film.en.vtt">
-        </video>
-      </div>
-      <figcaption>
-        <details class="film-text">
-          <summary id="filmT"></summary>
-          <ol class="film-cues" id="filmCues"></ol>
-          <p class="film-note" id="filmNote"></p>
-          <p class="film-src-h" id="filmSrcH"></p>
-          <ol class="film-src" id="filmSrc"></ol>
-        </details>
-      </figcaption>
-    </figure>
   </div>
 </section>
 
@@ -1129,11 +1061,7 @@ const STR = {
     heroLede:'Every control below carries its official text. Answer the checks and the tool scores readiness, drafts the paperwork and plans the work. Nothing you type leaves this browser.',
     mastCite:(d,a)=>`Annex (1) to ${d}, issued by the ${a}`,
     flagLabel:'Flag of the State of Kuwait',
-    filmK:'Short film', filmH:'From the 1920 wall to the national controls',
-    filmP:'How the people of Kuwait built their town wall in 1920, as the sources record it, then the steps that led to the national cybersecurity controls.',
-    filmT:'Words on screen, and their sources',
-    filmNote:'The film has no narration and no music, only sound effects. The scenes of 1920 are illustrative, not archive footage. The words on screen are in Arabic, with English subtitles in the player.',
-    filmSrcH:'Sources',
+    filmLabel:'Short film, from the 1920 wall to the national controls, 1 minute 34 seconds',
     fStatus:'Status', frontStatus:'Readiness aid. Not an official instrument and carries no standing with the NCSC.',
     fInstrument:'Instrument', fPublished:'Published', fAuthority:'Issuing authority',
     fApplies:'Applies to', fDue:'Compliance due', fScope:'Scope', fText:'Authoritative text',
@@ -1248,11 +1176,7 @@ const STR = {
     heroLede:'كل ضابط أدناه يحمل نصه الرسمي، فأجب عن بنود التحقق لتقيس الأداة جاهزيتك وتصوغ الأوراق وترتب العمل، ولا يغادر ما تكتبه هذا المتصفح.',
     mastCite:(d,a)=>`الملحق الأول من ${d}، الصادر عن ${a}`,
     flagLabel:'علم دولة الكويت',
-    filmK:'فيلم قصير', filmH:'من سور 1920 إلى الضوابط الوطنية',
-    filmP:'كيف بنى أهل الكويت سور مدينتهم عام 1920 كما تذكره المصادر، ثم المحطات التي قادت إلى الضوابط الوطنية للأمن السيبراني.',
-    filmT:'نص الفيلم ومصادره',
-    filmNote:'لا يتضمن الفيلم تعليقا صوتيا ولا موسيقى، بل مؤثرات صوتية فحسب، ومشاهد عام 1920 تعبيرية وليست لقطات أرشيفية، ويمكن إظهار الترجمة الإنجليزية من قائمة الترجمة في المشغل.',
-    filmSrcH:'المصادر',
+    filmLabel:'فيلم قصير من سور 1920 إلى الضوابط الوطنية، مدته دقيقة و34 ثانية',
     fStatus:'الصفة', frontStatus:'أداة للاستعداد، وليست وثيقة رسمية ولا صفة لها لدى المركز الوطني للأمن السيبراني.',
     fInstrument:'المرجع', fPublished:'النشر', fAuthority:'الجهة المصدرة',
     fApplies:'نطاق السريان', fDue:'موعد الامتثال', fScope:'الحجم', fText:'النص المعتمد',
@@ -1523,39 +1447,13 @@ function fmtDate(iso){
     { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
-/* The film's words, timed to the cut. The English lines are the subtitle track
- * in film/film.en.vtt and the Arabic lines are what the cards on screen say; a
- * test holds the two files to each other, so neither can drift. */
-const FILM = {"total":94.0,"cues":[{"id":"A","start":8.2,"end":12.7,"k":true,"ar":["الكويت، صيف 1920","كان السور القديم قد ضعف وكثرت ثغراته"],"en":["Kuwait, summer 1920","The old town wall had weakened and was full of gaps."]},{"id":"B","start":13.8,"end":18.5,"k":false,"ar":["بعد معركة حمض، أمر الشيخ سالم المبارك الصباح ببناء سور جديد يحمي المدينة"],"en":["After the Battle of Hamdh, Sheikh Salem Al-Mubarak Al-Sabah","ordered a new wall to protect the town."]},{"id":"C","start":19.5,"end":24.1,"k":false,"ar":["فشارك في بنائه معظم أهل الكويت صغارا وكبارا، وبنى أهل كل حي الجزء المقابل لحيهم"],"en":["Most of the people of Kuwait, young and old, helped build it,","each quarter building the stretch that faced its homes."]},{"id":"D","start":25.2,"end":30.3,"k":false,"ar":["وكان ذلك في شهر رمضان، فكانوا يفطرون ثم يعملون طوال الليل على ضوء الفوانيس"],"en":["It was Ramadan, so they broke their fast","and then worked through the night by lantern light."]},{"id":"E","start":31.2,"end":35.7,"k":false,"ar":["واكتمل بناؤه في نحو شهرين بتبرعات أهل الكويت","وكانت بواباته تفتح بعد صلاة الفجر وتغلق بعد صلاة المغرب"],"en":["It was finished in about two months, paid for by the people of Kuwait.","Its gates opened after the dawn prayer and closed after the sunset prayer."]},{"id":"F","start":36.22,"end":40.02,"k":true,"ar":["مطلع التسعينيات","كانت الكويت من أوائل دول الخليج التي دخلتها شبكة الإنترنت"],"en":["Early 1990s","Kuwait was among the first Gulf states to connect to the internet."]},{"id":"G","start":40.62,"end":45.02,"k":true,"ar":["2014 و2015","صدور قانون المعاملات الإلكترونية ثم قانون مكافحة جرائم تقنية المعلومات"],"en":["2014 and 2015","The Electronic Transactions Law, then the Law on Combating Information Technology Crimes."]},{"id":"H","start":45.62,"end":49.42,"k":true,"ar":["2017","إطلاق أول استراتيجية وطنية للأمن السيبراني"],"en":["2017","Kuwait launches its first national cybersecurity strategy."]},{"id":"I","start":50.02,"end":53.82,"k":true,"ar":["2022","إنشاء المركز الوطني للأمن السيبراني"],"en":["2022","The National Cyber Security Center is established."]},{"id":"J","start":54.62,"end":59.22,"k":true,"ar":["2026","صدور الضوابط الوطنية الأساسية للأمن السيبراني","حد أدنى موحد للجهات المشمولة"],"en":["2026","The National Basic Cybersecurity Controls are issued,","one common minimum for every entity in scope."]},{"id":"K","start":64.88,"end":69.38,"k":false,"ar":["وكما بنى أهل كل حي الجزء المقابل لحيهم، تبني كل جهة اليوم جزءها من السور"],"en":["As each quarter once built the stretch that faced its homes,","each entity today builds its own part of the wall."]},{"id":"L","start":70.18,"end":75.28,"k":false,"ar":["وتحرسه كفاءات كويتية ليلا ونهارا"],"en":["Kuwaiti talent guards it, night and day."]},{"id":"M","start":76.98,"end":81.56,"k":true,"ar":["موعد الامتثال الكامل","5 أكتوبر 2027"],"en":["Full compliance is due","5 October 2027"]},{"id":"N","start":83.06,"end":87.66,"k":false,"ar":["سور واحد نبنيه معا"],"en":["One wall, built together."]},{"id":"Z","start":88.8,"end":94.0,"k":true,"ar":["الضوابط الوطنية الأساسية للأمن السيبراني","أداة مفتوحة المصدر للاستعداد للضوابط وليست وثيقة رسمية، والمشاهد التاريخية في الفيلم تعبيرية"],"en":["Kuwait National Basic Cybersecurity Controls","An open source readiness tool, not an official document. The historical scenes are illustrative."]}],"sources":[{"url":"https://www.aljarida.com/articles/1470296989317875700","en":"Al-Jarida, Kuwait's third wall, a witness to the solidarity of its people, 4 August 2016","ar":"الجريدة، سور الكويت الثالث شاهد على تعاضد أبناء الكويت، 4 أغسطس 2016"},{"url":"https://www.zawya.com/en/business/today-in-kuwait-history-slm4hy9y","en":"KUNA, Today in Kuwait history, 14 June, as published by Zawya","ar":"كونا، اليوم في تاريخ الكويت، 14 يونيو، كما نشرها موقع زاوية"},{"url":"https://kuwaittimes.com/historic-monument-solidarity","en":"Kuwait Times and KUNA, The Third Wall, a historic monument of solidarity","ar":"كويت تايمز نقلا عن كونا، السور الثالث معلم تاريخي للتضامن"},{"url":"https://kuwaittimes.com/ramadan-a-month-packed-with-kuwaiti-historical-events","en":"Kuwait Times and KUNA, Ramadan, a month packed with Kuwaiti historical events","ar":"كويت تايمز نقلا عن كونا، رمضان شهر حافل بالأحداث في تاريخ الكويت"},{"url":"https://ar.wikipedia.org/wiki/%D8%B3%D9%88%D8%B1_%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA","en":"Arabic Wikipedia, Kuwait wall","ar":"ويكيبيديا العربية، سور الكويت"},{"url":"https://oxfordbusinessgroup.com/reports/kuwait/2014-report/economy/expanding-fibre-optic-networks-are-expected-to-help-the-sector-meet-demand-for-sophisticated-services","en":"Oxford Business Group, The Report: Kuwait 2014, on internet services from 1991","ar":"أكسفورد بزنس جروب، تقرير الكويت 2014، عن خدمات الإنترنت منذ عام 1991"},{"url":"https://pp.moj.gov.kw/ar/LawsPP/ElectronicTransactionLaw.pdf","en":"Ministry of Justice, Law No. 20 of 2014 on Electronic Transactions","ar":"وزارة العدل، القانون رقم 20 لسنة 2014 في شأن المعاملات الإلكترونية"},{"url":"https://e.gov.kw/sites/kgoenglish/Pages/Business/InfoSubPages/LawsAndRegulations.aspx","en":"Kuwait Government Online, Law No. 63 of 2015 on Combating Information Technology Crimes","ar":"بوابة الكويت الرسمية، القانون رقم 63 لسنة 2015 في شأن مكافحة جرائم تقنية المعلومات"},{"url":"https://www.coe.int/en/web/octopus/-/kuwait","en":"Council of Europe, Octopus country profile for Kuwait, on the first national cybersecurity strategy of 2017","ar":"مجلس أوروبا، ملف الكويت في منصة أوكتوبس، عن أول استراتيجية وطنية للأمن السيبراني عام 2017"},{"url":"https://kuwaittimes.com/cyber-security-center-to-ensure-secure-cyber-space-official","en":"Kuwait Times, on the National Cyber Security Center established by Decree No. 37 of 2022","ar":"كويت تايمز، عن المركز الوطني للأمن السيبراني المنشأ بالمرسوم رقم 37 لسنة 2022"},{"url":"","en":"Decision No. 2 of 2026, Kuwait Al Youm issue 1785, 5 April 2026, and its Article 7 on the eighteen month window","ar":"القرار رقم 2 لسنة 2026، جريدة الكويت اليوم، العدد 1785، 5 أبريل 2026، ومادته السابعة في مهلة الثمانية عشر شهرا"}]};
-
-function filmClock(sec){
-  return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
-}
-
 function renderFilm(){
-  const ar = lang === 'ar';
-  for (const k of ['filmK', 'filmH', 'filmP', 'filmT', 'filmNote', 'filmSrcH']) {
-    document.getElementById(k).textContent = t(k);
-  }
-  const dur = document.getElementById('filmDur');
-  dur.textContent = filmClock(FILM.total);
-  document.getElementById('filmCues').innerHTML = FILM.cues.map((c) => {
-    const lines = ar ? c.ar : c.en;
-    const head = c.k ? `<span class="k">${esc(lines[0])}</span>` : '';
-    // Subtitle lines break where the screen does; read as text they join up,
-    // and two Arabic statements on one card take a comma between them.
-    const body = (c.k ? lines.slice(1) : lines).join(ar ? '\u060C ' : ' ');
-    return `<li><time datetime="PT${Math.floor(c.start)}S">${filmClock(c.start)}</time><p>${head}${esc(body)}</p></li>`;
-  }).join('');
-  document.getElementById('filmSrc').innerHTML = FILM.sources.map((s) => {
-    const label = esc(ar ? s.ar : s.en);
-    return `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${label}</a>` : label}</li>`;
-  }).join('');
+  const video = document.getElementById('filmVideo');
+  video.setAttribute('aria-label', t('filmLabel'));
   // The words on screen are Arabic, so the English track shows by default only
   // in the English interface. Either way it stays in the player's own menu.
-  const video = document.getElementById('filmVideo');
-  if (video && video.textTracks && video.textTracks.length) {
-    video.textTracks[0].mode = ar ? 'disabled' : 'showing';
+  if (video.textTracks && video.textTracks.length) {
+    video.textTracks[0].mode = lang === 'ar' ? 'disabled' : 'showing';
   }
 }
 
@@ -2370,8 +2268,8 @@ if (TABS.includes(start)) {
 renderAll();
 watchChrome();
 window.addEventListener('resize', paintAxis);
-// The film sits on the title page, so a link to it opens the first section
-// and brings the film into view rather than leaving the reader at the top.
+// The film opens the title page, so a link to it opens the first section and
+// brings the film up under the header.
 function showFilm(){
   switchTab('baseline');
   history.replaceState(null, '', '#film');
