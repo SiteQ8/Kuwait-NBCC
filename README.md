@@ -366,10 +366,13 @@ Node 18 or newer. No runtime dependencies.
 ```bash
 git clone https://github.com/SiteQ8/Kuwait-NBCC.git
 cd Kuwait-NBCC
-node --test test/*.test.js     # 183 tests
+node --test test/*.test.js     # 185 tests
 node scripts/logo.mjs          # redraw the mark into assets/ and docs/icons/
+node scripts/icons.mjs         # render the PNG icons and favicon.ico (npm install --no-save sharp first)
 node scripts/build-site.mjs    # regenerate docs/index.html, the manifest and the service worker
 ```
+
+The icons carry a fingerprint of the drawing in their file names, so a browser that kept an older mark fetches the new one on its next visit instead of showing what it cached.
 
 The web workbench is generated from the same catalog the CLI reads, and a test fails if `docs/index.html`, `docs/manifest.webmanifest`, `docs/sw.js` or a drawing of the mark falls behind. The page can never disagree with the tool.
 

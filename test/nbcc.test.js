@@ -21,7 +21,7 @@ import { MESSAGES, count } from '../src/messages.js';
 import { DOCUMENTS, getDocument, renderDraft, validateDocuments, DRAFT_STATS } from '../src/drafts.js';
 import { ROLES, buildChecklist, renderChecklist, validateRoles, CHECKLIST_STATS } from '../src/checklists.js';
 import { buildSite, buildPayload, buildManifest, buildServiceWorker, precacheList } from '../scripts/build-site.mjs';
-import { markFiles, COLORS as MARK_COLORS, GATE, DOOR, GRID } from '../scripts/logo.mjs';
+import { markFiles, COLORS as MARK_COLORS, GATE, DOOR, GRID, ICONS, ICO_SIZES } from '../scripts/logo.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = resolve(root, 'bin/nbcc.js');
@@ -2298,9 +2298,24 @@ test('every icon the manifest names exists at the size it claims', () => {
   assert.equal(manifest.display, 'standalone');
   assert.ok(manifest.icons.some((i) => i.purpose === 'maskable'), 'Android needs a maskable icon');
   for (const icon of manifest.icons) assert.equal(size(icon.src), icon.sizes, `${icon.src} is not ${icon.sizes}`);
-  assert.equal(size('icons/apple-touch-icon.png'), '180x180');
-  assert.equal(size('icons/icon-32.png'), '32x32');
+  assert.equal(size(ICONS.apple), '180x180');
+  assert.equal(size(ICONS.png32), '32x32');
   assert.equal(size('og.png'), '1200x630');
+  // The page links the icons it ships, under the names that carry the drawing.
+  const site = buildSite();
+  for (const f of [ICONS.svg, ICONS.png32, ICONS.apple]) assert.ok(site.includes(`href="${f}"`), `the page does not link ${f}`);
+  // favicon.ico is a directory of PNGs at the sizes logo.mjs names.
+  const ico = readFileSync(resolve(root, 'docs/favicon.ico'));
+  assert.equal(ico.readUInt16LE(2), 1, 'favicon.ico is not an icon file');
+  assert.equal(ico.readUInt16LE(4), ICO_SIZES.length);
+});
+
+test('the site serves one drawing of the mark', () => {
+  // Icons of an earlier drawing left in docs/icons would be served beside the
+  // new ones, and a page or a manifest could still name them.
+  const shipped = readdirSync(resolve(root, 'docs/icons')).sort();
+  const named = Object.values(ICONS).map((f) => f.replace('icons/', '')).sort();
+  assert.deepEqual(shipped, named, 'docs/icons holds files logo.mjs does not name. Run node scripts/logo.mjs.');
 });
 
 test('the mark is drawn from one source', () => {
@@ -2312,7 +2327,7 @@ test('the mark is drawn from one source', () => {
   }
   const site = buildSite();
   assert.ok(site.includes(`d="${GATE}"`) && site.includes(`d="${DOOR}"`), 'the page does not draw the gate');
-  assert.ok(!/__(GATE|DOOR|VIEWBOX|DATA|MARK)__/.test(site), 'a placeholder survived the build');
+  assert.ok(!/__(GATE|DOOR|VIEWBOX|ICON_SVG|ICON_PNG|ICON_APPLE|DATA|MARK)__/.test(site), 'a placeholder survived the build');
 });
 
 test('the gate keeps its six merlons, its door and its symmetry', () => {

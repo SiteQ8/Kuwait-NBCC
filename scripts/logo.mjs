@@ -20,9 +20,10 @@
  * the files with what this produces.
  */
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, basename } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -93,23 +94,52 @@ export function iconSVG({ px = 512, scale = 0.7, radius = 0, lift = 0.02, ground
     + `<g transform="translate(${n(x)} ${n(y)}) scale(${n(s)})">${gate({ walls, door })}</g></svg>\n`;
 }
 
-/* Every file the mark is drawn into. The PNG icons are rendered from these and
-   committed beside them. */
+/* The drawings a browser or a phone fetches as icons. */
+export const SERVED = {
+  // A tab shows the favicon at sixteen pixels on a light or a dark bar, so it
+  // is the gate on its own square of blue, which reads on either.
+  favicon: iconSVG({ px: 64, scale: 0.84, radius: 0.18, lift: 0 }),
+  app: iconSVG({ px: 512, scale: 0.7, radius: 0.2 }),
+  // Platforms crop a maskable icon to a circle of 80 percent of the side, so
+  // the gate keeps inside it and the ground runs to every edge.
+  maskable: iconSVG({ px: 512, scale: 0.6 }),
+  // iOS rounds the corners itself and shows any transparency as black.
+  apple: iconSVG({ px: 180, scale: 0.7 })
+};
+
+// The icons carry a fingerprint of their drawings in their names. A browser,
+// or a service worker, that kept an older drawing under the old name then has
+// nothing to answer the new name with and fetches it, so a new mark reaches
+// the tab bar on the first visit after it ships.
+export const MARK_ID = createHash('sha256').update(Object.values(SERVED).join('')).digest('hex').slice(0, 8);
+export const ICONS = {
+  svg: `icons/mark-${MARK_ID}.svg`,
+  png32: `icons/mark-${MARK_ID}-32.png`,
+  png192: `icons/mark-${MARK_ID}-192.png`,
+  png512: `icons/mark-${MARK_ID}-512.png`,
+  maskable: `icons/mark-${MARK_ID}-maskable.png`,
+  apple: `icons/mark-${MARK_ID}-180.png`
+};
+// Which drawing each PNG is rendered from, and at what size. The favicon.ico
+// at the root is for whatever asks for that file by name and reads no link.
+export const RASTERS = [
+  [ICONS.png32, 'favicon', 32], [ICONS.png192, 'app', 192], [ICONS.png512, 'app', 512],
+  [ICONS.maskable, 'maskable', 512], [ICONS.apple, 'apple', 180]
+];
+export const ICO_SIZES = [16, 32, 48];
+
+/* Every file the mark is drawn into. The PNG icons and favicon.ico are
+   rendered from these by scripts/icons.mjs and committed beside them. */
 export function markFiles() {
   return {
     'assets/logo.svg': gateSVG(),
     // One colour, for print and for anywhere colour is not available. The door
     // is left open, since leaves in the same ink would vanish into the wall.
     'assets/mark.svg': gateSVG({ walls: COLORS.ink, door: null }),
-    // A tab shows the favicon at sixteen pixels on a light or a dark bar, so it
-    // is the gate on its own square of blue, which reads on either.
-    'docs/icons/icon.svg': iconSVG({ px: 64, scale: 0.84, radius: 0.18, lift: 0 }),
-    'assets/icon-app.svg': iconSVG({ px: 512, scale: 0.7, radius: 0.2 }),
-    // Platforms crop a maskable icon to a circle of 80 percent of the side, so
-    // the gate keeps inside it and the ground runs to every edge.
-    'assets/icon-maskable.svg': iconSVG({ px: 512, scale: 0.6 }),
-    // iOS rounds the corners itself and shows any transparency as black.
-    'assets/icon-apple.svg': iconSVG({ px: 180, scale: 0.7 })
+    [`docs/${ICONS.svg}`]: SERVED.favicon,
+    'assets/icon-app.svg': SERVED.app,
+    'assets/icon-maskable.svg': SERVED.maskable,
+    'assets/icon-apple.svg': SERVED.apple
   };
 }
 
@@ -120,5 +150,13 @@ if (isMain) {
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, body, 'utf8');
     process.stdout.write(`wrote ${rel}\n`);
+  }
+  // Icons of an earlier drawing go, so the site serves one mark only.
+  const keep = new Set(Object.values(ICONS).map((f) => basename(f)));
+  for (const f of readdirSync(resolve(root, 'docs/icons'))) {
+    if (!keep.has(f)) {
+      rmSync(resolve(root, 'docs/icons', f));
+      process.stdout.write(`removed docs/icons/${f}\n`);
+    }
   }
 }

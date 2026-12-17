@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { GATE, DOOR, VIEWBOX } from './logo.mjs';
+import { GATE, DOOR, VIEWBOX, ICONS } from './logo.mjs';
 
 import { REGULATION, FUNCTIONS, CONTROLS, PROFILE_FLAGS } from '../src/catalog.js';
 import { ISO_MAP } from '../src/crosswalk.js';
@@ -67,7 +67,10 @@ export function buildPayload() {
 }
 
 // The mark is drawn from scripts/logo.mjs wherever the page shows it.
-const MARK = { __GATE__: GATE, __DOOR__: DOOR, __VIEWBOX__: VIEWBOX };
+const MARK = {
+  __GATE__: GATE, __DOOR__: DOOR, __VIEWBOX__: VIEWBOX,
+  __ICON_SVG__: ICONS.svg, __ICON_PNG__: ICONS.png32, __ICON_APPLE__: ICONS.apple
+};
 
 export function buildSite() {
   const template = readFileSync(resolve(root, 'site/app.html'), 'utf8');
@@ -102,9 +105,9 @@ export function buildManifest() {
     theme_color: '#FFFFFF',
     categories: ['productivity', 'business', 'utilities'],
     icons: [
-      { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      { src: ICONS.png192, sizes: '192x192', type: 'image/png' },
+      { src: ICONS.png512, sizes: '512x512', type: 'image/png' },
+      { src: ICONS.maskable, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
     ],
     shortcuts: [
       { name: 'Assess', url: './#assess' },
@@ -116,9 +119,8 @@ export function buildManifest() {
 /* Everything the workbench needs to open with no connection. */
 export function precacheList() {
   const fonts = readdirSync(resolve(root, 'docs/fonts')).filter((f) => f.endsWith('.woff2')).sort();
-  return ['./', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-32.png', 'icons/icon-192.png',
-    'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
-    ...fonts.map((f) => `fonts/${f}`)];
+  return ['./', 'manifest.webmanifest', ICONS.svg, ICONS.png32, ICONS.png192, ICONS.png512,
+    ICONS.maskable, ICONS.apple, ...fonts.map((f) => `fonts/${f}`)];
 }
 
 /*
