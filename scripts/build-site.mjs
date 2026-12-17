@@ -167,6 +167,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // The film is fetched by the browser in ranges and is never kept for use
+  // offline, so its requests go to the network exactly as the browser made them.
+  if (request.destination === 'video' || request.destination === 'audio' || request.headers.has('range')) return;
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).then((response) => {
       if (response.ok) {

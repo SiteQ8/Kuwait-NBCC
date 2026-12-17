@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
@@ -2533,4 +2533,74 @@ test('cli filters the catalog by function and phase', () => {
   assert.equal(cloud.length, 16);
   const phase1 = JSON.parse(cli(['catalog', '--json', '--phase', '1']));
   assert.ok(phase1.every((c) => c.phase === 1));
+});
+
+/* ------------------------------------------------------------------- film */
+
+function filmData() {
+  const site = buildSite();
+  const m = site.match(/const FILM = (\{[\s\S]*?\});\n/);
+  assert.ok(m, 'the page must carry the film data');
+  return { site, film: JSON.parse(m[1]) };
+}
+
+function parseVtt(text) {
+  const sec = (x) => { const [h, m, s] = x.split(':'); return Number(h) * 3600 + Number(m) * 60 + Number(s); };
+  return text.replace(/\r/g, '').split(/\n\n+/).slice(1).filter((b) => b.trim()).map((b) => {
+    const lines = b.trim().split('\n');
+    const at = lines.findIndex((l) => l.includes('-->'));
+    const [from, rest] = lines[at].split(' --> ');
+    return { id: at > 0 ? lines[0] : '', start: sec(from), end: sec(rest.split(' ')[0]), text: lines.slice(at + 1) };
+  });
+}
+
+test('the film ships with its poster, its subtitles and both encodes', () => {
+  for (const f of ['film-av1.mp4', 'film-720.mp4', 'poster.jpg', 'film.en.vtt']) {
+    assert.ok(existsSync(resolve(root, 'docs/film', f)), `docs/film/${f} is missing`);
+  }
+  // The page has to stay quick to clone and to serve, so each encode is held to a size.
+  for (const f of ['film-av1.mp4', 'film-720.mp4']) {
+    const mb = statSync(resolve(root, 'docs/film', f)).size / 1048576;
+    assert.ok(mb < 16, `docs/film/${f} is ${mb.toFixed(1)} MB`);
+  }
+  const { site } = filmData();
+  for (const f of ['film/film-av1.mp4', 'film/film-720.mp4', 'film/poster.jpg', 'film/film.en.vtt']) {
+    assert.ok(site.includes(f), `the page never points at ${f}`);
+  }
+  assert.ok(/<video[^>]*preload="none"/.test(site), 'the film must not download before it is asked to play');
+  assert.ok(!/<video[^>]*autoplay/.test(site), 'the film must never start by itself');
+  assert.ok(!precacheList().some((f) => f.startsWith('film/')), 'the film must not be kept for use offline');
+});
+
+test('the subtitles say what the page prints, at the same times', () => {
+  const { film } = filmData();
+  const vtt = parseVtt(readFileSync(resolve(root, 'docs/film/film.en.vtt'), 'utf8'));
+  assert.equal(vtt.length, film.cues.length);
+  film.cues.forEach((c, i) => {
+    assert.equal(vtt[i].id, c.id);
+    assert.ok(Math.abs(vtt[i].start - c.start) < 0.01 && Math.abs(vtt[i].end - c.end) < 0.01, `${c.id} is out of time`);
+    assert.deepEqual(vtt[i].text, c.en, `${c.id} reads differently in the track`);
+    assert.ok(c.end > c.start && c.end <= film.total, `${c.id} runs past the end of the film`);
+  });
+});
+
+test('the film text is plain Arabic and plain English', () => {
+  const { film } = filmData();
+  const ar = film.cues.flatMap((c) => c.ar).concat(film.sources.map((s) => s.ar));
+  const en = film.cues.flatMap((c) => c.en).concat(film.sources.map((s) => s.en));
+  for (const line of ar) {
+    assert.ok(!/[\u064B-\u0652\u0640]/.test(line), `diacritics or tatweel in: ${line}`);
+    // A regional word on screen reads as odd; the lamps of the story are الفوانيس.
+    assert.ok(!line.includes('الكاز'), `a regional word in: ${line}`);
+  }
+  for (const line of en.concat(ar)) assert.ok(!/[\u2013\u2014]/.test(line), `a long dash in: ${line}`);
+  for (const s of film.sources) if (s.url) assert.ok(s.url.startsWith('https://'), s.url);
+});
+
+test('the service worker leaves the film to the network', () => {
+  const sw = buildServiceWorker();
+  assert.ok(sw.includes("request.headers.has('range')"), 'a ranged request must bypass the worker');
+  assert.ok(sw.includes("request.destination === 'video'"), 'a video request must bypass the worker');
+  assert.ok(sw.indexOf("request.headers.has('range')") < sw.indexOf('caches.match(request'),
+    'the bypass has to come before the worker answers from its cache');
 });

@@ -14,6 +14,10 @@ npx github:SiteQ8/Kuwait-NBCC init
 npx github:SiteQ8/Kuwait-NBCC assess nbcc-assessment.json
 ```
 
+<a href="https://knbcc.3li.info/#film"><img src="docs/film/poster.jpg" width="100%" alt="Kerosene lanterns along the half built town wall of Kuwait at night in 1920, the opening of the short film on the workbench"></a>
+
+**[From the 1920 wall to the national controls](https://knbcc.3li.info/#film)**, a short film of 1 minute 34 seconds. In the summer of 1920 the people of Kuwait built a new town wall in about two months, each quarter building the stretch that faced its homes, working through the nights of Ramadan by lantern light. The film follows that story, as the sources record it, to the national controls of 2026. The words on screen are Arabic with English subtitles, the sound is effects only, and every statement is sourced beneath the player.
+
 ---
 
 ## What the regulation is
