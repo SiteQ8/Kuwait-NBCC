@@ -71,7 +71,7 @@ The six stages above become the capabilities below, and each one answers a quest
 
 | The question | Capability | Workbench | Command line |
 |---|---|---|---|
-| What does each control require, exactly? | The official text of every control, decomposed into checks | The baseline | <code>nbcc&nbsp;show&nbsp;GOV-1</code> |
+| What does each control require, exactly? | The official text of every control, decomposed into checks | The baseline | <code>nbcc&nbsp;show&nbsp;&lt;id&gt;</code> |
 | Where do we stand? | Two scores, implementation and defensible posture, with findings | Assess | <code>nbcc&nbsp;assess</code> |
 | Can we prove it? | An evidence register that ages on each control's own cadence | Assess | <code>nbcc&nbsp;evidence</code> |
 | What next, and by when? | A plan ranked by what each control unblocks, in three phases | Plan | <code>nbcc&nbsp;plan</code> |
