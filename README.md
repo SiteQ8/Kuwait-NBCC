@@ -121,6 +121,8 @@ The same eight sheets are in the [workbench](https://knbcc.3li.info/) under **Do
 
 Each sheet carries a tick box per check and per evidence artifact, respects scope so an entity with no cloud is not handed the Appendix A sheet, and carries the `national obligation` and `beyond the Annex` markings through. Who owns what is this project's own reading, and every sheet says so, because GOV-1 is the only place the Annex names a role at all.
 
+**Every sheet and every starter document is also a PDF**, in English and in Arabic, and so is the whole baseline on one worksheet: all 44 controls and 329 checks, grouped by the desk that owns them. They are printed from the same text the command line writes, with the site's own fonts so the Arabic is shaped properly, and leave the entity, the assessor and the date as lines to fill by hand. Each PDF records the sheet it was printed from, and a test fails when the wording has moved on without it.
+
 ## Starter documents
 
 GOV-2 names seven policies an entity must hold, GOV-5 wants a dated self assessment record, and 70 of the 164 evidence artifacts are a written document of some kind. Reporting all of them as missing and handing the entity nothing to begin from is half a job.
@@ -294,6 +296,8 @@ Annex Section 1 aligns the NBCC with **NIST CSF 2.0** and **CIS Controls v8.1 IG
 nbcc crosswalk --to cis      # what an existing CIS IG1 programme already earns you
 ```
 
+For the CIS Controls themselves in Arabic, CIS publishes the [CIS Controls v8.1.2 Worksheet in Arabic](https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic), prepared by Ali AlEnezi with the support of the Center for Internet Security. The workbench lists it under **Documents**.
+
 ## The design
 
 **It carries the official colours of the State of Kuwait.** The palette is the one the State's visual identity of November 2024 sets. Kuwait Blue (Pantone 286 C), the national colour, carries the mark, the current section, links and focus. The green (347 C), red (186 C) and gold (7407 C) of the State emblem only ever mark a state: met, missing or partial. Black and white are the ink and the paper. Where an official colour is too light to carry small text on white, its text takes a deeper shade of the same hue, and a test holds every text colour at 4.5 to 1 or better. The six defensive functions run from the emblem green to Kuwait Blue, and Appendix A sits outside that arc in the gold.
@@ -366,9 +370,10 @@ Node 18 or newer. No runtime dependencies.
 ```bash
 git clone https://github.com/SiteQ8/Kuwait-NBCC.git
 cd Kuwait-NBCC
-node --test test/*.test.js     # 185 tests
+node --test test/*.test.js     # 188 tests
 node scripts/logo.mjs          # redraw the mark into assets/ and docs/icons/
 node scripts/icons.mjs         # render the PNG icons and favicon.ico (npm install --no-save sharp first)
+node scripts/pdf.mjs           # print the checklists and drafts to docs/pdf (needs Playwright)
 node scripts/build-site.mjs    # regenerate docs/index.html, the manifest and the service worker
 ```
 

@@ -500,6 +500,8 @@ td.ref{font-family:var(--mono); font-size:var(--t-sm)}
 .doc-t{font-weight:600; font-size:var(--t-base); flex:1 1 260px}
 .doc-meta{display:inline-flex; gap:var(--s-5); font-size:var(--t-sm); color:var(--slate)}
 .doc-h .btn{flex:none}
+.doc-acts{display:inline-flex; gap:var(--s-3); flex:none}
+a.btn{text-decoration:none}
 .doc-p{color:var(--slate); margin:var(--s-3) 0 var(--s-4); font-size:var(--t-ms); max-width:72ch}
 .doc-c{display:flex; gap:var(--s-3); flex-wrap:wrap; align-items:center}
 .doc-c .cid{min-width:auto}
@@ -722,6 +724,8 @@ footer :focus-visible{outline-color:var(--gold)}
     <div id="docList"></div>
     <div class="phead docs-gap"><h2 id="clH"></h2><p id="clP"></p></div>
     <div id="clList"></div>
+    <div class="phead docs-gap"><h2 id="refH"></h2><p id="refP"></p></div>
+    <div id="refList"></div>
   </div>
 </div>
 
@@ -755,7 +759,7 @@ footer :focus-visible{outline-color:var(--gold)}
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById('nbcc-data').textContent);
-const { regulation: REG, functions: FUNCS, controls: CONTROLS, iso: ISO, phases: PHASES, deps: DEPS, profileFlags: FLAGS, documents: DOCS, roles: ROLES, stats: STATS } = DATA;
+const { regulation: REG, functions: FUNCS, controls: CONTROLS, iso: ISO, phases: PHASES, deps: DEPS, profileFlags: FLAGS, documents: DOCS, roles: ROLES, stats: STATS, pdfs: PDFS } = DATA;
 const BY_ID = new Map(CONTROLS.map(c => [c.id, c]));
 const FN = new Map(FUNCS.map(f => [f.id, f]));
 const STORE = 'nbcc.assessment.v1';
@@ -1116,6 +1120,13 @@ const STR = {
     docH:'Documents you have to hold',
     docP:'GOV-2 names seven policies, GOV-5 wants a dated self assessment record, and 70 of the 164 evidence artifacts are a written document. Each draft below has its clauses generated from the checks of the controls it covers, so a document that satisfies the draft satisfies what the assessment tests.',
     docDownload:'Download', docClauses:'clauses', docCovers:'covers',
+    docPdf:'PDF', docMd:'Markdown', pdfPages:n=>`PDF, ${n} page${n===1?'':'s'}, printed from the same text`,
+    clFullT:'The whole baseline on one worksheet',
+    clFullP:(c,k)=>`All ${c} controls and ${k} checks in one printable worksheet, grouped by the desk that owns them, with a box to tick for every check and a line for every piece of evidence.`,
+    refH:'References', refP:'Sources from outside the Annex worth keeping beside it.',
+    cisT:'CIS Controls v8.1.2 Worksheet in Arabic', cisMeta:'Center for Internet Security, June 2026',
+    cisP:'Prepared by Ali AlEnezi with the support of the Center for Internet Security, and published by CIS. Section 1 of the Annex aligns the baseline with CIS Controls v8.1 IG1, so this is the worksheet that carries an entity\'s CIS work further, in Arabic.',
+    cisOpen:'Open at CIS',
     docOpenN:n=>`${n} open check${n===1?'':'s'} in these controls`, docPolicy:'policy', docRegister:'register',
     docClausesN:n=>`${n} clause${n===1?'':'s'}`, docPlaceholder:'name of the entity', docStarter:'Starter document',
     docNotOfficial:'This is a drafting aid produced by the Kuwait NBCC Toolkit. It is not an official instrument and carries no standing with NCSC. Read it, cut what does not apply to the entity, and replace every bracketed placeholder before it is approved.',
@@ -1227,6 +1238,13 @@ const STR = {
     docH:'وثائق يجب أن تحوزها',
     docP:'يسمي الضابط GOV-2 سبع سياسات، ويطلب GOV-5 سجل تقييم ذاتي مؤرخا، و70 من الأدلة الـ164 وثائق مكتوبة، أما المسودات أدناه فبنود كل منها مولدة من بنود التحقق الخاصة بالضوابط التي تغطيها، لذا فالوثيقة التي تستوفي المسودة تستوفي ما يختبره التقييم.',
     docDownload:'تنزيل', docClauses:'بندا', docCovers:'تغطي',
+    docPdf:'PDF', docMd:'Markdown', pdfPages:n=>`PDF في ${arCount(n,'page')} مطبوع من النص نفسه`,
+    clFullT:'الأساس كاملا في ورقة عمل واحدة',
+    clFullP:(c,k)=>`${arCount(c,'control')} و${arCount(k,'check')} في ورقة عمل واحدة جاهزة للطباعة، مرتبة بحسب المكتب المسؤول عن كل منها، وفيها مربع لكل بند وسطر لكل دليل.`,
+    refH:'مراجع', refP:'مصادر من خارج الملحق تستحق أن تبقى بجانبه.',
+    cisT:'ورقة عمل ضوابط CIS الإصدار 8.1.2 باللغة العربية', cisMeta:'مركز أمن الإنترنت، يونيو 2026',
+    cisP:'أعدها علي العنزي بدعم من مركز أمن الإنترنت ونشرها المركز، ولأن البند الأول من الملحق يوائم هذه الضوابط مع ضوابط CIS الإصدار 8.1 للمجموعة الأولى فهذه هي ورقة العمل التي تكمل بها الجهة عملها على ضوابط CIS باللغة العربية.',
+    cisOpen:'افتحها لدى CIS',
     docOpenN:n=>`${arOpen(n,'check')} في هذه الضوابط`, docPolicy:'سياسة', docRegister:'سجل',
     docClausesN:n=>arCount(n,'check'), docPlaceholder:'اسم الجهة', docStarter:'وثيقة مبدئية',
     docNotOfficial:'هذه مسودة أعدتها أدوات الضوابط الوطنية الأساسية للأمن السيبراني، وليست وثيقة رسمية ولا صفة لها لدى المركز، لذا اقرأها واحذف ما لا ينطبق على الجهة ثم استبدل كل ما بين المعقوفين قبل اعتمادها.',
@@ -1798,7 +1816,8 @@ const AR_COUNTED = {
   control: ['ضابط واحد', 'ضابطان', 'ضوابط', 'ضابطا'],
   check: ['بند واحد', 'بندان', 'بنود', 'بندا'],
   day: ['يوم واحد', 'يومان', 'أيام', 'يوما'],
-  evidence: ['دليل واحد', 'دليلان', 'أدلة', 'دليلا']
+  evidence: ['دليل واحد', 'دليلان', 'أدلة', 'دليلا'],
+  page: ['صفحة واحدة', 'صفحتان', 'صفحات', 'صفحة']
 };
 function arCount(n, kind){
   const [one, two, few, many] = AR_COUNTED[kind];
@@ -1856,10 +1875,25 @@ function checklistMarkdown(role){
   return out.join('\n');
 }
 
+// A PDF the site ships, as a link that downloads it under a name that says
+// what it is. The PDFs are printed from the same text as the Markdown.
+function pdfLink(file, name){
+  if (!PDFS[file]) return '';
+  return `<a class="btn" href="${file}" download="${name}" title="${esc(t('pdfPages', PDFS[file]))}">${t('docPdf')}</a>`;
+}
+
 function renderChecklists(){
   document.getElementById('clH').textContent = t('clH');
   document.getElementById('clP').textContent = t('clP');
-  document.getElementById('clList').innerHTML = ROLES.map(r => {
+  const whole = `<div class="doc">
+      <div class="doc-h">
+        <span class="doc-t">${esc(t('clFullT'))}</span>
+        <span class="doc-meta"><span>${t('controlsN', STATS.controls)}</span><span>${t('clTickN', STATS.checks + STATS.evidenceItems)}</span></span>
+        <span class="doc-acts">${pdfLink(`pdf/checklist.${lang}.pdf`, `nbcc-checklist.${lang}.pdf`)}</span>
+      </div>
+      <p class="doc-p">${esc(t('clFullP', STATS.controls, STATS.checks))}</p>
+    </div>`;
+  document.getElementById('clList').innerHTML = whole + ROLES.map(r => {
     const controls = r.controls.map(id => BY_ID.get(id)).filter(inScope);
     if (!controls.length) return '';
     const checks = controls.reduce((n,c) => n + c.checks.length, 0);
@@ -1868,7 +1902,7 @@ function renderChecklists(){
       <div class="doc-h">
         <span class="doc-t">${esc(lang==='ar'?r.nameAr:r.name)}</span>
         <span class="doc-meta"><span>${t('controlsN', controls.length)}</span><span>${t('clTickN', checks + ev)}</span></span>
-        <button type="button" class="btn" data-role="${r.id}">${t('docDownload')}</button>
+        <span class="doc-acts">${pdfLink(`pdf/checklist-${r.id}.${lang}.pdf`, `nbcc-checklist-${r.id}.${lang}.pdf`)}<button type="button" class="btn" data-role="${r.id}">${t('docMd')}</button></span>
       </div>
       <p class="doc-p">${esc(lang==='ar'?r.blurbAr:r.blurb)}</p>
       <div class="doc-c">${controls.map(c=>`<span class="cid">${c.id}</span>`).join('')}</div>
@@ -1899,7 +1933,7 @@ function renderDocs(){
       <div class="doc-h">
         <span class="doc-t">${esc(lang==='ar'?d.titleAr:d.title)}</span>
         <span class="doc-meta"><span>${t('docClausesN', clauses)}</span><span>${d.kind==='policy'?t('docPolicy'):t('docRegister')}</span></span>
-        <button type="button" class="btn" data-doc="${d.id}">${t('docDownload')}</button>
+        <span class="doc-acts">${pdfLink(`pdf/${d.id}.${lang}.pdf`, `nbcc-${d.id}.${lang}.pdf`)}<button type="button" class="btn" data-doc="${d.id}">${t('docMd')}</button></span>
       </div>
       <p class="doc-p">${esc(lang==='ar'?d.introAr:d.intro)}</p>
       <div class="doc-c">${d.controls.map(id=>`<span class="cid">${id}</span>`).join('')}
@@ -1914,6 +1948,24 @@ function renderDocs(){
     a.download = `${d.id}${lang==='ar'?'.ar':''}.md`;
     a.click(); URL.revokeObjectURL(a.href);
   });
+}
+
+/*
+ * Sources outside the Annex. The CIS worksheet sits here because Section 1 of
+ * the Annex aligns the baseline with CIS Controls v8.1 IG1.
+ */
+const CIS_AR = 'https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic';
+function renderRefs(){
+  document.getElementById('refH').textContent = t('refH');
+  document.getElementById('refP').textContent = t('refP');
+  document.getElementById('refList').innerHTML = `<div class="doc">
+      <div class="doc-h">
+        <span class="doc-t" lang="${lang}">${esc(t('cisT'))}</span>
+        <span class="doc-meta"><span>${esc(t('cisMeta'))}</span></span>
+        <span class="doc-acts"><a class="btn" href="${CIS_AR}" target="_blank" rel="noopener">${t('cisOpen')}</a></span>
+      </div>
+      <p class="doc-p">${esc(t('cisP'))}</p>
+    </div>`;
 }
 
 function renderCrosswalk(){
@@ -2043,7 +2095,7 @@ function switchTab(name){
   if (name === 'assess') renderWB();
   if (name === 'plan') renderPlan();
   if (name === 'crosswalk') renderCrosswalk();
-  if (name === 'docs'){ renderDocs(); renderChecklists(); }
+  if (name === 'docs'){ renderDocs(); renderChecklists(); renderRefs(); }
   if (name === 'about') renderAbout();
   if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
   window.scrollTo({ top:0, behavior:'auto' });

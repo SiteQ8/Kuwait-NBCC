@@ -25,6 +25,11 @@ import { CATALOG_STATS } from '../src/catalog.js';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 
+/* What scripts/pdf.mjs printed, from docs/pdf/index.json. */
+export function readPdfIndex() {
+  return JSON.parse(readFileSync(resolve(root, 'docs/pdf/index.json'), 'utf8')).sheets;
+}
+
 export function buildPayload() {
   return {
     regulation: REGULATION,
@@ -61,6 +66,8 @@ export function buildPayload() {
     deps: DEPENDENCIES,
     documents: DOCUMENTS,
     roles: ROLES,
+    // The PDFs printed by scripts/pdf.mjs, by file, with their page counts.
+    pdfs: Object.fromEntries(readPdfIndex().map((s) => [s.file, s.pages])),
     stats: CATALOG_STATS,
     profileFlags: PROFILE_FLAGS
   };

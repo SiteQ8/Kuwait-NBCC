@@ -22,6 +22,7 @@ import { DOCUMENTS, getDocument, renderDraft, validateDocuments, DRAFT_STATS } f
 import { ROLES, buildChecklist, renderChecklist, validateRoles, CHECKLIST_STATS } from '../src/checklists.js';
 import { buildSite, buildPayload, buildManifest, buildServiceWorker, precacheList } from '../scripts/build-site.mjs';
 import { markFiles, COLORS as MARK_COLORS, GATE, DOOR, GRID, ICONS, ICO_SIZES } from '../scripts/logo.mjs';
+import { sheetList, sheetSource, markdownToHtml } from '../scripts/sheets.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = resolve(root, 'bin/nbcc.js');
@@ -2308,6 +2309,44 @@ test('every icon the manifest names exists at the size it claims', () => {
   const ico = readFileSync(resolve(root, 'docs/favicon.ico'));
   assert.equal(ico.readUInt16LE(2), 1, 'favicon.ico is not an icon file');
   assert.equal(ico.readUInt16LE(4), ICO_SIZES.length);
+});
+
+test('every sheet is printed, and printed from the text as it reads today', () => {
+  // Each PDF records the sheet it came from. A checklist or a draft whose
+  // wording has changed since leaves its PDF saying the old thing.
+  const index = new Map(JSON.parse(readFileSync(resolve(root, 'docs/pdf/index.json'), 'utf8')).sheets.map((s) => [s.file, s]));
+  const sheets = sheetList();
+  assert.equal(sheets.length, 2 * (1 + 8 + 12), 'one full checklist, eight roles and twelve drafts, in two languages');
+  for (const sheet of sheets) {
+    const rec = index.get(sheet.file);
+    assert.ok(rec, `${sheet.file} was never printed. Run node scripts/pdf.mjs.`);
+    assert.equal(rec.source, sheetSource(sheet), `${sheet.file} is stale. Run node scripts/pdf.mjs and commit the result.`);
+    const head = readFileSync(resolve(root, 'docs', sheet.file)).subarray(0, 5).toString('latin1');
+    assert.equal(head, '%PDF-', `${sheet.file} is not a PDF`);
+    assert.ok(rec.pages >= 1);
+  }
+  // And nothing else sits in docs/pdf to be served.
+  const shipped = readdirSync(resolve(root, 'docs/pdf')).sort();
+  assert.deepEqual(shipped, [...sheets.map((s) => s.file.replace('pdf/', '')), 'index.json'].sort());
+});
+
+test('a sheet keeps every check and every evidence line of its Markdown', () => {
+  // Typesetting must not drop a line: every tick box in the Markdown is a
+  // tick box on the page, in both languages.
+  for (const sheet of sheetList().filter((s) => s.kind !== 'draft')) {
+    const md = sheet.markdown();
+    const boxes = (md.match(/^- \[ \] /gm) || []).length;
+    const { body } = markdownToHtml(md);
+    const drawn = (body.match(/<li>/g) || []).length - (md.match(/^- (?!\[ \])/gm) || []).length;
+    assert.equal(drawn, boxes, `${sheet.file} loses tick boxes`);
+  }
+});
+
+test('the documents tab offers the PDFs and the Arabic CIS worksheet', () => {
+  const site = buildSite();
+  assert.ok(site.includes('pdf/checklist.${lang}.pdf'), 'the whole baseline worksheet is not offered');
+  assert.ok(site.includes('https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic'));
+  assert.ok(site.includes('rel="noopener"'), 'an outside link must not hand the page to the site it opens');
 });
 
 test('the site serves one drawing of the mark', () => {
