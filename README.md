@@ -20,7 +20,7 @@ A readiness toolkit for the cybersecurity baseline Kuwait made mandatory in 2026
 
 ## At a glance
 
-| | |
+| Item | Position |
 |---|---|
 | Mandate | Decision No. 2 of 2026, Annex (1), issued by the National Cyber Security Center |
 | Full compliance due | **2027-10-05**, the close of the 18 month window in Article 7 |
@@ -51,7 +51,7 @@ A readiness toolkit for the cybersecurity baseline Kuwait made mandatory in 2026
 
 On 31 March 2026 the National Cyber Security Center of the State of Kuwait issued **Decision No. 2 of 2026**, published on 5 April 2026 in *Kuwait Al Youm*, issue 1785, year 72. It gives the NBCC legal force under Amiri Decree No. 37 of 2022.
 
-| | |
+| Element | Detail |
 |---|---|
 | Instrument | Decision No. 2 of 2026, Annex (1) |
 | Authority | National Cyber Security Center (NCSC) |
@@ -71,16 +71,16 @@ The six stages above become the capabilities below, and each one answers a quest
 
 | The question | Capability | Workbench | Command line |
 |---|---|---|---|
-| What does each control require, exactly? | The official text of every control, decomposed into checks | The baseline | `nbcc show GOV-1` |
-| Where do we stand? | Two scores, implementation and defensible posture, with findings | Assess | `nbcc assess` |
-| Can we prove it? | An evidence register that ages on each control's own cadence | Assess | `nbcc evidence` |
-| What next, and by when? | A plan ranked by what each control unblocks, in three phases | Plan | `nbcc plan` |
-| Will we make the deadline? | A forecast from a series of snapshots | | `nbcc trend` |
-| Which gaps are group wide? | A portfolio roll up that separates systemic from isolated failures | | `nbcc portfolio` |
-| What does an existing certification already cover? | Crosswalk to NIST CSF 2.0, CIS Controls v8.1 IG1 and ISO 27001 | Crosswalk | `nbcc crosswalk` |
-| Who does what? | Eight field checklists, one per owning desk | Documents | `nbcc checklist` |
-| What do we write first? | Twelve starter documents drafted from the checks | Documents | `nbcc draft` |
-| What goes to the board and the regulator? | A printable report in either language | Assess | `nbcc report` |
+| What does each control require, exactly? | The official text of every control, decomposed into checks | The baseline | <code>nbcc&nbsp;show&nbsp;GOV-1</code> |
+| Where do we stand? | Two scores, implementation and defensible posture, with findings | Assess | <code>nbcc&nbsp;assess</code> |
+| Can we prove it? | An evidence register that ages on each control's own cadence | Assess | <code>nbcc&nbsp;evidence</code> |
+| What next, and by when? | A plan ranked by what each control unblocks, in three phases | Plan | <code>nbcc&nbsp;plan</code> |
+| Will we make the deadline? | A forecast from a series of snapshots | | <code>nbcc&nbsp;trend</code> |
+| Which gaps are group wide? | A portfolio roll up that separates systemic from isolated failures | | <code>nbcc&nbsp;portfolio</code> |
+| What does an existing certification already cover? | Crosswalk to NIST CSF 2.0, CIS Controls v8.1 IG1 and ISO 27001 | Crosswalk | <code>nbcc&nbsp;crosswalk</code> |
+| Who does what? | Eight field checklists, one per owning desk | Documents | <code>nbcc&nbsp;checklist</code> |
+| What do we write first? | Twelve starter documents drafted from the checks | Documents | <code>nbcc&nbsp;draft</code> |
+| What goes to the board and the regulator? | A printable report in either language | Assess | <code>nbcc&nbsp;report</code> |
 
 <img src="assets/readme/workbench-assess.jpg" width="100%" alt="Figure 3. The assessment screen with the shipped example loaded: 58.4 percent implementation, 60 percent defensible posture, and the checks of GOV-1 answered">
 
