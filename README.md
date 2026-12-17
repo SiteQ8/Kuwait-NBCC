@@ -321,10 +321,12 @@ git clone https://github.com/SiteQ8/Kuwait-NBCC.git
 cd Kuwait-NBCC
 node --test test/*.test.js     # 193 tests
 node scripts/logo.mjs          # redraw the mark into assets/ and docs/icons/
-node scripts/icons.mjs         # render the PNG icons and favicon.ico (npm install --no-save sharp first)
-node scripts/pdf.mjs           # print the checklists and drafts to docs/pdf (needs Playwright)
-node scripts/build-site.mjs    # regenerate docs/index.html, the manifest and the service worker
+node scripts/icons.mjs         # render the PNG icons and favicon.ico
+node scripts/pdf.mjs           # print the 42 PDFs into docs/pdf
+node scripts/build-site.mjs    # rebuild the page, manifest and service worker
 ```
+
+`icons.mjs` needs `npm install --no-save sharp` first, and `pdf.mjs` needs Playwright.
 
 The workbench is generated from the same catalog the command line reads, and a test fails if `docs/index.html`, `docs/manifest.webmanifest`, `docs/sw.js` or a drawing of the mark falls behind, so the page can never disagree with the tool.
 
