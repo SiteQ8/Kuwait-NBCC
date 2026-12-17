@@ -116,13 +116,12 @@ button{font:inherit; cursor:pointer; color:inherit}
 [hidden]{display:none !important}
 
 /* ---------- the mark ---------- */
-/* A shield in the national blue, ringed in the emblem gold, with a check. The
-   paths come from scripts/logo.mjs, so every drawing of it is the same one. */
-.crest-field{fill:var(--kblue)}
-.crest-ring{fill:none; stroke:var(--gold); stroke-width:2.6}
-.crest-check{fill:none; stroke:var(--paper); stroke-width:10; stroke-linecap:butt; stroke-linejoin:miter}
-footer .crest-field{fill:var(--paper)}
-footer .crest-check{stroke:var(--kblue)}
+/* A gate of the old town wall of Kuwait in the national blue, its double door
+   in the emblem gold. The paths come from scripts/logo.mjs, so every drawing
+   of it is the same one. */
+.gate-walls{fill:var(--kblue)}
+.gate-door{fill:var(--gold)}
+footer .gate-walls{fill:var(--paper)}
 
 /* ---------- top bar ---------- */
 .top{position:sticky; top:0; z-index:var(--z-nav); background:var(--paper); border-bottom:1px solid var(--rule)}
@@ -130,7 +129,7 @@ footer .crest-check{stroke:var(--kblue)}
    full width it is drawn at. */
 .top > .wrap{display:flex; align-items:center; gap:var(--s-6); min-height:60px}
 .brand{display:flex; align-items:center; gap:var(--s-5); text-decoration:none; color:var(--ink); min-height:44px; flex:none}
-.brand .mark{display:block; width:31px; height:38px; flex:none}
+.brand .mark{display:block; width:46px; height:31px; flex:none}
 .brand .bw{display:flex; flex-direction:column; line-height:1.18}
 .brand .bw b{font-weight:600; font-size:var(--t-base); letter-spacing:var(--ls-head)}
 .brand .ar{font-weight:400; color:var(--slate); font-size:var(--t-sm); letter-spacing:0}
@@ -184,7 +183,7 @@ body.working .hero{display:none}
  * own mark, never an emblem of the State, because the page is a readiness aid. */
 .masthead{text-align:center; padding:var(--s-4) 0 0; margin-bottom:var(--s-9);
   border-bottom:3px double var(--ink)}
-.masthead .seal{display:block; width:52px; height:64px; margin:0 auto var(--s-6)}
+.masthead .seal{display:block; width:96px; height:64px; margin:0 auto var(--s-6)}
 .masthead h1{font-family:var(--naskh); font-weight:700; font-size:clamp(1.6rem,3.4vw,2.5rem);
   line-height:1.5; margin:0 auto; max-width:26ch; color:var(--ink); letter-spacing:normal;
   direction:rtl}
@@ -525,7 +524,7 @@ footer{background:var(--night); color:var(--night-ink); padding:var(--s-10) 0 va
 footer a{color:var(--night-link)}
 footer .cols{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr); gap:var(--s-9) var(--s-10)}
 footer .fh{display:flex; align-items:center; gap:var(--s-4); margin:0 0 var(--s-3); color:var(--night-strong); font-weight:600}
-footer .fh svg{width:20px; height:25px; flex:none}
+footer .fh svg{width:31px; height:21px; flex:none}
 footer p{margin:0}
 footer code{font-family:var(--mono); font-size:var(--t-md); direction:ltr; display:inline-block; color:var(--night-ink)}
 footer .lines{display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-2)}
@@ -567,7 +566,7 @@ footer :focus-visible{outline-color:var(--gold)}
   .hero{padding-top:var(--s-8); padding-bottom:var(--s-8)}
   .hero .kick .issue{display:none}
   .masthead{margin-bottom:var(--s-8)}
-  .masthead .seal{width:42px; height:52px; margin-bottom:var(--s-5)}
+  .masthead .seal{width:78px; height:52px; margin-bottom:var(--s-5)}
   .ctl > summary{grid-template-columns:auto minmax(0,1fr); row-gap:var(--s-2)}
   .ctl > summary .kn{grid-column:2}
   .check{grid-template-columns:2.2rem minmax(0,1fr)}
@@ -621,7 +620,7 @@ footer :focus-visible{outline-color:var(--gold)}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#baseline" data-tab="baseline">
-      <svg class="mark" viewBox="13 4 74 92" aria-hidden="true"><path class="crest-field" d="M14 5H86V47C86 71 71 85 50 95C29 85 14 71 14 47Z"/><path class="crest-ring" d="M21 12H79V47C79 66 67.5 77.5 50 86.5C32.5 77.5 21 66 21 47Z"/><path class="crest-check" d="M30.5 50.5L44.5 64.5L70.5 38.5"/></svg>
+      <svg class="mark" viewBox="-1 -1 122 82" aria-hidden="true"><path class="gate-walls" d="M0 80L8 14H10.5A7 7 0 0 1 24.5 14H27V27H33V24A2 2 0 0 1 37 24V27H43V24A2 2 0 0 1 47 24V27H53V24A2 2 0 0 1 57 24V27H63V24A2 2 0 0 1 67 24V27H73V24A2 2 0 0 1 77 24V27H83V24A2 2 0 0 1 87 24V27H93V14H95.5A7 7 0 0 1 109.5 14H112L120 80H72V46H48V80Z"/><path class="gate-door" d="M48 46H59V80H48ZM61 46H72V80H61Z"/></svg>
       <span class="bw"><b id="brandName">Kuwait NBCC</b><span class="ar" id="brandSub">National Basic Cybersecurity Controls</span></span>
     </a>
     <nav class="tabs" role="tablist" aria-label="Sections">
@@ -644,7 +643,7 @@ footer :focus-visible{outline-color:var(--gold)}
 <section class="hero">
   <div class="wrap">
     <div class="masthead">
-      <svg class="seal" viewBox="13 4 74 92" aria-hidden="true"><path class="crest-field" d="M14 5H86V47C86 71 71 85 50 95C29 85 14 71 14 47Z"/><path class="crest-ring" d="M21 12H79V47C79 66 67.5 77.5 50 86.5C32.5 77.5 21 66 21 47Z"/><path class="crest-check" d="M30.5 50.5L44.5 64.5L70.5 38.5"/></svg>
+      <svg class="seal" viewBox="-1 -1 122 82" aria-hidden="true"><path class="gate-walls" d="M0 80L8 14H10.5A7 7 0 0 1 24.5 14H27V27H33V24A2 2 0 0 1 37 24V27H43V24A2 2 0 0 1 47 24V27H53V24A2 2 0 0 1 57 24V27H63V24A2 2 0 0 1 67 24V27H73V24A2 2 0 0 1 77 24V27H83V24A2 2 0 0 1 87 24V27H93V14H95.5A7 7 0 0 1 109.5 14H112L120 80H72V46H48V80Z"/><path class="gate-door" d="M48 46H59V80H48ZM61 46H72V80H61Z"/></svg>
       <h1 id="heroTitle"></h1>
       <p class="alt" id="heroTitleAlt"></p>
       <p class="cite" id="heroCite"></p>
@@ -2053,7 +2052,7 @@ function renderFooter(){
   const f = document.querySelector('footer .cols');
   f.innerHTML = `
     <div>
-      <p class="fh"><svg viewBox="13 4 74 92" aria-hidden="true"><path class="crest-field" d="M14 5H86V47C86 71 71 85 50 95C29 85 14 71 14 47Z"/><path class="crest-ring" d="M21 12H79V47C79 66 67.5 77.5 50 86.5C32.5 77.5 21 66 21 47Z"/><path class="crest-check" d="M30.5 50.5L44.5 64.5L70.5 38.5"/></svg>${t('fName')}</p>
+      <p class="fh"><svg viewBox="-1 -1 122 82" aria-hidden="true"><path class="gate-walls" d="M0 80L8 14H10.5A7 7 0 0 1 24.5 14H27V27H33V24A2 2 0 0 1 37 24V27H43V24A2 2 0 0 1 47 24V27H53V24A2 2 0 0 1 57 24V27H63V24A2 2 0 0 1 67 24V27H73V24A2 2 0 0 1 77 24V27H83V24A2 2 0 0 1 87 24V27H93V14H95.5A7 7 0 0 1 109.5 14H112L120 80H72V46H48V80Z"/><path class="gate-door" d="M48 46H59V80H48ZM61 46H72V80H61Z"/></svg>${t('fName')}</p>
       <p>${t('fBody')} <a href="https://github.com/SiteQ8">Ali AlEnezi</a>.</p>
     </div>
     <div>

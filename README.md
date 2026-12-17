@@ -1,4 +1,4 @@
-<img src="assets/logo.svg" width="64" alt="Kuwait NBCC mark">
+<img src="assets/logo.svg" width="96" alt="Kuwait NBCC mark, a gate of the old town wall of Kuwait">
 
 # Kuwait NBCC Toolkit
 
@@ -298,11 +298,11 @@ nbcc crosswalk --to cis      # what an existing CIS IG1 programme already earns 
 
 **It carries the official colours of the State of Kuwait.** The palette is the one the State's visual identity of November 2024 sets. Kuwait Blue (Pantone 286 C), the national colour, carries the mark, the current section, links and focus. The green (347 C), red (186 C) and gold (7407 C) of the State emblem only ever mark a state: met, missing or partial. Black and white are the ink and the paper. Where an official colour is too light to carry small text on white, its text takes a deeper shade of the same hue, and a test holds every text colour at 4.5 to 1 or better. The six defensive functions run from the emblem green to Kuwait Blue, and Appendix A sits outside that arc in the gold.
 
-**The mark is a crest, not an emblem.** A shield in Kuwait Blue, ringed in the emblem gold, carrying a check: a defence checked against a baseline. It borrows nothing from the emblem of the State, because this is a readiness aid and not an instrument of the State. Every drawing of it, from the favicon to the app icon, the header and the colophon, comes from three paths in `scripts/logo.mjs`, and a test fails if any file drifts from them.
+**The mark is a gate of the old town wall.** Kuwait walled the town in 1920 and kept the gates when the wall came down in 1957. The mark draws one of them in Kuwait Blue: battered walls, a corner tower with a rounded cap at each end, and six rounded merlons between them, one for each function the controls are grouped under. The double door is in the emblem gold, closed, with a line of light between its leaves. A gate is what the basic controls are, the way in, kept. It borrows nothing from the emblem of the State, because this is a readiness aid and not an instrument of the State. Every drawing of it, from the favicon to the app icon, the header and the colophon, comes from one geometry in `scripts/logo.mjs`, and a test fails if any file drifts from it.
 
 **It is set like an instrument of a state.** The faces are the ones printed Arabic law uses: Amiri, a revival of the Bulaq Press naskh, for the title, and Source Serif 4, a transitional serif cut for legal and academic reading, for the Latin. A wide grotesque said signage. A serif says instrument.
 
-**Arabic leads the masthead in both interface languages**, because Arabic is the language of the State. The title block is centred, opens on the crest and closes on the double rule official printing has used for two centuries. Only the citation and the register below follow the reader's choice of language. The report that goes to a board and to a regulator is set in the same register and the same colours.
+**Arabic leads the masthead in both interface languages**, because Arabic is the language of the State. The title block is centred, opens on the gate and closes on the double rule official printing has used for two centuries. Only the citation and the register below follow the reader's choice of language. The report that goes to a board and to a regulator is set in the same register and the same colours.
 
 Raising the gravity of a page raises the duty to say what it is not, so the front matter states its own status: a readiness aid, not an official instrument, with no standing before the NCSC.
 

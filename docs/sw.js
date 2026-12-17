@@ -1,5 +1,5 @@
 /* Written by scripts/build-site.mjs. Do not edit; rebuild instead. */
-const VERSION = 'nbcc-485461fdac34';
+const VERSION = 'nbcc-54f5338ab171';
 const FILES = ["./","manifest.webmanifest","icons/icon.svg","icons/icon-32.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png","fonts/amiri-700-arabic.woff2","fonts/amiri-700-latin.woff2","fonts/plex-mono-400-latin.woff2","fonts/plex-mono-500-latin.woff2","fonts/plex-sans-arabic-400-arabic.woff2","fonts/plex-sans-arabic-400-latin.woff2","fonts/plex-sans-arabic-500-arabic.woff2","fonts/plex-sans-arabic-500-latin.woff2","fonts/plex-sans-arabic-600-arabic.woff2","fonts/plex-sans-arabic-600-latin.woff2","fonts/source-serif-4-600-latin.woff2"];
 
 self.addEventListener('install', (event) => {

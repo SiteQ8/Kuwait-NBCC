@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { SHIELD, RING, CHECK, VIEWBOX } from './logo.mjs';
+import { GATE, DOOR, VIEWBOX } from './logo.mjs';
 
 import { REGULATION, FUNCTIONS, CONTROLS, PROFILE_FLAGS } from '../src/catalog.js';
 import { ISO_MAP } from '../src/crosswalk.js';
@@ -67,7 +67,7 @@ export function buildPayload() {
 }
 
 // The mark is drawn from scripts/logo.mjs wherever the page shows it.
-const MARK = { __SHIELD__: SHIELD, __RING__: RING, __CHECK__: CHECK, __VIEWBOX__: VIEWBOX };
+const MARK = { __GATE__: GATE, __DOOR__: DOOR, __VIEWBOX__: VIEWBOX };
 
 export function buildSite() {
   const template = readFileSync(resolve(root, 'site/app.html'), 'utf8');

@@ -1,17 +1,23 @@
 /*
- * The mark: a shield in the national blue, ringed in the gold of the State
- * emblem, carrying a check.
+ * The mark: a gate of the old town wall of Kuwait, in the national blue, with
+ * its double door in the gold of the State emblem.
  *
- * It says what the toolkit is for, a defence that is checked against a
- * baseline, in the official colours of the State of Kuwait as its visual
+ * It is drawn after the gates of the wall Kuwait built in 1920, which were kept
+ * when the wall itself came down in 1957: battered mud walls, a corner tower
+ * with a rounded cap at each end, a parapet of rounded merlons, and a wooden
+ * double door. Six merlons stand between the towers, one for each function the
+ * controls are grouped under, and the door is closed with a line of light
+ * between its leaves. A gate is what the basic controls are: the way in, kept.
+ *
+ * The colours are the official colours of the State of Kuwait as its visual
  * identity of November 2024 sets them: Kuwait Blue (Pantone 286 C) and the
  * emblem gold (Pantone 7407 C), with white. It borrows no emblem of the State,
  * because this is a readiness aid and not an instrument of the State.
  *
- * Every drawing of the mark comes from the three paths below, so the favicon,
- * the app icons, the page header, the masthead and the colophon cannot drift
- * apart. Run this after changing a path and commit what it writes; a test
- * compares the files with what this produces.
+ * Every drawing of the mark comes from the geometry below, so the favicon, the
+ * app icons, the page header, the masthead and the colophon cannot drift apart.
+ * Run this after changing a number and commit what it writes; a test compares
+ * the files with what this produces.
  */
 
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -23,58 +29,87 @@ const root = resolve(here, '..');
 
 export const COLORS = { blue: '#0033A0', gold: '#CBA052', white: '#FFFFFF', ink: '#000000' };
 
-// Drawn on a 100 unit square: a flat head, straight flanks to half height, and
-// two curves meeting at the point. The ring follows the shield seven units in,
-// and the check sits on the optical centre of the field.
-export const SHIELD = 'M14 5H86V47C86 71 71 85 50 95C29 85 14 71 14 47Z';
-export const RING = 'M21 12H79V47C79 66 67.5 77.5 50 86.5C32.5 77.5 21 66 21 47Z';
-export const CHECK = 'M30.5 50.5L44.5 64.5L70.5 38.5';
-export const RING_WIDTH = 2.6;
-export const CHECK_WIDTH = 10;
-// The box the shield occupies, with one unit of air, for drawing it inline.
-export const VIEWBOX = '13 4 74 92';
+// Drawn on a box 120 units wide and 80 high, with the ground line at the
+// bottom. The walls lean in by eight units from the ground to the tower tops,
+// as the mud walls of the gates do; every other measure is a whole unit.
+export const GRID = {
+  width: 120, height: 80,
+  batter: 8, towerTop: 14, towerWidth: 19, capRadius: 7,
+  parapet: 27, merlons: 6, merlonWidth: 4, merlonGap: 6, merlonHeight: 5,
+  doorWidth: 24, doorTop: 46, seam: 2
+};
 
-function crest({ field = COLORS.blue, ring = COLORS.gold, check = COLORS.white, edge = null } = {}) {
-  const outline = edge ? ` stroke="${edge}" stroke-width="5" paint-order="stroke"` : '';
-  return `<path fill="${field}"${outline} d="${SHIELD}"/>`
-    + (ring ? `<path fill="none" stroke="${ring}" stroke-width="${RING_WIDTH}" d="${RING}"/>` : '')
-    + `<path fill="none" stroke="${check}" stroke-width="${CHECK_WIDTH}" stroke-linecap="butt" stroke-linejoin="miter" d="${CHECK}"/>`;
+const n = (v) => +v.toFixed(3);
+
+function draw(g) {
+  const mid = g.width / 2;
+  const leftOut = g.batter, leftIn = g.batter + g.towerWidth;
+  const rightOut = g.width - g.batter, rightIn = rightOut - g.towerWidth;
+  const r = g.capRadius, mr = g.merlonWidth / 2;
+  const cap = (c) => `H${n(c - r)}A${r} ${r} 0 0 1 ${n(c + r)} ${g.towerTop}`;
+  let gate = `M0 ${g.height}L${leftOut} ${g.towerTop}${cap((leftOut + leftIn) / 2)}H${leftIn}V${g.parapet}`;
+  for (let i = 0; i < g.merlons; i++) {
+    const x = leftIn + g.merlonGap * (i + 1) + g.merlonWidth * i;
+    const top = g.parapet - g.merlonHeight + mr;
+    gate += `H${n(x)}V${n(top)}A${mr} ${mr} 0 0 1 ${n(x + g.merlonWidth)} ${n(top)}V${g.parapet}`;
+  }
+  const doorLeft = mid - g.doorWidth / 2, doorRight = mid + g.doorWidth / 2, s = g.seam / 2;
+  gate += `H${rightIn}V${g.towerTop}${cap((rightOut + rightIn) / 2)}H${rightOut}L${g.width} ${g.height}`
+    + `H${n(doorRight)}V${g.doorTop}H${n(doorLeft)}V${g.height}Z`;
+  // The two leaves fill the doorway, short of the seam between them.
+  const door = `M${n(doorLeft)} ${g.doorTop}H${n(mid - s)}V${g.height}H${n(doorLeft)}Z`
+    + `M${n(mid + s)} ${g.doorTop}H${n(doorRight)}V${g.height}H${n(mid + s)}Z`;
+  return { gate, door };
 }
 
-/* The shield on its own, transparent around it. */
-export function crestSVG({ title = true, ...colors } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" width="296" height="368">`
-    + (title ? '<title>Kuwait NBCC</title>' : '') + crest(colors) + '</svg>\n';
+// The walls, towers and parapet, with the doorway cut out of them.
+export const GATE = draw(GRID).gate;
+// The two leaves of the door, which sit in the doorway.
+export const DOOR = draw(GRID).door;
+// The box the gate occupies, with one unit of air, for drawing it inline.
+export const VIEWBOX = `-1 -1 ${GRID.width + 2} ${GRID.height + 2}`;
+
+function gate({ walls = COLORS.blue, door = COLORS.gold } = {}) {
+  return `<path fill="${walls}" d="${GATE}"/>` + (door ? `<path fill="${door}" d="${DOOR}"/>` : '');
 }
 
-/* The shield centred on a square ground, for app icons. `scale` is the share
-   of the side the 100 unit drawing takes; `radius` rounds the ground, and is
-   zero where the platform masks the icon itself. */
-export function iconSVG({ px = 512, scale = 0.74, radius = 0, ground = COLORS.white, ring = COLORS.gold } = {}) {
-  const s = (px * scale) / 100;
-  const off = (px - 100 * s) / 2;
-  const r = radius ? ` rx="${+(px * radius).toFixed(2)}"` : '';
+/* The gate on its own, transparent around it. */
+export function gateSVG({ title = true, ...colors } = {}) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" width="366" height="246">`
+    + (title ? '<title>Kuwait NBCC</title>' : '') + gate(colors) + '</svg>\n';
+}
+
+/* The gate on a square of Kuwait Blue, for icons. `scale` is the share of the
+   side the gate's width takes, `radius` rounds the square and is zero where the
+   platform masks the icon itself, and `lift` raises the gate a little above
+   the centre, where a building looks seated rather than sinking. */
+export function iconSVG({ px = 512, scale = 0.7, radius = 0, lift = 0.02, ground = COLORS.blue, walls = COLORS.white, door = COLORS.gold } = {}) {
+  const s = (px * scale) / GRID.width;
+  const x = (px - GRID.width * s) / 2;
+  const y = (px - GRID.height * s) / 2 - px * lift;
+  const r = radius ? ` rx="${n(px * radius)}"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${px} ${px}" width="${px}" height="${px}">`
     + `<rect width="${px}" height="${px}"${r} fill="${ground}"/>`
-    + `<g transform="translate(${+off.toFixed(2)} ${+off.toFixed(2)}) scale(${+s.toFixed(4)})">${crest({ ring })}</g></svg>\n`;
+    + `<g transform="translate(${n(x)} ${n(y)}) scale(${n(s)})">${gate({ walls, door })}</g></svg>\n`;
 }
 
 /* Every file the mark is drawn into. The PNG icons are rendered from these and
    committed beside them. */
 export function markFiles() {
   return {
-    'assets/logo.svg': crestSVG(),
-    // One colour, for print and for anywhere colour is not available.
-    'assets/mark.svg': crestSVG({ field: COLORS.ink, ring: COLORS.white, check: COLORS.white }),
-    // At sixteen pixels the ring turns to mud, so the favicon drops it, and a
-    // white edge keeps the shield readable on a dark tab bar.
-    'docs/icons/icon.svg': crestSVG({ ring: null, edge: COLORS.white }),
-    'assets/icon-app.svg': iconSVG({ px: 512, scale: 0.76, radius: 0.2 }),
+    'assets/logo.svg': gateSVG(),
+    // One colour, for print and for anywhere colour is not available. The door
+    // is left open, since leaves in the same ink would vanish into the wall.
+    'assets/mark.svg': gateSVG({ walls: COLORS.ink, door: null }),
+    // A tab shows the favicon at sixteen pixels on a light or a dark bar, so it
+    // is the gate on its own square of blue, which reads on either.
+    'docs/icons/icon.svg': iconSVG({ px: 64, scale: 0.84, radius: 0.18, lift: 0 }),
+    'assets/icon-app.svg': iconSVG({ px: 512, scale: 0.7, radius: 0.2 }),
     // Platforms crop a maskable icon to a circle of 80 percent of the side, so
-    // the shield keeps inside it and the ground runs to every edge.
+    // the gate keeps inside it and the ground runs to every edge.
     'assets/icon-maskable.svg': iconSVG({ px: 512, scale: 0.6 }),
     // iOS rounds the corners itself and shows any transparency as black.
-    'assets/icon-apple.svg': iconSVG({ px: 180, scale: 0.74 })
+    'assets/icon-apple.svg': iconSVG({ px: 180, scale: 0.7 })
   };
 }
 

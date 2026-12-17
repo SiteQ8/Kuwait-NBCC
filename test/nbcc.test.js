@@ -21,7 +21,7 @@ import { MESSAGES, count } from '../src/messages.js';
 import { DOCUMENTS, getDocument, renderDraft, validateDocuments, DRAFT_STATS } from '../src/drafts.js';
 import { ROLES, buildChecklist, renderChecklist, validateRoles, CHECKLIST_STATS } from '../src/checklists.js';
 import { buildSite, buildPayload, buildManifest, buildServiceWorker, precacheList } from '../scripts/build-site.mjs';
-import { markFiles, COLORS as MARK_COLORS, SHIELD } from '../scripts/logo.mjs';
+import { markFiles, COLORS as MARK_COLORS, GATE, DOOR, GRID } from '../scripts/logo.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = resolve(root, 'bin/nbcc.js');
@@ -2311,8 +2311,27 @@ test('the mark is drawn from one source', () => {
       `${file} has drifted from scripts/logo.mjs. Run node scripts/logo.mjs and commit the result.`);
   }
   const site = buildSite();
-  assert.ok(site.includes(`d="${SHIELD}"`), 'the page does not draw the crest');
-  assert.ok(!/__(SHIELD|RING|CHECK|VIEWBOX|DATA|MARK)__/.test(site), 'a placeholder survived the build');
+  assert.ok(site.includes(`d="${GATE}"`) && site.includes(`d="${DOOR}"`), 'the page does not draw the gate');
+  assert.ok(!/__(GATE|DOOR|VIEWBOX|DATA|MARK)__/.test(site), 'a placeholder survived the build');
+});
+
+test('the gate keeps its six merlons, its door and its symmetry', () => {
+  // One merlon for each of the six functions, and a door of two leaves with
+  // the seam on the axis. A drawing that loses either says something else.
+  assert.equal(GRID.merlons, 6);
+  assert.equal((GATE.match(/A2 2 /g) || []).length, 6, 'the parapet should carry six rounded merlons');
+  assert.equal((DOOR.match(/M/g) || []).length, 2, 'the door should have two leaves');
+  // Every x in the walls has its mirror image about the axis.
+  const xs = [...GATE.matchAll(/[MLHA][^MLHAVZ]*/g)].flatMap((m) => {
+    const nums = m[0].slice(1).trim().split(/[\s,]+/).map(Number);
+    if (m[0][0] === 'H') return [nums[0]];
+    if (m[0][0] === 'A') return [nums[5]];
+    return [nums[0]];
+  });
+  const axis = GRID.width / 2;
+  for (const x of xs) {
+    assert.ok(xs.some((y) => Math.abs((axis - x) - (y - axis)) < 1e-6), `${x} has no mirror in the gate`);
+  }
 });
 
 test('the mark and the page carry the official colours of the State of Kuwait', () => {
