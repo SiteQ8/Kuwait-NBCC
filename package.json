@@ -1,6 +1,6 @@
 {
   "name": "kuwait-nbcc",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "Kuwait NBCC compliance toolkit. Assess, plan and evidence the National Basic Cybersecurity Controls of NCSC Decision No. 2 of 2026.",
   "type": "module",
   "bin": { "nbcc": "./bin/nbcc.js" },
@@ -13,5 +13,5 @@
   "author": "Ali AlEnezi",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/SiteQ8/Kuwait-NBCC.git" },
-  "homepage": "https://siteq8.github.io/Kuwait-NBCC/"
+  "homepage": "https://knbcc.3li.info/"
 }

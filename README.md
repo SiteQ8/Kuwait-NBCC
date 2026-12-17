@@ -1,10 +1,12 @@
+<img src="assets/logo.svg" width="64" alt="Kuwait NBCC mark">
+
 # Kuwait NBCC Toolkit
 
 **National Basic Cybersecurity Controls · NCSC Decision No. 2 of 2026 · الضوابط الوطنية الأساسية للأمن السيبراني**
 
 An open toolkit for the cybersecurity baseline that Kuwait made mandatory in 2026. It holds all 44 controls of Annex (1) as structured data, scores an entity against them, sequences the remaining work against the legal deadline, and produces the evidence pack a regulator can ask for.
 
-**[Open the workbench in your browser](https://siteq8.github.io/Kuwait-NBCC/)** · no install, no account, no upload.
+**[Open the workbench at knbcc.3li.info](https://knbcc.3li.info/)** · no account, no upload, and it installs as an app that opens offline.
 
 ```bash
 npx github:SiteQ8/Kuwait-NBCC deadline
@@ -115,7 +117,7 @@ Every control is assigned to exactly one owning role, and **the split is a parti
 | Human resources | 2 | 18 |
 | Facilities | 1 | 8 |
 
-The same eight sheets are in the [workbench](https://siteq8.github.io/Kuwait-NBCC/) under **Documents**, alongside the starter drafts, and download in the language currently selected with the entity name already filled in. Their output is byte identical to the command line, checked across every role in both languages.
+The same eight sheets are in the [workbench](https://knbcc.3li.info/) under **Documents**, alongside the starter drafts, and download in the language currently selected with the entity name already filled in. Their output is byte identical to the command line, checked across every role in both languages.
 
 Each sheet carries a tick box per check and per evidence artifact, respects scope so an entity with no cloud is not handed the Appendix A sheet, and carries the `national obligation` and `beyond the Annex` markings through. Who owns what is this project's own reading, and every sheet says so, because GOV-1 is the only place the Annex names a role at all.
 
@@ -131,7 +133,7 @@ nbcc draft data-classification --ar --out p.md
 
 **The clauses are generated from the checks**, not written as generic text. A document that satisfies the draft satisfies what the assessment tests, which is a promise a template downloaded from anywhere cannot make. Nine policies and three registers, 279 clauses across 33 controls, in either language.
 
-The same twelve are in the [workbench](https://siteq8.github.io/Kuwait-NBCC/) under **Documents**, where each one shows how many open checks it would help close, taken from the live assessment, so the list answers which document to write first. Downloading uses the entity name already recorded and the language currently selected.
+The same twelve are in the [workbench](https://knbcc.3li.info/) under **Documents**, where each one shows how many open checks it would help close, taken from the live assessment, so the list answers which document to write first. Downloading uses the entity name already recorded and the language currently selected.
 
 Each draft carries the `beyond the Annex` marking through, so a clause the regulation does not actually demand is visible as such inside the policy itself. Every one says on its face that it is a drafting aid with no standing at NCSC.
 
@@ -158,7 +160,9 @@ In the browser workbench each control carries the same register: tick what you h
 
 ### In a browser
 
-The [workbench](https://siteq8.github.io/Kuwait-NBCC/) is a single HTML file. Browse the baseline, click through the assessment, read the plan, export your work as JSON. Everything stays in local storage on your machine, which for an entity recording its own control gaps is the point rather than a limitation.
+The [workbench](https://knbcc.3li.info/) is one page with its fonts and icons beside it, and nothing it loads comes from another site. Browse the baseline, click through the assessment, read the plan, export your work as JSON. Everything stays in local storage on your machine, which for an entity recording its own control gaps is the point rather than a limitation.
+
+Install it from the browser, or on an iPhone with Share and then Add to Home Screen, and it opens like an app, with no connection if need be. The page is fetched from the network first, so a reader who is online always gets the current controls.
 
 Switch to Arabic and the whole instrument switches with it: right to left layout, translated requirements, checks, evidence, cadence and effort. The authoritative English text remains available on demand under each requirement.
 
@@ -292,25 +296,27 @@ nbcc crosswalk --to cis      # what an existing CIS IG1 programme already earns 
 
 ## The design
 
-The page still wore the shape every generated page wears: a dark hero band, then light body, then rounded pill tabs, one neutral sans throughout. Changing the colours inside that shape did not change the shape. So the structure changed instead.
+**It carries the official colours of the State of Kuwait.** The palette is the one the State's visual identity of November 2024 sets. Kuwait Blue (Pantone 286 C), the national colour, carries the mark, the current section, links and focus. The green (347 C), red (186 C) and gold (7407 C) of the State emblem only ever mark a state: met, missing or partial. Black and white are the ink and the paper. Where an official colour is too light to carry small text on white, its text takes a deeper shade of the same hue, and a test holds every text colour at 4.5 to 1 or better. The six defensive functions run from the emblem green to Kuwait Blue, and Appendix A sits outside that arc in the gold.
+
+**The mark is a crest, not an emblem.** A shield in Kuwait Blue, ringed in the emblem gold, carrying a check: a defence checked against a baseline. It borrows nothing from the emblem of the State, because this is a readiness aid and not an instrument of the State. Every drawing of it, from the favicon to the app icon, the header and the colophon, comes from three paths in `scripts/logo.mjs`, and a test fails if any file drifts from them.
 
 **It is set like an instrument of a state.** The faces are the ones printed Arabic law uses: Amiri, a revival of the Bulaq Press naskh, for the title, and Source Serif 4, a transitional serif cut for legal and academic reading, for the Latin. A wide grotesque said signage. A serif says instrument.
 
-**Arabic leads the masthead in both interface languages**, because Arabic is the language of the State. The title block is centred, opens on a monochrome device rather than a green app icon, and closes on the double rule official printing has used for two centuries. Only the citation and the register below follow the reader's choice of language. The report that goes to a board and to a regulator is set in the same register.
+**Arabic leads the masthead in both interface languages**, because Arabic is the language of the State. The title block is centred, opens on the crest and closes on the double rule official printing has used for two centuries. Only the citation and the register below follow the reader's choice of language. The report that goes to a board and to a regulator is set in the same register and the same colours.
 
 Raising the gravity of a page raises the duty to say what it is not, so the front matter states its own status: a readiness aid, not an official instrument, with no standing before the NCSC.
 
-**The page opens on front matter.** What was there was a sentence set very large, which is how a product announces itself to someone who has not heard of it. The reader here is a compliance officer who already knows the Decision exists. The opening is now what the front matter of a standard is: a ruled two column register of the instrument, its gazette citation, the issuing authority, who it binds, when it falls due, its size and which language text governs. Every figure is read from the catalog, so the page cannot disagree with the controls below it. The title block carries the instrument's name in both languages, as a bilingual instrument's title page does.
+**The page opens on front matter.** The reader here is a compliance officer who already knows the Decision exists. The opening is what the front matter of a standard is: a ruled two column register of the instrument, its gazette citation, the issuing authority, who it binds, when it falls due, its size and which language text governs. Every figure is read from the catalog, so the page cannot disagree with the controls below it.
 
-**The deadline is page furniture now.** It used to sit inside the dark hero, which only the first tab showed, so it scrolled away the moment you started working. It is the second row of the sticky chrome: on every tab, in both languages, always on screen. An entity does not stop owing 5 October 2027 because it changed tab, and the tool should not pretend otherwise. On a phone the rail keeps its two end dates and drops the interior captions, which collided.
+**The deadline is page furniture.** It is the second row of the sticky chrome: on every tab, in both languages, always on screen, drawn at the full width it occupies. Today is marked on it with the days left wherever there is room between the captions, and the deadline itself is drawn in the flag red. On a phone the rail keeps its two end dates and the days left, and drops the interior captions, which collided.
 
-**The dark band is gone.** The page opens on the sheet. White paper, one accent, rules instead of boxes, because this is a legal instrument with a register of numbered obligations and not a product dashboard. The report's five figures were bordered tiles and are now a ruled row.
+**The score is a ledger.** Six coloured figures on a dark card is the panel every dashboard reaches for. The assessment now opens on a ruled ledger on the sheet: one lead figure and its band, the rest as entries sharing a hairline, figures in ink, and one bar for the figure the work is driving. The plan draws open work and the time left as two bars from one start on one scale, so an overrun shows as length instead of a bar capped at full.
 
-**The headline has a face.** Archivo carries a width axis, so the display type is set wide, which reads like the lettering on a public building rather than the tight grotesque every generated page reaches for. Arabic keeps the body family and is explicitly excluded from the width axis, because there is no wide Arabic cut and stretching one breaks the joins of a connected script. A test holds that exclusion.
+**It installs as an app.** A manifest, icons and a service worker let a phone or a desktop install the workbench and open it with no connection. The fonts are served from the site rather than from a font service, which is what makes it work offline and keeps the promise that nothing leaves the browser.
 
 **Pills became rules.** The current section is marked by a rule under it, the way a register marks a place.
 
-Underneath, the earlier work stands. The six defensive functions are one analogous arc that darkens along the sequence, so the colour says where in the sequence a control sits, and Appendix A leaves the arc because it applies only to an entity that consumes public cloud. Type is nine steps off a 16px base and spacing is twelve, replacing thirty and thirty one loose values. A raw rem, a raw tracking value or a raw spacing value anywhere in the stylesheet fails the build.
+Underneath, the earlier work stands. Type is nine steps off a 16px base and spacing is twelve, replacing thirty and thirty one loose values. A raw rem, a raw tracking value, a raw spacing value or a colour outside the token block anywhere in the stylesheet fails the build. Arabic counts agree with the noun they count, in the plan and the documents as well as in the front matter.
 
 ## Hostile input
 
@@ -326,9 +332,9 @@ The report escapes everything, checked by generating one from a file carrying sc
 
 ## Accessibility
 
-Checked rather than claimed. Every text colour was measured against its real background in a browser across all five surfaces in both languages, and the secondary slate and the ochre both had to darken to clear the 4.5 to 1 ratio WCAG AA asks for. Tokens are asserted in the test suite so a future palette change cannot quietly drop below it.
+Checked rather than claimed. Every text colour is held to the 4.5 to 1 ratio WCAG AA asks for against the paper, in the test suite, so a future palette change cannot quietly drop below it. The official green and gold are too light for small text on white, so they fill and their text takes the deeper shades.
 
-Also: every tab stop shows a visible focus indicator, the skip link is the first stop and appears when focused, tabs and panels reference each other, there is one `h1` and no skipped heading levels, score changes are announced in a polite live region, and `prefers-reduced-motion` is honoured.
+Also: every tab stop shows a visible focus indicator, the skip link is the first stop and appears when focused, tabs and panels reference each other and the arrow keys move along the tabs, there is one `h1` and no skipped heading levels, score changes are announced in a polite live region, and `prefers-reduced-motion` is honoured.
 
 ## Verified against the gazette
 
@@ -360,11 +366,12 @@ Node 18 or newer. No runtime dependencies.
 ```bash
 git clone https://github.com/SiteQ8/Kuwait-NBCC.git
 cd Kuwait-NBCC
-node --test test/*.test.js     # 175 tests
-node scripts/build-site.mjs    # regenerate docs/index.html from the catalog
+node --test test/*.test.js     # 183 tests
+node scripts/logo.mjs          # redraw the mark into assets/ and docs/icons/
+node scripts/build-site.mjs    # regenerate docs/index.html, the manifest and the service worker
 ```
 
-The web workbench is generated from the same catalog the CLI reads, and a test fails if `docs/index.html` falls behind. The page can never disagree with the tool.
+The web workbench is generated from the same catalog the CLI reads, and a test fails if `docs/index.html`, `docs/manifest.webmanifest`, `docs/sw.js` or a drawing of the mark falls behind. The page can never disagree with the tool.
 
 ## License
 

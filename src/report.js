@@ -243,16 +243,16 @@ const REPORT_CSS = `
 
 
 ${BASE_CSS}
-.masthead{background:var(--ink); color:var(--paper); padding:34px 0 30px}
+.masthead{background:var(--blue); color:var(--paper); padding:34px 0 30px}
 .masthead .wrap{display:flex; flex-wrap:wrap; gap:26px; justify-content:space-between; align-items:flex-end}
 .masthead h1{color:var(--paper); max-width:22ch; font-family:var(--display); font-weight:700;
   letter-spacing:-.015em}
 [dir=rtl] .masthead h1{font-family:var(--naskh); letter-spacing:normal; line-height:1.45}
 h2{font-family:var(--display); font-weight:700; letter-spacing:-.012em}
 [dir=rtl] h2{font-family:var(--naskh); letter-spacing:normal; line-height:1.5}
-.masthead .kicker{color:#9FBBAE; font-size:.95rem; margin-bottom:9px}
+.masthead .kicker{color:var(--on-blue); font-size:.95rem; margin-bottom:9px}
 .masthead dl{margin:0; display:grid; grid-template-columns:auto auto; gap:3px 18px; font-size:.88rem}
-.masthead dt{color:#8FA6AE}
+.masthead dt{color:var(--on-blue)}
 .masthead dd{margin:0; font-family:var(--mono); font-variant-numeric:tabular-nums}
 section{padding:34px 0; border-top:1px solid var(--line)}
 section:first-of-type{border-top:none}
@@ -275,7 +275,7 @@ section:first-of-type{border-top:none}
 .finding .fix{color:var(--slate); font-size:.85rem; margin-top:3px}
 .sev{font-size:.74rem; font-weight:600; padding:2px 8px; border-radius:100px; text-align:center; align-self:start}
 .sev-high{background:var(--crimson-soft); color:var(--crimson)}
-.sev-medium{background:var(--ochre-soft); color:#8A6508}
+.sev-medium{background:var(--ochre-soft); color:var(--ochre)}
 .sev-low{background:var(--paper-alt); color:var(--slate)}
 /* The printed report is a register too, so entries are ruled rather than boxed
    and 44 of them stack without becoming 44 objects on the page. */
@@ -312,8 +312,8 @@ details.ctl[open] > summary{padding-bottom:3px}
 .chk .i{font-family:var(--mono); color:var(--slate-soft); font-size:.78rem; padding-top:2px}
 .meta{display:flex; gap:8px 20px; flex-wrap:wrap; font-size:.84rem; color:var(--slate); margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
 .meta b{color:var(--ink); font-weight:600}
-footer{background:var(--ink); color:#9FB2BA; padding:26px 0; font-size:.85rem}
-footer a{color:#9FD5B4}
+footer{background:var(--blue); color:var(--on-blue); padding:26px 0; font-size:.85rem}
+footer a{color:var(--paper)}
 @media(max-width:640px){
   .fnrow{grid-template-columns:96px 1fr 54px; gap:10px}
   .finding{grid-template-columns:1fr; gap:5px}
@@ -488,7 +488,7 @@ export function renderReport(assessment, options = {}) {
     <div>
       <div class="kicker">${esc(tr('kicker', isAr() ? REGULATION.decisionAr : REGULATION.decision, isAr() ? REGULATION.titleAr : REGULATION.title))}</div>
       <h1>${esc(entityName)}</h1>
-      <p style="color:#B9CDD5;margin:10px 0 0;max-width:56ch;font-size:.95rem">
+      <p style="color:var(--on-blue);margin:10px 0 0;max-width:56ch;font-size:.95rem">
         ${esc(tr('subtitle'))}
       </p>
     </div>

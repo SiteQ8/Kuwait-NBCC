@@ -20,7 +20,8 @@ import { rollUp, renderPortfolioCSV, SYSTEMIC_SHARE } from '../src/portfolio.js'
 import { MESSAGES, count } from '../src/messages.js';
 import { DOCUMENTS, getDocument, renderDraft, validateDocuments, DRAFT_STATS } from '../src/drafts.js';
 import { ROLES, buildChecklist, renderChecklist, validateRoles, CHECKLIST_STATS } from '../src/checklists.js';
-import { buildSite, buildPayload } from '../scripts/build-site.mjs';
+import { buildSite, buildPayload, buildManifest, buildServiceWorker, precacheList } from '../scripts/build-site.mjs';
+import { markFiles, COLORS as MARK_COLORS, SHIELD } from '../scripts/logo.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = resolve(root, 'bin/nbcc.js');
@@ -501,14 +502,15 @@ test('the compliance measure draws inside its own canvas in both languages', () 
   }
 });
 
-test('the hero tally cells cannot push into each other', () => {
+test('the readiness ledger cells cannot push into each other', () => {
   // As flex items without a minimum width, a long label grew its own cell and
-  // printed on the same line as the next one.
+  // printed on the same line as the next one. That was the hero tally, which
+  // the ruled readiness ledger has replaced, so the rule now holds the ledger.
   const css = buildSite();
-  assert.ok(css.includes('grid-template-columns:repeat(4,minmax(0,1fr))'),
-    'the tally must be a grid with shrinkable columns');
-  assert.ok(css.includes('.tally div{min-width:0'),
-    'a tally cell must be allowed to shrink below its content');
+  assert.ok(css.includes('.led-cells{display:grid; grid-template-columns:repeat(5,minmax(0,1fr))'),
+    'the ledger must be a grid with shrinkable columns');
+  assert.ok(css.includes('.led-cells > div{min-width:0'),
+    'a ledger cell must be allowed to shrink below its content');
 });
 
 /* ------------------------------------------------------------- hostile input */
@@ -736,7 +738,9 @@ test('the skip link is reachable rather than parked off screen', () => {
 
 test('text colours meet the contrast the interface promises', () => {
   // These were measured against the paper background in a browser. The
-  // secondary slate and the ochre both had to darken to clear 4.5 to 1.
+  // secondary slate and the ochre both had to darken to clear 4.5 to 1. The
+  // official green and gold of the State emblem are fills: their text takes
+  // the deeper shades named -ink, and those are what is held to 4.5 to 1.
   const html = buildSite();
   const tok = (name) => (html.match(new RegExp(`--${name}\\s*:\\s*(#[0-9A-Fa-f]{6})`)) || [])[1];
   const lum = (hex) => {
@@ -749,7 +753,7 @@ test('text colours meet the contrast the interface promises', () => {
     return (x + 0.05) / (y + 0.05);
   };
   const paper = tok('paper');
-  for (const name of ['slate', 'slate-2', 'ochre', 'crimson', 'green', 'ink']) {
+  for (const name of ['slate', 'slate-2', 'gold-ink', 'red', 'green-ink', 'blue', 'kblue', 'ink']) {
     const c = tok(name);
     assert.ok(c, `token --${name} is missing`);
     assert.ok(ratio(c, paper) >= 4.5,
@@ -2250,6 +2254,126 @@ test('the example assessment shipped in templates still scores', () => {
   const r = assess(doc);
   assert.ok(r.scores.implementation > 0 && r.scores.implementation < 100);
   assert.ok(r.findings.length > 0, 'the example should demonstrate findings');
+});
+
+/* --------------------------------------------------------- the installed app */
+
+test('the workbench is served at knbcc.3li.info', () => {
+  // GitHub Pages reads the custom domain from the CNAME file in the folder it
+  // publishes, and every address the project prints has to agree with it.
+  assert.equal(readFileSync(resolve(root, 'docs/CNAME'), 'utf8'), 'knbcc.3li.info\n');
+  const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+  assert.equal(pkg.homepage, 'https://knbcc.3li.info/');
+  const site = buildSite();
+  assert.ok(site.includes('<link rel="canonical" href="https://knbcc.3li.info/">'));
+  assert.ok(site.includes('<meta property="og:url" content="https://knbcc.3li.info/">'));
+  for (const file of ['README.md', 'package.json', 'SKILL.md', 'site/app.html']) {
+    assert.ok(!readFileSync(resolve(root, file), 'utf8').includes('siteq8.github.io/Kuwait-NBCC'),
+      `${file} still points at the old address`);
+  }
+});
+
+test('the manifest and the service worker are in step with the build', () => {
+  assert.equal(readFileSync(resolve(root, 'docs/manifest.webmanifest'), 'utf8'), buildManifest(),
+    'docs/manifest.webmanifest is stale. Run node scripts/build-site.mjs and commit the result.');
+  assert.equal(readFileSync(resolve(root, 'docs/sw.js'), 'utf8'), buildServiceWorker(),
+    'docs/sw.js is stale. Run node scripts/build-site.mjs and commit the result.');
+  // Everything the worker keeps for offline use has to exist, or installing it fails.
+  for (const f of precacheList()) {
+    if (f === './') continue;
+    assert.ok(existsSync(resolve(root, 'docs', f)), `the service worker keeps ${f}, which does not exist`);
+  }
+  const site = buildSite();
+  assert.ok(site.includes('<link rel="manifest" href="manifest.webmanifest">'));
+  assert.ok(/serviceWorker\.register\('sw\.js'\)/.test(site), 'the page never registers its worker');
+});
+
+test('every icon the manifest names exists at the size it claims', () => {
+  // A PNG states its width and height in the IHDR chunk, bytes 16 to 23.
+  const size = (file) => {
+    const b = readFileSync(resolve(root, 'docs', file));
+    return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`;
+  };
+  const manifest = JSON.parse(buildManifest());
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some((i) => i.purpose === 'maskable'), 'Android needs a maskable icon');
+  for (const icon of manifest.icons) assert.equal(size(icon.src), icon.sizes, `${icon.src} is not ${icon.sizes}`);
+  assert.equal(size('icons/apple-touch-icon.png'), '180x180');
+  assert.equal(size('icons/icon-32.png'), '32x32');
+  assert.equal(size('og.png'), '1200x630');
+});
+
+test('the mark is drawn from one source', () => {
+  // The favicon, the app icons and the inline drawings all come from the paths
+  // in scripts/logo.mjs, so a hand edit to one of them is drift.
+  for (const [file, body] of Object.entries(markFiles())) {
+    assert.equal(readFileSync(resolve(root, file), 'utf8'), body,
+      `${file} has drifted from scripts/logo.mjs. Run node scripts/logo.mjs and commit the result.`);
+  }
+  const site = buildSite();
+  assert.ok(site.includes(`d="${SHIELD}"`), 'the page does not draw the crest');
+  assert.ok(!/__(SHIELD|RING|CHECK|VIEWBOX|DATA|MARK)__/.test(site), 'a placeholder survived the build');
+});
+
+test('the mark and the page carry the official colours of the State of Kuwait', () => {
+  // Kuwait Blue is the national colour of the State's visual identity of
+  // November 2024; the gold, green and red are the colours of the State
+  // emblem; black and white are the ink and the paper.
+  assert.equal(MARK_COLORS.blue, '#0033A0');
+  assert.equal(MARK_COLORS.gold, '#CBA052');
+  const css = buildSite().match(/<style>([\s\S]*?)<\/style>/)[1];
+  for (const [token, hex] of [['kblue', '#0033A0'], ['gold', '#CBA052'], ['green', '#009A44'],
+    ['red', '#C8102E'], ['ink', '#000000'], ['paper', '#FFFFFF']]) {
+    assert.ok(new RegExp(`--${token}:${hex}[;\\s]`).test(css), `--${token} should be ${hex}`);
+  }
+  // The arc of functions runs from the emblem green to Kuwait Blue.
+  assert.equal(FUNCTIONS.find((f) => f.id === 'GOV').color, '#009A44');
+  assert.equal(FUNCTIONS.find((f) => f.id === 'RC').color, '#0033A0');
+});
+
+test('colours and faces live in the token block, not in the rules', () => {
+  // A colour written into a rule is a colour the palette cannot change. The
+  // token block and the font faces may name them; nothing after them may.
+  const site = buildSite();
+  const css = site.match(/<style>([\s\S]*?)<\/style>/)[1];
+  const rules = css.slice(css.indexOf('}', css.indexOf(':root{')) + 1)
+    .replace(/@font-face\{[^}]*\}/g, '');
+  const literal = rules.match(/#[0-9A-Fa-f]{3,8}\b|rgba?\(|hsla?\(/g) || [];
+  assert.deepEqual(literal, [], `colour literals outside the tokens: ${literal.join(', ')}`);
+  const faces = [...rules.matchAll(/font-family:\s*([^;}]+)/g)].map((m) => m[1].trim())
+    .filter((v) => !v.startsWith('var(') && v !== 'inherit');
+  assert.deepEqual(faces, [], `font families outside the tokens: ${faces.join(', ')}`);
+  // And no markup or script sets a colour of its own.
+  const body = site.slice(site.indexOf('</style>'));
+  assert.ok(!/style="[^"]*(#[0-9A-Fa-f]{3,8}|rgb)/.test(body), 'an inline style sets a colour');
+  assert.ok(/html,body\{overflow-x:clip\}/.test(css), 'the page must clip sideways overflow on html and body');
+});
+
+test('the workbench loads nothing from another site', () => {
+  // The page promises that nothing typed leaves the browser, and a font
+  // service still sees every visit, so the faces are served from the site.
+  const site = buildSite();
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(site), 'the page still calls a font service');
+  const faces = [...site.matchAll(/src:url\(([^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(faces.length >= 8, 'the font faces are missing');
+  for (const f of faces) {
+    assert.ok(f.startsWith('fonts/') && existsSync(resolve(root, 'docs', f)), `${f} is not served from the site`);
+  }
+  assert.ok(existsSync(resolve(root, 'docs/fonts/LICENSE.md')), 'the fonts ship without their licence');
+});
+
+test('Arabic copy on the page keeps its full stop for the end', () => {
+  // A full stop belongs at the end of an Arabic sentence, and the clauses
+  // before it are joined by conjunctions rather than cut into sentences.
+  const site = readFileSync(resolve(root, 'site/app.html'), 'utf8');
+  const table = site.slice(site.indexOf('  ar:{'), site.indexOf('function t('));
+  const about = site.slice(site.indexOf('const ar = `'), site.indexOf('document.getElementById(\'aboutBody\')'));
+  const cut = /[\u0600-\u06FF][^'`\n]*?\.\s+[\u0600-\u06FF]/;
+  for (const [name, text] of [['string table', table], ['about panel', about]]) {
+    for (const piece of text.split(/['`]/).filter((x) => /[\u0600-\u06FF]/.test(x))) {
+      assert.ok(!cut.test(piece), `the ${name} has a full stop mid passage: ${piece.slice(0, 60)}`);
+    }
+  }
 });
 
 /* -------------------------------------------------------------- README */

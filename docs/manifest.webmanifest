@@ -1,0 +1,46 @@
+{
+  "name": "Kuwait NBCC Toolkit",
+  "short_name": "Kuwait NBCC",
+  "description": "Assess and evidence readiness for the Kuwait National Basic Cybersecurity Controls, Annex (1) to NCSC Decision No. 2 of 2026. Everything stays on this device.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "en",
+  "dir": "auto",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "categories": [
+    "productivity",
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Assess",
+      "url": "./#assess"
+    },
+    {
+      "name": "Plan",
+      "url": "./#plan"
+    }
+  ]
+}

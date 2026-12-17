@@ -1,11 +1,12 @@
 /*
  * Design tokens shared by the generated report and the web workbench.
  *
- * The palette is drawn from the subject rather than from a template. The paper
- * carries the green of the Kuwaiti flag rather than announcing it with an
- * accent on a warm cream, which is the commonest look of a generated page, and
- * the ink is a green black mixed from that same green rather than a tint of
- * neutral. The alert tones are the flag red and a desert ochre. Type
+ * The palette is the official colours of the State of Kuwait, as its visual
+ * identity of November 2024 sets them: Kuwait Blue, the national colour, for
+ * the masthead, links and the elapsed window; the green, red and gold of the
+ * State emblem for what is met, what is missing and what is partial; black
+ * and white for the ink and the paper. Where an official colour is too light
+ * to carry small text on white, the text takes a deeper shade of it. Type
  * is IBM Plex Sans Arabic, which carries Latin and Arabic in one family so a
  * bilingual instrument does not change voice when it changes script, with IBM
  * Plex Mono reserved for control identifiers and figures, which genuinely are
@@ -13,25 +14,29 @@
  */
 
 export const TOKENS = {
-  ink: '#0A1A12',
-  inkSoft: '#17332A',
+  ink: '#000000',
+  inkSoft: '#1A1F2B',
   paper: '#FFFFFF',
-  paperAlt: '#F2F5F1',
-  line: '#DDE3DB',
-  green: '#056839',
-  greenSoft: '#E4EFE7',
-  ochre: '#8A6203',
-  ochreSoft: '#F7EEDA',
-  crimson: '#B3202E',
-  crimsonSoft: '#F8E5E6',
-  slate: '#566A5F',
-  slateSoft: '#7E8C82'
+  paperAlt: '#F4F6FA',
+  line: '#DDE2EB',
+  blue: '#0033A0',
+  blueSoft: '#E6EBF6',
+  onBlue: '#D5DEF0',
+  green: '#007A3D',
+  greenSoft: '#E5F5EC',
+  ochre: '#7A5C12',
+  ochreSoft: '#FAF3E5',
+  crimson: '#C8102E',
+  crimsonSoft: '#FAE7EA',
+  slate: '#525C6E',
+  slateSoft: '#5B6577'
 };
 
 export const BASE_CSS = `
 :root{
   --ink:${TOKENS.ink}; --ink-soft:${TOKENS.inkSoft};
   --paper:${TOKENS.paper}; --paper-alt:${TOKENS.paperAlt};
+  --blue:${TOKENS.blue}; --blue-soft:${TOKENS.blueSoft}; --on-blue:${TOKENS.onBlue};
   --line:${TOKENS.line}; --green:${TOKENS.green}; --green-soft:${TOKENS.greenSoft};
   --ochre:${TOKENS.ochre}; --ochre-soft:${TOKENS.ochreSoft};
   --crimson:${TOKENS.crimson}; --crimson-soft:${TOKENS.crimsonSoft};
@@ -58,9 +63,9 @@ h1{font-size:clamp(1.9rem,4.2vw,3rem); font-weight:600}
 h2{font-size:clamp(1.3rem,2.4vw,1.7rem)}
 h3{font-size:1.05rem}
 p{margin:0 0 1em}
-a{color:var(--green); text-underline-offset:3px}
+a{color:var(--blue); text-underline-offset:3px}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{
-  outline:2.5px solid var(--green); outline-offset:2px; border-radius:3px;
+  outline:2.5px solid var(--blue); outline-offset:2px; border-radius:3px;
 }
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
 .mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
@@ -78,10 +83,10 @@ tbody tr:last-child td{border-bottom:none}
   display:inline-block; padding:2px 9px; border-radius:100px;
   font-size:.76rem; font-weight:600; border:1px solid transparent; white-space:nowrap;
 }
-.pill-met{background:var(--green-soft); color:var(--green); border-color:#BFD9C7}
-.pill-partial{background:var(--ochre-soft); color:#8A6508; border-color:#E4D3A6}
-.pill-gap{background:var(--crimson-soft); color:var(--crimson); border-color:#EBC4C7}
-.pill-exception{background:#E8EEF3; color:#2C5876; border-color:#C3D3DF}
+.pill-met{background:var(--green-soft); color:var(--green); border-color:#B3E1C6}
+.pill-partial{background:var(--ochre-soft); color:var(--ochre); border-color:#E9D6AE}
+.pill-gap{background:var(--crimson-soft); color:var(--crimson); border-color:#EFB7C0}
+.pill-exception{background:#E6EFFA; color:#0762C8; border-color:#B5CDEE}
 .pill-na,.pill-unassessed,.pill-unknown{background:var(--paper-alt); color:var(--slate); border-color:var(--line)}
 .bar{height:7px; background:var(--paper-alt); border-radius:100px; overflow:hidden}
 .bar > i{display:block; height:100%; border-radius:100px}
@@ -146,11 +151,11 @@ export function windowScaleSVG(status, opts = {}) {
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" direction="ltr" style="width:100%;height:auto;display:block;direction:ltr" role="img"
   aria-label="Compliance window from ${status.publishedOn} to ${status.deadline}, ${status.elapsedPercent} percent elapsed">
   <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${TOKENS.line}" stroke-width="3"/>
-  <line x1="${padL}" y1="${y}" x2="${x.toFixed(1)}" y2="${y}" stroke="${TOKENS.green}" stroke-width="3"/>
-  <line x1="${padL + 1}" y1="${y - 14}" x2="${padL + 1}" y2="${y + 14}" stroke="${TOKENS.green}" stroke-width="2.5"/>
+  <line x1="${padL}" y1="${y}" x2="${x.toFixed(1)}" y2="${y}" stroke="${TOKENS.blue}" stroke-width="3"/>
+  <line x1="${padL + 1}" y1="${y - 14}" x2="${padL + 1}" y2="${y + 14}" stroke="${TOKENS.blue}" stroke-width="2.5"/>
   ${cap(padL, 'start', status.publishedOn, opts.lang === 'ar' ? 'النشر' : 'published')}
   ${tickMarkup}
-  <line x1="${w - padR - 1}" y1="${y - 15}" x2="${w - padR - 1}" y2="${y + 15}" stroke="${TOKENS.ink}" stroke-width="3"/>
+  <line x1="${w - padR - 1}" y1="${y - 15}" x2="${w - padR - 1}" y2="${y + 15}" stroke="${TOKENS.crimson}" stroke-width="3"/>
   ${cap(w - padR, 'end', status.deadline, endLabel)}
   <line x1="${x.toFixed(1)}" y1="${y - 17}" x2="${x.toFixed(1)}" y2="${y + 17}" stroke="${TOKENS.ink}" stroke-width="2"/>
   <circle cx="${x.toFixed(1)}" cy="${y}" r="4" fill="${TOKENS.ink}"/>
@@ -176,14 +181,14 @@ export function statusPill(state, lang = 'en') {
 }
 
 /*
- * A score runs from a gap to met, so the ramp runs crimson to green and does
- * not detour through a stock blue and a chocolate on the way. Every step clears
- * 4.5:1 on the paper.
+ * A score runs from a gap to met, so the ramp runs from the flag red through
+ * the emblem gold to the green, and each step between is the even mix of the
+ * two official colours either side of it. Every step clears 4.5:1 on the paper.
  */
 export function scoreColor(percent) {
   if (percent >= 95) return TOKENS.green;
-  if (percent >= 75) return '#4A6B1E';
+  if (percent >= 75) return '#3D6B28';
   if (percent >= 50) return TOKENS.ochre;
-  if (percent >= 25) return '#A4471A';
+  if (percent >= 25) return '#A13620';
   return TOKENS.crimson;
 }

@@ -1,14 +1,19 @@
 /*
- * Builds docs/index.html from site/app.html by injecting the catalog.
+ * Builds docs/index.html from site/app.html by injecting the catalog and the
+ * mark, and writes the two files that make the workbench installable: the web
+ * app manifest and the service worker that keeps it working offline.
  *
  * The site and the command line tool read the same control data, so the page
- * cannot drift from the CLI. Run this after any edit to src/controls or to the
- * crosswalk, and the test suite will fail if the shipped page falls behind.
+ * cannot drift from the CLI. Run this after any edit to src/controls, to the
+ * crosswalk, to the page or to the mark, and the test suite will fail if any
+ * shipped file falls behind.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { SHIELD, RING, CHECK, VIEWBOX } from './logo.mjs';
 
 import { REGULATION, FUNCTIONS, CONTROLS, PROFILE_FLAGS } from '../src/catalog.js';
 import { ISO_MAP } from '../src/crosswalk.js';
@@ -61,24 +66,120 @@ export function buildPayload() {
   };
 }
 
+// The mark is drawn from scripts/logo.mjs wherever the page shows it.
+const MARK = { __SHIELD__: SHIELD, __RING__: RING, __CHECK__: CHECK, __VIEWBOX__: VIEWBOX };
+
 export function buildSite() {
   const template = readFileSync(resolve(root, 'site/app.html'), 'utf8');
-  if (!template.includes('__DATA__')) {
-    throw new Error('site/app.html no longer contains the __DATA__ placeholder.');
+  for (const key of ['__DATA__', ...Object.keys(MARK)]) {
+    if (!template.includes(key)) {
+      throw new Error(`site/app.html no longer contains the ${key} placeholder.`);
+    }
   }
   // The payload sits inside a script tag of type application/json, so the only
   // sequence that can break out of it is a literal closing script tag.
   const json = JSON.stringify(buildPayload()).replace(/<\/script/gi, '<\\/script');
-  return template.replace('__DATA__', json);
+  let html = template;
+  for (const [key, value] of Object.entries(MARK)) html = html.split(key).join(value);
+  return html.replace('__DATA__', () => json);
+}
+
+/* The installed app. Names, colours and icons here are what a phone shows on
+   its home screen and while the app opens. */
+export function buildManifest() {
+  return JSON.stringify({
+    name: 'Kuwait NBCC Toolkit',
+    short_name: 'Kuwait NBCC',
+    description: 'Assess and evidence readiness for the Kuwait National Basic Cybersecurity Controls, '
+      + 'Annex (1) to NCSC Decision No. 2 of 2026. Everything stays on this device.',
+    id: './',
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    lang: 'en',
+    dir: 'auto',
+    background_color: '#FFFFFF',
+    theme_color: '#FFFFFF',
+    categories: ['productivity', 'business', 'utilities'],
+    icons: [
+      { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ],
+    shortcuts: [
+      { name: 'Assess', url: './#assess' },
+      { name: 'Plan', url: './#plan' }
+    ]
+  }, null, 2) + '\n';
+}
+
+/* Everything the workbench needs to open with no connection. */
+export function precacheList() {
+  const fonts = readdirSync(resolve(root, 'docs/fonts')).filter((f) => f.endsWith('.woff2')).sort();
+  return ['./', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-32.png', 'icons/icon-192.png',
+    'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
+    ...fonts.map((f) => `fonts/${f}`)];
+}
+
+/*
+ * The service worker. Its cache name is a digest of every file it keeps, so a
+ * change to the page, a font or an icon replaces the whole cache on the next
+ * visit. The page itself is fetched from the network first, so a reader who
+ * is online always gets the current controls, and the copy kept here is only
+ * what opens when there is no connection.
+ */
+export function buildServiceWorker(html = buildSite(), manifest = buildManifest()) {
+  const files = precacheList();
+  const hash = createHash('sha256');
+  for (const f of files) {
+    if (f === './') hash.update(html);
+    else if (f === 'manifest.webmanifest') hash.update(manifest);
+    else hash.update(readFileSync(resolve(root, 'docs', f)));
+  }
+  const version = `nbcc-${hash.digest('hex').slice(0, 12)}`;
+  return `/* Written by scripts/build-site.mjs. Do not edit; rebuild instead. */
+const VERSION = '${version}';
+const FILES = ${JSON.stringify(files)};
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(VERSION).then((cache) => cache.put('./', copy));
+      }
+      return response;
+    }).catch(() => caches.match('./')));
+    return;
+  }
+  event.respondWith(caches.match(request, { ignoreSearch: true }).then((hit) => hit || fetch(request)));
+});
+`;
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   const html = buildSite();
-  const out = resolve(root, 'docs/index.html');
-  writeFileSync(out, html, 'utf8');
+  const manifest = buildManifest();
+  writeFileSync(resolve(root, 'docs/index.html'), html, 'utf8');
+  writeFileSync(resolve(root, 'docs/manifest.webmanifest'), manifest, 'utf8');
+  writeFileSync(resolve(root, 'docs/sw.js'), buildServiceWorker(html, manifest), 'utf8');
   process.stdout.write(
     `Built docs/index.html  ${Math.round(html.length / 1024)} KB  ${CONTROLS.length} controls, ` +
-      `${CONTROLS.reduce((n, c) => n + c.checks.length, 0)} checks\n`
+      `${CONTROLS.reduce((n, c) => n + c.checks.length, 0)} checks, with its manifest and service worker\n`
   );
 }

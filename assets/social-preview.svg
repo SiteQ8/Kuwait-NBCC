@@ -1,32 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
 <rect width="1280" height="640" fill="#FFFFFF"/>
-<g transform="translate(613,56)" fill="none" stroke="#0A1A12">
-<circle cx="27" cy="27" r="25.8" stroke-width="1.1"/><circle cx="27" cy="27" r="22" stroke-width="2.3"/>
-<rect x="16" y="23" width="22" height="2.7" fill="#0A1A12" stroke="none"/>
-<path d="M19.7 36.5 27 29.2l7.3 7.3" stroke-width="2.7"/></g>
-<text x="640" y="190" text-anchor="middle" font-family="Amiri,serif" font-size="50" font-weight="700" fill="#0A1A12" direction="rtl">الضوابط الوطنية الأساسية للأمن السيبراني</text>
-<text x="640" y="252" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="27" font-weight="600" fill="#26463B">Kuwait National Basic Cybersecurity Controls</text>
-<text x="640" y="296" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="17" fill="#566A5F">Annex (1) to Decision No. 2 of 2026, issued by the National Cyber Security Center (NCSC)</text>
-<line x1="150" y1="334" x2="1130" y2="334" stroke="#0A1A12" stroke-width="2.5"/>
-<line x1="150" y1="340" x2="1130" y2="340" stroke="#0A1A12" stroke-width="1"/>
-
-<text x="150" y="398" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#7E8C82">Instrument</text>
-<text x="360" y="398" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#0A1A12">Annex (1) to Decision No. 2 of 2026</text>
-<line x1="150" y1="412" x2="1130" y2="412" stroke="#E8EDE6" stroke-width="1"/>
-<text x="150" y="434" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#7E8C82">Published</text>
-<text x="360" y="434" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#0A1A12">Kuwait Al Youm, issue 1785, year 72, 5 April 2026</text>
-<line x1="150" y1="448" x2="1130" y2="448" stroke="#E8EDE6" stroke-width="1"/>
-<text x="150" y="470" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#7E8C82">Issuing authority</text>
-<text x="360" y="470" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#0A1A12">National Cyber Security Center (NCSC)</text>
-<line x1="150" y1="484" x2="1130" y2="484" stroke="#E8EDE6" stroke-width="1"/>
-<text x="150" y="506" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#7E8C82">Compliance due</text>
-<text x="360" y="506" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#0A1A12">5 October 2027</text>
-<line x1="150" y1="520" x2="1130" y2="520" stroke="#E8EDE6" stroke-width="1"/>
-<text x="150" y="542" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#7E8C82">Scope</text>
-<text x="360" y="542" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#0A1A12">44 controls, 329 checks, 164 evidence artifacts</text>
-<line x1="150" y1="556" x2="1130" y2="556" stroke="#E8EDE6" stroke-width="1"/>
-<text x="150" y="578" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#7E8C82">Status</text>
-<text x="360" y="578" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#0A1A12">Readiness aid. Not an official instrument.</text>
-<line x1="150" y1="592" x2="1130" y2="592" stroke="#E8EDE6" stroke-width="1"/>
-<text x="640" y="612" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="16" fill="#7E8C82">github.com/SiteQ8/Kuwait-NBCC</text>
+<g transform="translate(578 120) scale(1.24)"><path fill="#0033A0" d="M14 5H86V47C86 71 71 85 50 95C29 85 14 71 14 47Z"/><path fill="none" stroke="#CBA052" stroke-width="2.6" d="M21 12H79V47C79 66 67.5 77.5 50 86.5C32.5 77.5 21 66 21 47Z"/><path fill="none" stroke="#FFFFFF" stroke-width="10" d="M30.5 50.5L44.5 64.5L70.5 38.5"/></g>
+<text x="640" y="330" text-anchor="middle" font-family="Amiri,serif" font-size="54" font-weight="700" fill="#000000" direction="rtl">الضوابط الوطنية الأساسية للأمن السيبراني</text>
+<text x="640" y="384" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="28" font-weight="600" fill="#2C3445">Kuwait National Basic Cybersecurity Controls</text>
+<text x="640" y="428" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-size="18" fill="#525C6E">Annex (1) to Decision No. 2 of 2026 of the National Cyber Security Center</text>
+<line x1="90" y1="468" x2="1190" y2="468" stroke="#000000" stroke-width="1"/>
+<line x1="90" y1="473" x2="1190" y2="473" stroke="#000000" stroke-width="1"/>
+<text x="90" y="510" font-family="IBM Plex Sans Arabic,sans-serif" font-size="19" fill="#525C6E">Scope <tspan font-weight="600" fill="#000000">44 controls, 329 checks</tspan></text>
+<text x="640" y="510" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-size="19" fill="#525C6E">Due <tspan font-weight="600" fill="#C8102E">5 October 2027</tspan></text>
+<text x="1190" y="510" text-anchor="end" font-family="IBM Plex Sans Arabic,sans-serif" font-size="19" font-weight="600" fill="#000000">knbcc.3li.info</text>
+<rect y="626" width="1280" height="14" fill="#0033A0"/>
 </svg>
