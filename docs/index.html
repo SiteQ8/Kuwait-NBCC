@@ -785,6 +785,12 @@ const BY_ID = new Map(CONTROLS.map(c => [c.id, c]));
 const FN = new Map(FUNCS.map(f => [f.id, f]));
 const STORE = 'nbcc.assessment.v1';
 const DAY = 86400000;
+// The answers a check can take. These sit above the first load on purpose: the
+// loader reads saved answers through norm(), and a const read before its own
+// line throws, which the loader's catch used to turn into a blank assessment
+// on every reload.
+const OK = ['met','partial','gap','exception','na','unknown'];
+function norm(v){ const s = String(v||'').toLowerCase().trim(); return OK.includes(s) ? s : 'unknown'; }
 
 const LANG_STORE = 'nbcc.lang';
 let lang = initialLang();
@@ -862,8 +868,6 @@ function save() {
   try { localStorage.setItem(STORE, JSON.stringify(state)); }
   catch (e) { toast(t('saveFail')); }
 }
-const OK = ['met','partial','gap','exception','na','unknown'];
-function norm(v){ const s = String(v||'').toLowerCase().trim(); return OK.includes(s) ? s : 'unknown'; }
 
 /* ---------- scoring, mirrors src/assess.js ---------- */
 const W_IMPL = { met:1, partial:.5, gap:0, exception:0, na:0, unknown:0 };

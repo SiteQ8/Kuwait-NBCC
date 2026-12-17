@@ -2535,6 +2535,22 @@ test('cli filters the catalog by function and phase', () => {
   assert.ok(phase1.every((c) => c.phase === 1));
 });
 
+/* ------------------------------------------------------------- storage */
+
+test('a saved assessment is read back after a reload', () => {
+  // The first load runs at the top of the script. It reads every saved answer
+  // through norm(), so the list of answers norm() checks against has to exist
+  // by then: a const read before its line throws, the loader caught it and
+  // handed back a blank assessment, and every reload lost the work.
+  const site = buildSite();
+  const first = site.indexOf('let state = load();');
+  assert.ok(first > 0, 'the workbench must load the saved assessment');
+  for (const decl of ["const OK = ['met'", 'function norm(', "const STORE = '", 'const { regulation: REG']) {
+    const at = site.indexOf(decl);
+    assert.ok(at > 0 && at < first, `${decl} has to be declared before the first load`);
+  }
+});
+
 /* ------------------------------------------------------------------- film */
 
 function parseVtt(text) {
