@@ -126,8 +126,10 @@ export function buildManifest() {
 /* Everything the workbench needs to open with no connection. */
 export function precacheList() {
   const fonts = readdirSync(resolve(root, 'docs/fonts')).filter((f) => f.endsWith('.woff2')).sort();
+  // The cover at the size a phone picks, so the first screen keeps its
+  // photograph with no connection. A desktop that wants the large one fetches it.
   return ['./', 'manifest.webmanifest', ICONS.svg, ICONS.png32, ICONS.png192, ICONS.png512,
-    ICONS.maskable, ICONS.apple, ...fonts.map((f) => `fonts/${f}`)];
+    ICONS.maskable, ICONS.apple, 'img/gate-1360.avif', ...fonts.map((f) => `fonts/${f}`)];
 }
 
 /*
