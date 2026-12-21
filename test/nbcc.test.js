@@ -20,7 +20,10 @@ import { rollUp, renderPortfolioCSV, SYSTEMIC_SHARE } from '../src/portfolio.js'
 import { MESSAGES, count } from '../src/messages.js';
 import { DOCUMENTS, getDocument, renderDraft, validateDocuments, DRAFT_STATS } from '../src/drafts.js';
 import { ROLES, buildChecklist, renderChecklist, validateRoles, CHECKLIST_STATS } from '../src/checklists.js';
-import { buildSite, buildPayload, buildManifest, buildServiceWorker, precacheList } from '../scripts/build-site.mjs';
+import {
+  buildSite, buildPayload, buildManifest, buildServiceWorker, precacheList,
+  buildRobots, buildSitemap, structuredData, readPdfIndex, HEAD, SITE
+} from '../scripts/build-site.mjs';
 import { markFiles, COLORS as MARK_COLORS, GATE, DOOR, GRID, ICONS, ICO_SIZES } from '../scripts/logo.mjs';
 import { sheetList, sheetSource, markdownToHtml } from '../scripts/sheets.mjs';
 
@@ -2287,6 +2290,129 @@ test('the manifest and the service worker are in step with the build', () => {
   const site = buildSite();
   assert.ok(site.includes('<link rel="manifest" href="manifest.webmanifest">'));
   assert.ok(/serviceWorker\.register\('sw\.js'\)/.test(site), 'the page never registers its worker');
+});
+
+test('a file opened from the site never replaces the page kept for offline use', () => {
+  // A PDF opened in a tab is a navigation as well, and the worker used to keep
+  // whatever a navigation returned as the page itself.
+  const sw = buildServiceWorker();
+  assert.ok(sw.includes("includes('text/html')"), 'only a page may be kept from a navigation');
+  assert.ok(sw.includes('new URL(url.pathname, url.origin).href'), 'each edition has to be kept under its own address');
+});
+
+/* ------------------------------------------------------ search and notices */
+
+test('the Arabic edition, robots.txt and the sitemap are in step with the build', () => {
+  assert.equal(readFileSync(resolve(root, 'docs/ar.html'), 'utf8'), buildSite('ar'),
+    'docs/ar.html is stale. Run node scripts/build-site.mjs and commit the result.');
+  assert.equal(readFileSync(resolve(root, 'docs/robots.txt'), 'utf8'), buildRobots(),
+    'docs/robots.txt is stale. Run node scripts/build-site.mjs and commit the result.');
+  assert.equal(readFileSync(resolve(root, 'docs/sitemap.xml'), 'utf8'), buildSitemap(),
+    'docs/sitemap.xml is stale. Run node scripts/build-site.mjs and commit the result.');
+});
+
+test('each edition names itself and the other to a search engine', () => {
+  // One address per language, each canonical to itself and pointing at the
+  // other. Behind a single address the Arabic was never indexed at all.
+  assert.equal(SITE, 'https://knbcc.3li.info/');
+  assert.equal(HEAD.ar.url, 'https://knbcc.3li.info/ar');
+  for (const [edition, dir] of [['en', 'ltr'], ['ar', 'rtl']]) {
+    const html = buildSite(edition);
+    const head = HEAD[edition];
+    assert.ok(html.startsWith(`<!doctype html>\n<html lang="${edition}" dir="${dir}">`), `${edition} opens in the wrong language`);
+    assert.ok(html.includes(`<title>${head.title}</title>`));
+    assert.ok(html.includes(`<link rel="canonical" href="${head.url}">`), `${edition} is not canonical to itself`);
+    assert.ok(html.includes(`<meta property="og:url" content="${head.url}">`));
+    assert.ok(html.includes(`<meta property="og:locale" content="${head.locale}">`));
+    for (const [lang, url] of [['en', HEAD.en.url], ['ar', HEAD.ar.url], ['x-default', HEAD.en.url]]) {
+      assert.ok(html.includes(`<link rel="alternate" hreflang="${lang}" href="${url}">`), `${edition} is missing hreflang ${lang}`);
+    }
+    assert.ok(html.includes('<meta name="robots" content="index, follow, max-image-preview:large">'));
+    const markup = html.replace(/<script type="application\/json" id="nbcc-data">[\s\S]*?<\/script>/, '');
+    assert.ok(!/__[A-Z][A-Z_]*__/.test(markup), `${edition} still carries a placeholder`);
+    // A crawler that runs no script still finds the title of the instrument.
+    assert.ok(html.includes(`<h1 id="heroTitle" lang="ar">${REGULATION.titleAr}</h1>`));
+  }
+  // A results page shows about 60 characters of a title and 160 of a description.
+  assert.ok(HEAD.en.title.length <= 60, `the English title runs to ${HEAD.en.title.length} characters`);
+  assert.ok(HEAD.en.description.length <= 160, `the English description runs to ${HEAD.en.description.length}`);
+  assert.ok(HEAD.ar.description.length <= 170, `the Arabic description runs to ${HEAD.ar.description.length}`);
+  for (const v of Object.values(HEAD.ar)) {
+    assert.ok(!/[\u0600-\u06FF][^.]*?\.\s+[\u0600-\u06FF]/.test(v), `a full stop mid passage: ${v.slice(0, 60)}`);
+  }
+  // The page carries the same titles, so its tab follows the language.
+  assert.equal(buildPayload().head.ar.title, HEAD.ar.title);
+  assert.ok(buildSite().includes('document.title = DATA.head[lang].title;'));
+});
+
+test('the structured data names the Decision as the subject, never as the publisher', () => {
+  const html = buildSite();
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.deepEqual(ld, structuredData());
+  const node = Object.fromEntries(ld['@graph'].map((n) => [n['@type'], n]));
+  assert.equal(node.Legislation.legislationIdentifier, REGULATION.decision);
+  assert.equal(node.Legislation.legislationDate, REGULATION.signedOn);
+  assert.equal(node.Legislation.datePublished, REGULATION.publishedOn);
+  assert.equal(node.Legislation.legislationPassedBy.name, REGULATION.authority);
+  assert.equal(node.Person.name, 'Ali AlEnezi');
+  assert.deepEqual(node.WebSite.publisher, { '@id': node.Person['@id'] });
+  assert.deepEqual(node.WebApplication.author, { '@id': node.Person['@id'] });
+  assert.deepEqual(node.WebApplication.about, { '@id': node.Legislation['@id'] });
+  assert.ok(!JSON.stringify([node.WebSite, node.WebApplication]).includes(REGULATION.authority),
+    'the toolkit must not read as if the NCSC published it');
+});
+
+test('the sitemap lists both editions and every PDF beside its other language', () => {
+  const xml = buildSitemap();
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const pdfs = readPdfIndex();
+  assert.deepEqual(locs.slice(0, 2), [HEAD.en.url, HEAD.ar.url]);
+  assert.equal(locs.length, 2 + pdfs.length);
+  for (const s of pdfs) {
+    assert.ok(locs.includes(SITE + s.file), `${s.file} is not in the sitemap`);
+    assert.ok(existsSync(resolve(root, 'docs', s.file)), `${s.file} is listed but not shipped`);
+  }
+  assert.equal((xml.match(/hreflang="ar" href="[^"]+\.ar\.pdf"/g) || []).length, pdfs.length,
+    'every PDF entry has to name its Arabic counterpart');
+  assert.ok(buildRobots().includes(`Sitemap: ${SITE}sitemap.xml`));
+  assert.ok(/^User-agent: \*\nAllow: \/$/m.test(buildRobots()));
+});
+
+test('the notices say what the toolkit is not, once each, and stay within reach', () => {
+  const site = buildSite();
+  // A native modal closed through a form, so Escape, focus and the backdrop
+  // behave as the platform defines them.
+  assert.ok(site.includes('<dialog class="notice" id="notice" aria-labelledby="noticeH"'));
+  assert.ok(site.includes('<form method="dialog">'));
+  assert.ok(site.includes('dlg.showModal()'));
+  // Once per device under a versioned key, and storage that throws does not
+  // hold a reader in front of the same notice.
+  assert.ok(site.includes("const NOTICE_STORE = 'nbcc.notices.v1';"));
+  assert.ok(/function seenNotice\(id\)\{[\s\S]*?catch \(e\)/.test(site));
+  assert.ok(site.includes('const noticeSeen = new Set();'));
+  for (const call of ["noticeOnce('welcome')", "noticeOnce('arabic')", "noticeOnce('report')", "noticeOnce('docs')"]) {
+    assert.ok(site.includes(call), `nothing calls ${call}`);
+  }
+  assert.ok(site.includes('id="noticeOpen"'), 'the colophon has to reopen the first notice');
+  assert.ok(site.includes(',.notice{display:none !important}'), 'a printed page must never carry a notice');
+  const table = site.slice(site.indexOf('const STR = {'), site.indexOf('function t('));
+  for (const key of ['fNotMore:', 'ntK:', 'ntList:', 'ntOk:', 'ntCancel:', 'ntArK:', 'ntArH:', 'ntAr:',
+    'ntRepK:', 'ntRepH:', 'ntRep:', 'ntDocK:', 'ntDocH:', 'ntDoc:', 'ntDocOk:']) {
+    assert.equal(table.split(key).length - 1, 2, `${key} has to be written in both languages`);
+  }
+});
+
+test('the interface writes its Arabic without diacritics', () => {
+  // The interface sets Arabic plainly, as the site does everywhere else. The
+  // official text of the Annex in the catalog stays exactly as published and
+  // is not checked here.
+  const site = readFileSync(resolve(root, 'site/app.html'), 'utf8');
+  const table = site.slice(site.indexOf('const STR = {'), site.indexOf('function t('));
+  const about = site.slice(site.indexOf('const ar = `'), site.indexOf("document.getElementById('aboutBody')"));
+  for (const [name, text] of [['string table', table], ['about panel', about], ['Arabic head', Object.values(HEAD.ar).join(' ')]]) {
+    const hit = text.match(/.{0,24}[\u064B-\u0652\u0670]/);
+    assert.equal(hit, null, `the ${name} carries a diacritic: ${hit && hit[0]}`);
+  }
 });
 
 test('every icon the manifest names exists at the size it claims', () => {

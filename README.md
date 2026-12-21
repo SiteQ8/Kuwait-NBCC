@@ -6,7 +6,7 @@
 
 A readiness toolkit for the cybersecurity baseline Kuwait made mandatory in 2026. It holds all 44 controls of Annex (1) as structured data, measures an entity against them, sequences the remaining work to the legal deadline, and produces the evidence pack a regulator can ask for, in Arabic and in English.
 
-**[Open the workbench](https://knbcc.3li.info/)** · **[Watch the film](https://knbcc.3li.info/#film)** · **[Field checklist in English](docs/pdf/checklist.en.pdf)** · **[قائمة التحقق الميدانية بالعربية](docs/pdf/checklist.ar.pdf)**
+**[Open the workbench](https://knbcc.3li.info/)** · **[الأداة بالعربية](https://knbcc.3li.info/ar)** · **[Watch the film](https://knbcc.3li.info/#film)** · **[Field checklist in English](docs/pdf/checklist.en.pdf)** · **[قائمة التحقق الميدانية بالعربية](docs/pdf/checklist.ar.pdf)**
 
 <div dir="rtl">
 
@@ -278,7 +278,7 @@ python3 scripts/verify-against-gazette.py path/to/gazette.pdf
 
 ### Tested
 
-193 tests, run with `node --test`, hold the arithmetic to hand computed cases (every check met is 100, a partial is worth half, a control marked not applicable leaves the denominator, a valid exception raises the defensible posture and never the implementation), the forecast and portfolio thresholds, the README tables against the catalog, the generated page, manifest, service worker and PDFs against their sources, the subtitles of the film, and the reading back of a saved assessment.
+200 tests, run with `node --test`, hold the arithmetic to hand computed cases (every check met is 100, a partial is worth half, a control marked not applicable leaves the denominator, a valid exception raises the defensible posture and never the implementation), the forecast and portfolio thresholds, the README tables against the catalog, the generated pages, manifest, service worker, sitemap and PDFs against their sources, the subtitles of the film, and the reading back of a saved assessment.
 
 ### Arabic that reads as Arabic
 
@@ -294,7 +294,7 @@ An assessment file is treated as hostile. Control characters are stripped at the
 
 ### Accessibility
 
-Every text colour is held to the 4.5 to 1 ratio WCAG AA asks for, in the test suite. Every tab stop shows a visible focus indicator, the skip link is the first stop, tabs and panels reference each other and the arrow keys move along the tabs, there is one `h1` and no skipped heading level, score changes are announced in a polite live region, and `prefers-reduced-motion` is honoured.
+Every text colour is held to the 4.5 to 1 ratio WCAG AA asks for, in the test suite. Every tab stop shows a visible focus indicator, the skip link is the first stop, tabs and panels reference each other and the arrow keys move along the tabs, there is one `h1` and no skipped heading level, score changes are announced in a polite live region, the notices are native modal dialogs that take focus when they open and give it back when they close, and `prefers-reduced-motion` is honoured.
 
 ## 7. Design
 
@@ -312,6 +312,10 @@ Every text colour is held to the 4.5 to 1 ratio WCAG AA asks for, in the test su
 
 This is a readiness aid. The authoritative text is the Annex as published in *Kuwait Al Youm* issue 1785, and Article 6 makes the English version controlling. Nothing this tool produces is a determination of compliance by NCSC, and no output should be presented as one. Verify against the gazette before relying on it.
 
+The workbench says this itself, in a short notice at each point where it could be taken for more: the first visit, the first switch to Arabic, the first printed report and the first downloaded draft. Each appears once on a device, and the footer opens the full disclaimer again at any time.
+
+**Found in both languages.** The English workbench lives at [knbcc.3li.info](https://knbcc.3li.info/) and the Arabic edition at [knbcc.3li.info/ar](https://knbcc.3li.info/ar). Each names the other to search engines, and a sitemap lists both editions and all 42 PDFs, each beside its counterpart in the other language.
+
 ## 9. Build
 
 Node 18 or newer. No runtime dependencies.
@@ -319,16 +323,16 @@ Node 18 or newer. No runtime dependencies.
 ```bash
 git clone https://github.com/SiteQ8/Kuwait-NBCC.git
 cd Kuwait-NBCC
-node --test test/*.test.js     # 193 tests
+node --test test/*.test.js     # 200 tests
 node scripts/logo.mjs          # redraw the mark into assets/ and docs/icons/
 node scripts/icons.mjs         # render the PNG icons and favicon.ico
 node scripts/pdf.mjs           # print the 42 PDFs into docs/pdf
-node scripts/build-site.mjs    # rebuild the page, manifest and service worker
+node scripts/build-site.mjs    # rebuild both editions, worker and sitemap
 ```
 
 `icons.mjs` needs `npm install --no-save sharp` first, and `pdf.mjs` needs Playwright.
 
-The workbench is generated from the same catalog the command line reads, and a test fails if `docs/index.html`, `docs/manifest.webmanifest`, `docs/sw.js` or a drawing of the mark falls behind, so the page can never disagree with the tool.
+The workbench is generated from the same catalog the command line reads, and a test fails if `docs/index.html`, `docs/ar.html`, `docs/manifest.webmanifest`, `docs/sw.js`, `docs/sitemap.xml` or a drawing of the mark falls behind, so the page can never disagree with the tool.
 
 ## Licence
 

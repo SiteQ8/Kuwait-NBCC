@@ -1,7 +1,9 @@
 /*
  * Builds docs/index.html from site/app.html by injecting the catalog and the
  * mark, and writes the two files that make the workbench installable: the web
- * app manifest and the service worker that keeps it working offline.
+ * app manifest and the service worker that keeps it working offline. The same
+ * page is also written to docs/ar.html as the Arabic edition, served at /ar,
+ * with robots.txt and sitemap.xml so search engines find both.
  *
  * The site and the command line tool read the same control data, so the page
  * cannot drift from the CLI. Run this after any edit to src/controls, to the
@@ -24,6 +26,102 @@ import { CATALOG_STATS } from '../src/catalog.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
+
+/* The address the site is served at. docs/CNAME holds the same host. */
+export const SITE = 'https://knbcc.3li.info/';
+
+/*
+ * What a search engine and a link preview read for each edition. A page in
+ * two languages behind one address is indexed in whichever language the
+ * crawler happened to render, so the Arabic edition has its own address and
+ * each edition names the other. The page sets its tab title from these same
+ * words when the reader switches language.
+ */
+export const HEAD = {
+  en: {
+    locale: 'en_GB',
+    url: SITE,
+    title: 'Kuwait NBCC Toolkit | National Basic Cybersecurity Controls',
+    description: 'Read, assess and evidence the National Basic Cybersecurity Controls of Kuwait NCSC '
+      + 'Decision No. 2 of 2026. Free and open source, it runs in your browser.',
+    share: `${CONTROLS.length} controls, ${CATALOG_STATS.checks} checks, one browser tab. Assess readiness `
+      + 'against Kuwait NCSC Decision No. 2 of 2026 without sending a byte anywhere.',
+    imageAlt: 'The Kuwait NBCC Toolkit mark beside the title of the National Basic Cybersecurity Controls'
+  },
+  ar: {
+    locale: 'ar_KW',
+    url: `${SITE}ar`,
+    title: 'أدوات الضوابط الوطنية الأساسية للأمن السيبراني في دولة الكويت',
+    description: 'أداة مجانية ومفتوحة المصدر لقياس جاهزية الجهات لتطبيق الضوابط الوطنية الأساسية للأمن السيبراني '
+      + 'الصادرة عن المركز الوطني للأمن السيبراني بالقرار رقم (2) لسنة 2026.',
+    share: 'كل ضوابط القرار رقم (2) لسنة 2026 وبنودها في صفحة واحدة لقياس الجاهزية، ولا تغادر بياناتك جهازك.',
+    imageAlt: 'شعار أدوات الضوابط الوطنية الأساسية للأمن السيبراني بجانب عنوانها'
+  }
+};
+
+/*
+ * The page described for search engines that read structured data: the
+ * application, who wrote it, and the instrument it is about. The Decision is
+ * named as the subject of the toolkit and never as its publisher.
+ */
+export function structuredData() {
+  const id = (name) => `${SITE}#${name}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': id('site'),
+        url: SITE,
+        name: 'Kuwait NBCC Toolkit',
+        alternateName: 'أدوات الضوابط الوطنية الأساسية للأمن السيبراني',
+        inLanguage: ['en', 'ar'],
+        publisher: { '@id': id('author') }
+      },
+      {
+        '@type': 'WebApplication',
+        '@id': id('app'),
+        name: 'Kuwait NBCC Toolkit',
+        url: SITE,
+        description: HEAD.en.description,
+        applicationCategory: 'SecurityApplication',
+        operatingSystem: 'Any',
+        browserRequirements: 'Requires JavaScript',
+        inLanguage: ['en', 'ar'],
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'KWD' },
+        license: 'https://github.com/SiteQ8/Kuwait-NBCC/blob/main/LICENSE',
+        sameAs: 'https://github.com/SiteQ8/Kuwait-NBCC',
+        author: { '@id': id('author') },
+        about: { '@id': id('decision') }
+      },
+      {
+        '@type': 'Person',
+        '@id': id('author'),
+        name: 'Ali AlEnezi',
+        url: 'https://github.com/SiteQ8'
+      },
+      {
+        '@type': 'Legislation',
+        '@id': id('decision'),
+        name: REGULATION.title,
+        alternateName: REGULATION.titleAr,
+        legislationIdentifier: REGULATION.decision,
+        legislationDate: REGULATION.signedOn,
+        datePublished: REGULATION.publishedOn,
+        legislationJurisdiction: 'Kuwait',
+        legislationPassedBy: {
+          '@type': 'GovernmentOrganization',
+          name: REGULATION.authority,
+          alternateName: REGULATION.authorityAr
+        }
+      }
+    ]
+  };
+}
+
+// Text placed in an attribute or a title element.
+const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /* What scripts/pdf.mjs printed, from docs/pdf/index.json. */
 export function readPdfIndex() {
@@ -69,7 +167,8 @@ export function buildPayload() {
     // The PDFs printed by scripts/pdf.mjs, by file, with their page counts.
     pdfs: Object.fromEntries(readPdfIndex().map((s) => [s.file, s.pages])),
     stats: CATALOG_STATS,
-    profileFlags: PROFILE_FLAGS
+    profileFlags: PROFILE_FLAGS,
+    head: { en: { title: HEAD.en.title }, ar: { title: HEAD.ar.title } }
   };
 }
 
@@ -79,9 +178,30 @@ const MARK = {
   __ICON_SVG__: ICONS.svg, __ICON_PNG__: ICONS.png32, __ICON_APPLE__: ICONS.apple
 };
 
-export function buildSite() {
+/*
+ * One edition of the page: 'en' for the root and 'ar' for /ar. The two differ
+ * only in the head and in the language the interface opens in, which the page
+ * reads from its own html tag.
+ */
+export function buildSite(edition = 'en') {
   const template = readFileSync(resolve(root, 'site/app.html'), 'utf8');
-  for (const key of ['__DATA__', ...Object.keys(MARK)]) {
+  const head = HEAD[edition];
+  const fill = {
+    __TITLE__: head.title,
+    __DESCRIPTION__: head.description,
+    __SHARE__: head.share,
+    __IMAGE_ALT__: head.imageAlt,
+    __URL__: head.url,
+    __URL_EN__: HEAD.en.url,
+    __URL_AR__: HEAD.ar.url,
+    __LOCALE__: head.locale,
+    __LOCALE_ALT__: HEAD[edition === 'ar' ? 'en' : 'ar'].locale,
+    // The masthead is the same in both editions and is filled in here as well
+    // as by the script, so a crawler that runs no script still finds a title.
+    __MAST_AR__: REGULATION.titleAr,
+    __MAST_EN__: REGULATION.title
+  };
+  for (const key of ['__DATA__', '__LD__', ...Object.keys(MARK), ...Object.keys(fill)]) {
     if (!template.includes(key)) {
       throw new Error(`site/app.html no longer contains the ${key} placeholder.`);
     }
@@ -89,9 +209,54 @@ export function buildSite() {
   // The payload sits inside a script tag of type application/json, so the only
   // sequence that can break out of it is a literal closing script tag.
   const json = JSON.stringify(buildPayload()).replace(/<\/script/gi, '<\\/script');
+  const ld = JSON.stringify(structuredData()).replace(/</g, '\\u003c');
   let html = template;
   for (const [key, value] of Object.entries(MARK)) html = html.split(key).join(value);
+  for (const [key, value] of Object.entries(fill)) html = html.split(key).join(attr(value));
+  html = html.replace('__LD__', () => ld);
+  if (edition === 'ar') {
+    const tag = '<html lang="en" dir="ltr">';
+    if (html.split(tag).length !== 2) throw new Error('site/app.html no longer opens with one English html tag.');
+    html = html.replace(tag, '<html lang="ar" dir="rtl">');
+  }
   return html.replace('__DATA__', () => json);
+}
+
+/* Everything on the site may be indexed, and the sitemap says where it is. */
+export function buildRobots() {
+  return [
+    '# Every page and file of the Kuwait NBCC Toolkit is public and may be indexed.',
+    'User-agent: *',
+    'Allow: /',
+    '',
+    `Sitemap: ${SITE}sitemap.xml`,
+    ''
+  ].join('\n');
+}
+
+/*
+ * Both editions and every PDF, each listed with its counterpart in the other
+ * language, so a search engine can offer an Arabic reader the Arabic file.
+ */
+export function buildSitemap() {
+  const link = (lang, href) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`;
+  const entry = (loc, alternates) => ['  <url>', `    <loc>${loc}</loc>`, ...alternates, '  </url>'].join('\n');
+  const editions = [link('en', HEAD.en.url), link('ar', HEAD.ar.url), link('x-default', HEAD.en.url)];
+  const urls = [entry(HEAD.en.url, editions), entry(HEAD.ar.url, editions)];
+  const pairs = new Map();
+  for (const s of readPdfIndex()) pairs.set(s.id, { ...pairs.get(s.id), [s.lang]: SITE + s.file });
+  for (const pair of pairs.values()) {
+    const langs = Object.keys(pair).sort();
+    const alternates = langs.map((l) => link(l, pair[l]));
+    for (const l of langs) urls.push(entry(pair[l], alternates));
+  }
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urls,
+    '</urlset>',
+    ''
+  ].join('\n');
 }
 
 /* The installed app. Names, colours and icons here are what a phone shows on
@@ -171,13 +336,17 @@ self.addEventListener('fetch', (event) => {
   // offline, so its requests go to the network exactly as the browser made them.
   if (request.destination === 'video' || request.destination === 'audio' || request.headers.has('range')) return;
   if (request.mode === 'navigate') {
+    // Each edition is kept under its own address, so /ar opens in Arabic with
+    // no connection. Only pages are kept: a PDF opened in a tab is a navigation
+    // too, and it must never stand in for the workbench.
+    const key = new URL(url.pathname, url.origin).href;
     event.respondWith(fetch(request).then((response) => {
-      if (response.ok) {
+      if (response.ok && (response.headers.get('content-type') || '').includes('text/html')) {
         const copy = response.clone();
-        caches.open(VERSION).then((cache) => cache.put('./', copy));
+        caches.open(VERSION).then((cache) => cache.put(key, copy));
       }
       return response;
-    }).catch(() => caches.match('./')));
+    }).catch(() => caches.match(key).then((hit) => hit || caches.match('./'))));
     return;
   }
   event.respondWith(caches.match(request, { ignoreSearch: true }).then((hit) => hit || fetch(request)));
@@ -190,10 +359,13 @@ if (isMain) {
   const html = buildSite();
   const manifest = buildManifest();
   writeFileSync(resolve(root, 'docs/index.html'), html, 'utf8');
+  writeFileSync(resolve(root, 'docs/ar.html'), buildSite('ar'), 'utf8');
   writeFileSync(resolve(root, 'docs/manifest.webmanifest'), manifest, 'utf8');
   writeFileSync(resolve(root, 'docs/sw.js'), buildServiceWorker(html, manifest), 'utf8');
+  writeFileSync(resolve(root, 'docs/robots.txt'), buildRobots(), 'utf8');
+  writeFileSync(resolve(root, 'docs/sitemap.xml'), buildSitemap(), 'utf8');
   process.stdout.write(
-    `Built docs/index.html  ${Math.round(html.length / 1024)} KB  ${CONTROLS.length} controls, ` +
-      `${CONTROLS.reduce((n, c) => n + c.checks.length, 0)} checks, with its manifest and service worker\n`
+    `Built docs/index.html and docs/ar.html  ${Math.round(html.length / 1024)} KB  ${CONTROLS.length} controls, ` +
+      `${CONTROLS.reduce((n, c) => n + c.checks.length, 0)} checks, with the manifest, service worker, robots.txt and sitemap\n`
   );
 }

@@ -1,0 +1,5 @@
+# Every page and file of the Kuwait NBCC Toolkit is public and may be indexed.
+User-agent: *
+Allow: /
+
+Sitemap: https://knbcc.3li.info/sitemap.xml

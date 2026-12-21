@@ -3,19 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kuwait NBCC Toolkit. National Basic Cybersecurity Controls, Decision No. 2 of 2026</title>
-<meta name="description" content="Understand, assess and evidence the Kuwait National Basic Cybersecurity Controls. Annex 1 to NCSC Decision No. 2 of 2026. Runs entirely in your browser.">
+<!-- The head is written per edition by scripts/build-site.mjs: English at the
+     root and Arabic at /ar, each naming the other, so a search engine indexes
+     both languages instead of whichever one its crawler happened to render. -->
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
 <meta name="author" content="Ali AlEnezi">
-<link rel="canonical" href="https://knbcc.3li.info/">
-<meta property="og:title" content="Kuwait NBCC Toolkit. National Basic Cybersecurity Controls, Decision No. 2 of 2026">
-<meta property="og:description" content="44 controls, 329 checks, one browser tab. Assess readiness against Kuwait NCSC Decision No. 2 of 2026 without sending a byte anywhere.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="__URL__">
+<link rel="alternate" hreflang="en" href="__URL_EN__">
+<link rel="alternate" hreflang="ar" href="__URL_AR__">
+<link rel="alternate" hreflang="x-default" href="__URL_EN__">
+<meta property="og:site_name" content="Kuwait NBCC Toolkit">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__SHARE__">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://knbcc.3li.info/">
+<meta property="og:url" content="__URL__">
+<meta property="og:locale" content="__LOCALE__">
+<meta property="og:locale:alternate" content="__LOCALE_ALT__">
 <meta property="og:image" content="https://knbcc.3li.info/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Kuwait NBCC Toolkit mark beside the title of the National Basic Cybersecurity Controls">
+<meta property="og:image:alt" content="__IMAGE_ALT__">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__TITLE__">
+<meta name="twitter:description" content="__SHARE__">
+<meta name="twitter:image" content="https://knbcc.3li.info/og.png">
+<meta name="twitter:image:alt" content="__IMAGE_ALT__">
+<script type="application/ld+json">__LD__</script>
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
@@ -49,6 +64,8 @@
      carries its own inks. */
   --night:#0033A0; --night-ink:#D5DEF0; --night-strong:#FFFFFF; --night-link:#FFFFFF;
   --shadow-pop:0 8px 26px rgba(0,20,64,.26);
+  /* The night of the film, laid over the page while a notice holds it. */
+  --scrim:rgba(11,18,32,.55);
   --select:rgba(0,51,160,.16); --mask:#000;
   --sans:"IBM Plex Sans Arabic","IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   /* This is a national instrument, so the title register is the one printed
@@ -544,6 +561,9 @@ footer p{margin:0}
 footer code{font-family:var(--mono); font-size:var(--t-md); direction:ltr; display:inline-block; color:var(--night-ink)}
 footer .lines{display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-2)}
 footer .lines a{display:inline-flex; align-items:center; min-height:32px}
+footer .linkbtn{color:var(--night-link); font-weight:400; margin-top:var(--s-4);
+  text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px}
+footer .linkbtn:hover{border-bottom-color:transparent; text-decoration-thickness:2px}
 .install{background:var(--night-strong); color:var(--night); border:none; border-radius:var(--r); min-height:36px; padding:0 var(--s-6);
   font-weight:600; font-size:var(--t-md); transition:transform var(--dur-micro) var(--ease-out)}
 .install:active{transform:scale(.97)}
@@ -552,6 +572,28 @@ footer :focus-visible{outline-color:var(--gold)}
   border-radius:var(--r); font-size:var(--t-md); z-index:var(--z-toast); box-shadow:var(--shadow-pop); opacity:0; transform:translateY(8px);
   pointer-events:none; transition:opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out)}
 .toast.on{opacity:1; transform:none}
+
+/* ---------- notices ---------- */
+/* The one thing allowed to stop the page. It is a sheet in the register of the
+   front matter, ruled under a blue head, and it settles in rather than pops. */
+.notice{width:min(62ch, calc(100% - 2 * var(--s-6))); max-width:none;
+  max-height:calc(100vh - 2 * var(--s-8)); max-height:calc(100dvh - 2 * var(--s-8));
+  margin:auto; padding:0; border:1px solid var(--line-2); border-top:3px solid var(--kblue); border-radius:var(--r);
+  background:var(--paper); color:var(--ink); box-shadow:var(--shadow-pop); overflow:hidden}
+.notice[open]{display:flex; flex-direction:column; animation:notice-in var(--dur-short) var(--ease-out)}
+.notice::backdrop{background:var(--scrim)}
+.notice[open]::backdrop{animation:scrim-in var(--dur-short) var(--ease-out)}
+.notice form{display:flex; flex-direction:column; flex:1 1 auto; min-height:0; margin:0}
+.notice-top{display:flex; align-items:center; justify-content:space-between; gap:var(--s-6); padding:var(--s-8) var(--s-8) 0}
+.notice-k{margin:0; color:var(--slate); font-size:var(--t-sm)}
+.notice h2{font-family:var(--display); font-size:var(--t-xl); padding:var(--s-3) var(--s-8) var(--s-6)}
+.notice-body{flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 var(--s-8)}
+.notice-body p{margin:0; padding:var(--s-5) 0; border-top:1px solid var(--rule); font-size:var(--t-ms)}
+.notice-acts{display:flex; justify-content:flex-end; align-items:center; gap:var(--s-7);
+  padding:var(--s-6) var(--s-8) var(--s-8); border-top:1px solid var(--rule-2)}
+.notice [hidden]{display:none}
+@keyframes notice-in{from{opacity:0; transform:translateY(var(--s-4)) scale(.98)}}
+@keyframes scrim-in{from{opacity:0}}
 
 @media(max-width:980px){
   .wb{grid-template-columns:minmax(0,1fr)}
@@ -613,13 +655,19 @@ footer :focus-visible{outline-color:var(--gold)}
 }
 @media(max-width:560px){
   .brand .bw b{font-size:var(--t-ms)}
+  .notice-top{padding:var(--s-7) var(--s-7) 0}
+  .notice h2{padding:var(--s-3) var(--s-7) var(--s-5)}
+  .notice-body{padding:0 var(--s-7)}
+  .notice-acts{padding:var(--s-5) var(--s-7) var(--s-7)}
+  .notice-acts .btn{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+  .notice[open]::backdrop{animation:none}
 }
 @media print{
-  .top,.tabs,.led-acts,.filters,footer,.wb-side,.toast,.install,.film{display:none !important}
+  .top,.tabs,.led-acts,.filters,footer,.wb-side,.toast,.install,.film,.notice{display:none !important}
   .panel{display:block !important; padding:var(--s-6) 0}
   .hero{border-bottom:none}
   body{background:var(--paper)}
@@ -666,8 +714,8 @@ footer :focus-visible{outline-color:var(--gold)}
   </figure>
   <div class="wrap sheet">
     <div class="masthead">
-      <h1 id="heroTitle"></h1>
-      <p class="alt" id="heroTitleAlt"></p>
+      <h1 id="heroTitle" lang="ar">__MAST_AR__</h1>
+      <p class="alt" id="heroTitleAlt" lang="en">__MAST_EN__</p>
       <p class="cite" id="heroCite"></p>
       <svg class="flag" viewBox="0 0 12 6" role="img" aria-labelledby="flagTitle"><title id="flagTitle"></title><rect class="fl-g" width="12" height="2"/><rect class="fl-w" y="2" width="12" height="2"/><rect class="fl-r" y="4" width="12" height="2"/><path class="fl-k" d="M0 0L3 2V4L0 6Z"/></svg>
     </div>
@@ -776,6 +824,21 @@ footer :focus-visible{outline-color:var(--gold)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<dialog class="notice" id="notice" aria-labelledby="noticeH" aria-describedby="noticeBody">
+  <form method="dialog">
+    <div class="notice-top">
+      <p class="notice-k" id="noticeK"></p>
+      <button type="button" class="langbtn" id="noticeLang" hidden></button>
+    </div>
+    <h2 id="noticeH"></h2>
+    <div class="notice-body" id="noticeBody"></div>
+    <div class="notice-acts">
+      <button type="submit" class="linkbtn" value="cancel" id="noticeNo" hidden></button>
+      <button type="submit" class="btn" value="ok" id="noticeOk" autofocus></button>
+    </div>
+  </form>
+</dialog>
+
 <script type="application/json" id="nbcc-data">__DATA__</script>
 <script>
 "use strict";
@@ -796,8 +859,13 @@ const LANG_STORE = 'nbcc.lang';
 let lang = initialLang();
 let state = load();
 
-// The reader's last choice wins; a first visit follows the browser's language.
+// The Arabic edition at /ar opens in Arabic, because following that address is
+// the reader's choice. At the root the reader's last choice wins, and a first
+// visit follows the browser's language. The edition is read from the page as it
+// was served and from the address, so the root page still opens in Arabic when
+// it stands in for /ar with no connection.
 function initialLang(){
+  if (document.documentElement.lang === 'ar' || /\/ar(\.html|\/)?$/.test(location.pathname)) return 'ar';
   try {
     const v = localStorage.getItem(LANG_STORE);
     if (v === 'ar' || v === 'en') return v;
@@ -1171,6 +1239,22 @@ const STR = {
     fName:'Kuwait NBCC Toolkit', fBody:'An open toolkit for Annex (1) to Decision No. 2 of 2026 of the National Cyber Security Center of the State of Kuwait. Built by',
     fNotH:'Not an official instrument',
     fNot:'This is a readiness aid. The authoritative text is the Annex as published in Kuwait Al Youm issue 1785. Nothing here is a determination of compliance by NCSC.',
+    fNotMore:'Read the full disclaimer',
+    ntK:'Before you start',
+    ntList:[
+      'This toolkit is independent and open source. It is not issued, approved or endorsed by the National Cyber Security Center or by any other body of the State of Kuwait, and its use of the national colours and flag implies no such endorsement.',
+      'The authoritative text is the Annex as published in Kuwait Al Youm issue 1785, which is in English under Article 6 of the Decision. The Arabic here is an unofficial translation, and wherever this toolkit differs from the gazette, the gazette prevails.',
+      'Scores, plans, reports and draft documents support a self assessment. None of them is a determination of compliance, an audit opinion or legal advice.',
+      'Your answers stay in this browser. Nothing you enter is sent anywhere, not even to the author.'
+    ],
+    ntOk:'I understand', ntCancel:'Cancel',
+    ntArK:'About the Arabic text', ntArH:'The Arabic is an unofficial translation',
+    ntAr:'The Annex was issued in English under Article 6 of the Decision. The Arabic in this toolkit is an unofficial translation made to ease reading, so wherever the two differ, the English text in Kuwait Al Youm issue 1785 prevails. Each control shows it under Official English text.',
+    ntRepK:'Before you print', ntRepH:'This report is a self assessment',
+    ntRep:'It scores the answers entered in this browser and nothing more. It is not a certificate, an audit opinion or a determination of compliance by the NCSC, and should not be presented as one.',
+    ntDocK:'Before you download', ntDocH:'These files are working drafts',
+    ntDoc:'Each one is generated from the checks of the controls it covers. Adapt it to your organisation and have your legal and security owners review it before you rely on it. It carries no NCSC approval and is not legal advice.',
+    ntDocOk:'Download',
     fOffH:'Use it offline', fSrc:'Source on GitHub',
     installApp:'Install the app',
     installIos:'On iPhone, choose Share, then Add to Home Screen.'
@@ -1216,8 +1300,8 @@ const STR = {
     checksN:n=>arCount(n,'check'), comma:'، ',
     segs:{ met:'مستوفى', partial:'جزئي', gap:'فجوة', exception:'استثناء', na:'لا ينطبق' },
     states:{ met:'مستوفى', partial:'جزئي', gap:'فجوة', 'covered-by-exception':'استثناء',
-      unassessed:'لم يقيّم', 'not-applicable':'لا ينطبق',
-      'out-of-scope':'خارج النطاق', exception:'استثناء', na:'لا ينطبق', unknown:'لم يقيّم' },
+      unassessed:'لم يقيم', 'not-applicable':'لا ينطبق',
+      'out-of-scope':'خارج النطاق', exception:'استثناء', na:'لا ينطبق', unknown:'لم يقيم' },
     searchBaseline:'ابحث في الضوابط', searchBaselineA:'البحث في الضوابط',
     searchCw:'ابحث عن ضابط أو مرجع في إطار آخر', searchCwA:'البحث في المواءمة',
     reqL:'الحد الأدنى المطلوب', checksL:'بنود التحقق', evidenceL:'الأدلة الواجب حفظها',
@@ -1238,7 +1322,7 @@ const STR = {
     importFail:'هذا الملف ليس ملف تقييم للضوابط الوطنية الأساسية.',
     exportJson:'تنزيل الملف', importJson:'تحميل ملف', reportBtn:'طباعة التقرير', resetAll:'البدء من جديد',
     confirmReset:'هل تريد مسح التقييم بالكامل والبدء من جديد؟ لا يمكن التراجع عن ذلك.',
-    entityName:'اسم الجهة', sector:'القطاع', assessor:'المقيّم', date:'تاريخ التقييم',
+    entityName:'اسم الجهة', sector:'القطاع', assessor:'القائم بالتقييم', date:'تاريخ التقييم',
     notes:'ملاحظات', targetDate:'التاريخ المستهدف', evidenceRef:'مرجع الدليل',
     evRecorded:'مسجل', evWhere:'موضع حفظه، مثلا DMS/SEC/2026/014',
     evWhen:'تاريخ الجمع', evUndated:'دون تاريخ', evNoRef:'دون موضع',
@@ -1254,15 +1338,15 @@ const STR = {
     brandName:'الضوابط الأساسية',
     brandSub:'Kuwait National Basic Cybersecurity Controls',
     tabs:{ baseline:'الضوابط', assess:'التقييم', plan:'الخطة', crosswalk:'المواءمة', docs:'الوثائق', about:'عن الأداة' },
-    clH:'قوائم تحقق تسلّمها',
-    clP:'يضم الأساس 329 بندا لا يستطيع شخص واحد العمل بها كلها، لذا يسند كل ضابط إلى مكتب واحد بالضبط والتقسيم قسمة تامة، فإذا تسلّم كل مكتب ورقته كان كل شيء مغطى بينها دون تكرار ولا سقوط، أما توزيع المسؤوليات فاجتهاد من هذه الأداة لأن الضابط GOV-1 هو الموضع الوحيد الذي يسمي فيه الملحق دورا.',
+    clH:'قوائم تحقق تسلمها',
+    clP:'يضم الأساس 329 بندا لا يستطيع شخص واحد العمل بها كلها، لذا يسند كل ضابط إلى مكتب واحد بالضبط والتقسيم قسمة تامة، فإذا تسلم كل مكتب ورقته كان كل شيء مغطى بينها دون تكرار ولا سقوط، أما توزيع المسؤوليات فاجتهاد من هذه الأداة لأن الضابط GOV-1 هو الموضع الوحيد الذي يسمي فيه الملحق دورا.',
     clFor:'لـ', clTickN:n=>n===1 ? 'مربع تأشير واحد' : n===2 ? 'مربعا تأشير' : arFew(n) ? `${n} مربعات تأشير` : `${n} مربع تأشير`,
     clTitle:'قائمة تحقق ميدانية للضوابط الوطنية الأساسية', controlsN:n=>arCount(n,'control'),
     clNational:'التزام وطني',
     scopeLine2:(c,k)=>`${arCount(c,'control')} و${arCount(k,'check')}`,
     clIntro:'لكل بند سطر بالترتيب الذي يقع فيه العمل، فأشر إلى ما هو قائم اليوم وسجل موضع الدليل ثم احمل الباقي إلى التقييم.',
     clAssign:'توزيع المسؤوليات اجتهاد هذه الأداة، فالملحق لا يسمي أدوارا عدا ما يوجبه الضابط GOV-1 من تعيين مدير وتوثيق المسؤوليات.',
-    clAssessor:'المقيّم', clDate:'التاريخ', clEvidence:'الأدلة الواجب جمعها', clRef:'مرجع الدليل',
+    clAssessor:'القائم بالتقييم', clDate:'التاريخ', clEvidence:'الأدلة الواجب جمعها', clRef:'مرجع الدليل',
     clNotOfficial:'أداة للاستعداد لا وثيقة رسمية، والنص المعتمد هو الملحق كما نشر في جريدة الكويت اليوم بالعدد 1785.',
     docH:'وثائق يجب أن تحوزها',
     docP:'يسمي الضابط GOV-2 سبع سياسات، ويطلب GOV-5 سجل تقييم ذاتي مؤرخا، و70 من الأدلة الـ164 وثائق مكتوبة، أما المسودات أدناه فبنود كل منها مولدة من بنود التحقق الخاصة بالضوابط التي تغطيها، لذا فالوثيقة التي تستوفي المسودة تستوفي ما يختبره التقييم.',
@@ -1291,8 +1375,24 @@ const STR = {
     fName:'أدوات الضوابط الوطنية الأساسية للأمن السيبراني', fBody:'أدوات مفتوحة المصدر للملحق الأول من القرار رقم 2 لسنة 2026 الصادر عن المركز الوطني للأمن السيبراني في دولة الكويت، من إعداد',
     fNotH:'ليست وثيقة رسمية',
     fNot:'هذه أداة تعين على الاستعداد، والنص المعتمد هو الملحق كما نشر في جريدة الكويت اليوم بالعدد 1785، ولا يعد أي مما ورد هنا حكما بالامتثال من المركز.',
+    fNotMore:'اقرأ إخلاء المسؤولية كاملا',
+    ntK:'قبل أن تبدأ',
+    ntList:[
+      'هذه الأدوات مستقلة ومفتوحة المصدر، وليست صادرة عن المركز الوطني للأمن السيبراني ولا عن أي جهة أخرى في دولة الكويت ولا معتمدة منها، كما أن ظهور الألوان الوطنية والعلم فيها لا يعني أي اعتماد رسمي.',
+      'النص المعتمد هو الملحق كما نشر في جريدة الكويت اليوم بالعدد 1785، وهو باللغة الإنجليزية وفق المادة السادسة من القرار، أما النص العربي هنا فترجمة غير رسمية، وإذا اختلف ما في هذه الأدوات عما في الجريدة الرسمية فالعبرة بما في الجريدة.',
+      'الدرجات والخطط والتقارير ومسودات الوثائق تعين على التقييم الذاتي، وليس شيء منها حكما بالامتثال ولا تقرير تدقيق ولا استشارة قانونية.',
+      'تبقى إجاباتك في هذا المتصفح، ولا يرسل أي شيء تدخله إلى أي جهة، ولا حتى إلى مطور هذه الأدوات.'
+    ],
+    ntOk:'فهمت', ntCancel:'إلغاء',
+    ntArK:'عن النص العربي', ntArH:'النص العربي ترجمة غير رسمية',
+    ntAr:'صدر الملحق باللغة الإنجليزية وفق المادة السادسة من القرار، والنص العربي في هذه الأدوات ترجمة غير رسمية أعدت لتيسير القراءة، لذا فالعبرة عند أي اختلاف بالنص الإنجليزي المنشور في جريدة الكويت اليوم بالعدد 1785، ويظهر هذا النص لكل ضابط عند الضغط على «عرض النص الرسمي بالإنجليزية».',
+    ntRepK:'قبل الطباعة', ntRepH:'هذا التقرير تقييم ذاتي',
+    ntRep:'يحتسب التقرير الإجابات المدخلة في هذا المتصفح فقط، وليس شهادة ولا تقرير تدقيق ولا حكما بالامتثال صادرا عن المركز الوطني للأمن السيبراني، لذا لا ينبغي تقديمه على أنه كذلك.',
+    ntDocK:'قبل التنزيل', ntDocH:'هذه الملفات مسودات عمل',
+    ntDoc:'كل ملف منها مولد من بنود الضوابط التي يغطيها، لذا عدله بما يناسب جهتك واعرضه على المختصين القانونيين والأمنيين لديك قبل الاعتماد عليه، علما بأنه غير معتمد من المركز الوطني للأمن السيبراني وليس استشارة قانونية.',
+    ntDocOk:'تنزيل',
     fOffH:'استخدمها دون اتصال', fSrc:'الشيفرة المصدرية على GitHub',
-    installApp:'ثبّت التطبيق',
+    installApp:'ثبت التطبيق',
     installIos:'على iPhone اختر مشاركة ثم إضافة إلى الشاشة الرئيسية.'
   }
 };
@@ -1432,6 +1532,83 @@ function toast(msg){
   const el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('on');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2400);
+}
+
+/* ---------- notices ---------- */
+/*
+ * The page carries the weight of a state publication, so it says what it is
+ * not at the moments a reader could take it for more: the first visit, the
+ * first time the interface turns Arabic, the first printed report and the
+ * first downloaded draft. Each notice is shown once on a device, and the
+ * colophon opens the first one again whenever it is wanted.
+ */
+const NOTICE_STORE = 'nbcc.notices.v1';
+const NOTICES = {
+  welcome:{ k:'ntK', h:'fNotH', body:'ntList', ok:'ntOk', lang:true },
+  arabic:{ k:'ntArK', h:'ntArH', body:'ntAr', ok:'ntOk' },
+  report:{ k:'ntRepK', h:'ntRepH', body:'ntRep', ok:'reportBtn', cancel:true },
+  docs:{ k:'ntDocK', h:'ntDocH', body:'ntDoc', ok:'ntDocOk', cancel:true }
+};
+// Held in memory too, so a browser that refuses storage still meets each
+// notice once per visit instead of on every click.
+const noticeSeen = new Set();
+function seenNotice(id){
+  if (noticeSeen.has(id)) return true;
+  try { return Boolean(JSON.parse(localStorage.getItem(NOTICE_STORE) || '{}')[id]); }
+  catch (e) { return false; }
+}
+function markNotice(id){
+  noticeSeen.add(id);
+  try {
+    const seen = JSON.parse(localStorage.getItem(NOTICE_STORE) || '{}');
+    seen[id] = new Date().toISOString().slice(0, 10);
+    localStorage.setItem(NOTICE_STORE, JSON.stringify(seen));
+  } catch (e) { /* storage blocked */ }
+}
+function acknowledge(id){
+  markNotice(id);
+  // Read in Arabic, the first notice has already said what the Arabic one says.
+  if (id === 'welcome' && lang === 'ar') markNotice('arabic');
+}
+let noticeId = null;
+function fillNotice(){
+  const n = NOTICES[noticeId];
+  const body = t(n.body);
+  document.getElementById('noticeK').textContent = t(n.k);
+  document.getElementById('noticeH').textContent = t(n.h);
+  document.getElementById('noticeBody').innerHTML =
+    (Array.isArray(body) ? body : [body]).map(p => `<p>${esc(p)}</p>`).join('');
+  document.getElementById('noticeOk').textContent = t(n.ok);
+  const no = document.getElementById('noticeNo');
+  no.textContent = t('ntCancel');
+  no.hidden = !n.cancel;
+  // The first notice can be read in either language before anything else is
+  // touched, so it carries the same switch as the header.
+  const sw = document.getElementById('noticeLang');
+  const top = document.getElementById('lang');
+  sw.hidden = !n.lang;
+  sw.textContent = top.textContent;
+  sw.lang = top.lang;
+}
+function showNotice(id){
+  const dlg = document.getElementById('notice');
+  // A browser without the dialog element is not held up by a notice it cannot show.
+  if (typeof dlg.showModal !== 'function') return Promise.resolve(true);
+  if (dlg.open) return Promise.resolve(false);
+  noticeId = id;
+  fillNotice();
+  dlg.returnValue = '';
+  dlg.showModal();
+  return new Promise(resolve => {
+    dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok'), { once:true });
+  });
+}
+// True once the reader has gone on, false if they backed out or pressed Escape.
+async function noticeOnce(id){
+  if (seenNotice(id)) return true;
+  const ok = await showNotice(id);
+  if (ok) acknowledge(id);
+  return ok;
 }
 
 /* ---------- hero ---------- */
@@ -1598,7 +1775,12 @@ function renderScore(){
     </div>`;
   document.getElementById('exp').onclick = exportJSON;
   document.getElementById('imp').onclick = importJSON;
-  document.getElementById('prt').onclick = () => { switchTab('plan'); setTimeout(()=>window.print(), 250); };
+  // A printed score travels further than the screen it came from, so the first
+  // one is preceded by what it is and what it is not.
+  document.getElementById('prt').onclick = async () => {
+    if (!(await noticeOnce('report'))) return;
+    switchTab('plan'); setTimeout(()=>window.print(), 250);
+  };
   document.getElementById('rst').onclick = () => {
     if (confirm(t('confirmReset'))) { state = blank(); save(); renderAll(); toast(t('saved')); }
   };
@@ -2053,11 +2235,11 @@ npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre
         <p>نشر المركز الوطني للأمن السيبراني في الخامس من أبريل 2026 القرار رقم 2 لسنة 2026 في جريدة الكويت اليوم بالعدد 1785، ويضع الملحق الأول لهذا القرار وهو الضوابط الوطنية الأساسية للأمن السيبراني حدا أدنى وطنيا يجب على الجهات الخاضعة لاختصاص المركز تطبيقه، وقد منحت المادة السابعة مهلة ثمانية عشر شهرا من تاريخ النشر، ومن ثم يحل موعد الامتثال الكامل في الخامس من أكتوبر 2027.</p>
     <p>تحفظ هذه الأداة الملحق كاملا في صورة بيانات منظمة، إذ يحتفظ كل ضابط من الضوابط الأربعة والأربعين بنص الحد الأدنى الرسمي حرفيا، ويقابله تفصيل إلى بنود يتحقق منها المدقق واحدا تلو الآخر، وهذا التفصيل هو ما يضيفه المشروع ولا يحمل أي صفة رسمية، غير أنه ما يحول فقرة تنظيمية إلى شيء قابل للقياس.</p>
     <h3>بياناتك تبقى لديك</h3>
-    <p>يعمل كل شيء داخل صفحة المتصفح هذه، ويحفظ التقييم في ذاكرة الجهاز المحلية دون أن يرسل إلى أي جهة، ويمكنك تنزيله بصيغة JSON لنقله بين الأجهزة أو حفظه في نظام إدارة الوثائق لديك أو تمريره إلى أداة سطر الأوامر، وهذا بالنسبة لجهة تقيّم فجواتها الأمنية ليس من قبيل التيسير بل هو مطلب أساسي.</p>
+    <p>يعمل كل شيء داخل صفحة المتصفح هذه، ويحفظ التقييم في ذاكرة الجهاز المحلية دون أن يرسل إلى أي جهة، ويمكنك تنزيله بصيغة JSON لنقله بين الأجهزة أو حفظه في نظام إدارة الوثائق لديك أو تمريره إلى أداة سطر الأوامر، وهذا بالنسبة لجهة تقيم فجواتها الأمنية ليس من قبيل التيسير بل هو مطلب أساسي.</p>
     <h3>آلية الاحتساب</h3>
     <p>تحتسب نسبة التطبيق ما تم بناؤه فعليا فقط ويعد البند الجزئي بنصف درجة، أما الوضع القابل للإثبات فيضيف ما يغطيه استثناء موثق ومقبول المخاطر وسار المفعول، لأن المادة الرابعة تجيز الخروج عن المتطلب الإلزامي بهذه الشروط تحديدا، وأي استثناء منتهي المدة أو خال من قبول المخاطر يفقد أثره ويعود بندا مفتوحا، وهو ما سينتهي إليه المدقق.</p>
     <h3>سطر الأوامر</h3>
-    <p>يشغّل الفهرس نفسه أداة لسطر الأوامر تتيح التقييم الآلي وإنتاج التقارير ومقارنة الوضع بين دورات المراجعة.</p>
+    <p>يشغل الفهرس نفسه أداة لسطر الأوامر تتيح التقييم الآلي وإنتاج التقارير ومقارنة الوضع بين دورات المراجعة.</p>
     <pre class="cli">npx github:SiteQ8/Kuwait-NBCC init
 npx github:SiteQ8/Kuwait-NBCC assess nbcc-assessment.json
 npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre>`;
@@ -2151,6 +2333,7 @@ function renderFooter(){
     <div>
       <p class="fh">${t('fNotH')}</p>
       <p>${t('fNot')}</p>
+      <button type="button" class="linkbtn" id="noticeOpen">${t('fNotMore')}</button>
     </div>
     <div>
       <p class="fh">${t('fOffH')}</p>
@@ -2163,6 +2346,8 @@ function renderFooter(){
     </div>`;
   const ib = document.getElementById('install');
   if (ib) ib.onclick = installApp;
+  document.getElementById('noticeOpen').onclick = () =>
+    showNotice('welcome').then(ok => { if (ok) acknowledge('welcome'); });
 }
 
 /* ---------- installing ---------- */
@@ -2201,6 +2386,9 @@ function watchChrome(){
 function renderAll(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  // The tab title follows the language, in the same words the edition for that
+  // language gives a search engine.
+  document.title = DATA.head[lang].title;
   document.getElementById('lang').textContent = lang === 'ar' ? 'English' : 'عربي';
   document.getElementById('lang').lang = lang === 'ar' ? 'en' : 'ar';
   document.getElementById('brandName').textContent = t('brandName');
@@ -2227,11 +2415,19 @@ document.querySelector('.tabs').addEventListener('keydown', e => {
   switchTab(tabs[j].dataset.tab);
 });
 document.querySelector('.brand').onclick = e => { e.preventDefault(); switchTab('baseline'); };
-document.getElementById('lang').onclick = () => {
+function switchLang(){
   lang = lang === 'en' ? 'ar' : 'en';
   try { localStorage.setItem(LANG_STORE, lang); } catch (e) { /* storage blocked */ }
   renderAll();
+}
+document.getElementById('lang').onclick = () => {
+  switchLang();
+  // The first time the interface turns Arabic, the reader is told in Arabic
+  // that it is a translation. A reader who has not yet gone past the first
+  // notice will meet the same point there.
+  if (lang === 'ar' && seenNotice('welcome')) noticeOnce('arabic');
 };
+document.getElementById('noticeLang').onclick = () => { switchLang(); fillNotice(); };
 document.getElementById('q').oninput = e => { filters.q = e.target.value; renderBaseline(); };
 document.getElementById('cwq').oninput = renderCrosswalk;
 document.getElementById('expandAll').onclick = e => {
@@ -2264,7 +2460,18 @@ document.addEventListener('keydown', e => {
   if (b) { b.click(); e.preventDefault(); }
 });
 
-const TABS = ['baseline', 'assess', 'plan', 'crosswalk', 'docs', 'about'];
+// The first file taken from the documents section is preceded by what it is.
+// This listens in the capture phase, ahead of each button's own handler, and
+// once the reader has gone on it lets every download straight through.
+document.getElementById('panel-docs').addEventListener('click', e => {
+  const el = e.target.closest('a[download], [data-doc], [data-role]');
+  if (!el || seenNotice('docs')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  noticeOnce('docs').then(ok => { if (ok) el.click(); });
+}, true);
+
+const TABS =['baseline', 'assess', 'plan', 'crosswalk', 'docs', 'about'];
 const start = location.hash.slice(1);
 if (TABS.includes(start)) {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === start)));
@@ -2286,6 +2493,8 @@ window.addEventListener('hashchange', () => {
   if (TABS.includes(h)) switchTab(h);
   else if (h === 'film') showFilm();
 });
+// A first visit opens on what the toolkit is and is not.
+noticeOnce('welcome');
 </script>
 </body>
 </html>
