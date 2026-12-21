@@ -16,7 +16,7 @@
 export const REGULATION = {
   id: 'KW-NBCC-2026',
   decision: 'Decision No. 2 of 2026',
-  decisionAr: 'قرار رقم (2) لسنة 2026',
+  decisionAr: 'القرار رقم (2) لسنة 2026',
   title: 'Kuwait National Basic Cybersecurity Controls',
   titleAr: 'الضوابط الوطنية الأساسية للأمن السيبراني',
   shortName: 'NBCC',

@@ -37,7 +37,7 @@ export const PROFILE_FLAGS = [
     question: 'Does the entity consume any SaaS, PaaS or IaaS service?',
     questionAr: 'هل تستهلك الجهة أي خدمة برمجيات أو منصة أو بنية تحتية كخدمة؟',
     affects: 'Appendix A cloud controls, CLD-1 to CLD-16',
-    affectsAr: 'ضوابط الملحق الأول للحوسبة السحابية، من CLD-1 إلى CLD-16'
+    affectsAr: 'ضوابط الملحق أ للحوسبة السحابية، من CLD-1 إلى CLD-16'
   },
   {
     key: 'hasPublicAccounts',

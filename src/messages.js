@@ -9,30 +9,34 @@
 
 /*
  * Arabic counts change the noun after them. One takes the singular, two the
- * dual, three to ten a plural, and eleven upward a singular accusative. Writing
- * "5 يوما" the way a template does is wrong in every one of those cases but
- * the last, and a reader notices it immediately.
+ * dual, three to ten a plural, eleven to ninety nine a singular accusative,
+ * and a round hundred or thousand a singular genitive. Past a hundred only the
+ * last two digits decide, so 103 takes أيام, 111 takes يوما and 200 takes
+ * يوم. Writing "5 يوما" the way a template does is wrong in most of these
+ * cases, and a reader notices it immediately.
  */
 const COUNTED = {
-  day: ['يوم واحد', 'يومان', 'أيام', 'يوما'],
-  workday: ['يوم عمل واحد', 'يوما عمل', 'أيام عمل', 'يوم عمل'],
-  control: ['ضابط واحد', 'ضابطان', 'ضوابط', 'ضابطا'],
-  check: ['بند واحد', 'بندان', 'بنود', 'بندا'],
-  entity: ['جهة واحدة', 'جهتان', 'جهات', 'جهة'],
-  assessment: ['تقييم واحد', 'تقييمان', 'تقييمات', 'تقييما'],
-  year: ['سنة واحدة', 'سنتان', 'سنوات', 'سنة'],
-  point: ['نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة'],
-  evidence: ['دليل واحد', 'دليلان', 'أدلة', 'دليلا'],
-  issue: ['مسألة واحدة', 'مسألتان', 'مسائل', 'مسألة']
+  day: ['يوم واحد', 'يومان', 'أيام', 'يوما', 'يوم'],
+  workday: ['يوم عمل واحد', 'يوما عمل', 'أيام عمل', 'يوم عمل', 'يوم عمل'],
+  control: ['ضابط واحد', 'ضابطان', 'ضوابط', 'ضابطا', 'ضابط'],
+  check: ['بند واحد', 'بندان', 'بنود', 'بندا', 'بند'],
+  entity: ['جهة واحدة', 'جهتان', 'جهات', 'جهة', 'جهة'],
+  assessment: ['تقييم واحد', 'تقييمان', 'تقييمات', 'تقييما', 'تقييم'],
+  year: ['سنة واحدة', 'سنتان', 'سنوات', 'سنة', 'سنة'],
+  point: ['نقطة واحدة', 'نقطتان', 'نقاط', 'نقطة', 'نقطة'],
+  evidence: ['دليل واحد', 'دليلان', 'أدلة', 'دليلا', 'دليل'],
+  issue: ['مسألة واحدة', 'مسألتان', 'مسائل', 'مسألة', 'مسألة']
 };
 
 export function count(n, kind) {
-  const [one, two, few, many] = COUNTED[kind];
+  const forms = COUNTED[kind];
   const c = Math.abs(Math.round(Number(n) || 0));
-  if (c === 1) return one;
-  if (c === 2) return two;
-  if (c >= 3 && c <= 10) return `${c} ${few}`;
-  return `${c} ${many}`;
+  if (c === 1) return forms[0];
+  if (c === 2) return forms[1];
+  const r = c % 100;
+  if (r >= 3 && r <= 10) return `${c} ${forms[2]}`;
+  if (c >= 100 && r <= 2) return `${c} ${forms[4]}`;
+  return `${c} ${forms[3]}`;
 }
 
 export const MESSAGES = {
@@ -217,7 +221,7 @@ export const MESSAGES = {
 
     purpose: 'الغرض', editorialNote: '(تلخيص، وليس من نص الملحق)',
     reqHead: 'الحد الأدنى المطلوب', reqOfficial: '(النص الرسمي)',
-    reqWorking: '(ترجمة عاملة)', officialHead: 'النص الرسمي بالإنجليزية',
+    reqWorking: '(ترجمة غير رسمية)', officialHead: 'النص الرسمي بالإنجليزية',
     checksHead: 'بنود التحقق', evidenceHead: 'الأدلة الواجب حفظها', mapsTo: 'المواءمة مع الأطر',
 
     searchNone: (q) => `لا نتائج مطابقة لـ "${q}".`,
@@ -326,7 +330,7 @@ export const MESSAGES = {
     checklistHead: 'قوائم التحقق الميدانية',
     checklistSub: (r, c, k) => `${r} أدوار تغطي الضوابط الـ${c} كلها و${k} بندا، دون أن يملك ضابط واحد دوران`,
     checklistHint: 'شغل "nbcc checklist <role> --out sheet.md" لورقة واحدة، وأضف ‎--phase 1‎ للعمل على مرحلة أو ‎--ar‎ للعربية.',
-    checklistUnknown: (id) => `دور غير معروف "${id}". شغل "nbcc checklist" لعرض القائمة.`,
+    checklistUnknown: (id) => `دور غير معروف "${id}"، ولعرض القائمة نفذ الأمر "nbcc checklist".`,
     checklistWrote: (p, c, k) => `أنشئ ${p} بـ ${count(c, 'control')} و${count(k, 'check')}`,
     checklistEmpty: 'لا شيء يطابق هذه المرشحات.',
 
@@ -338,7 +342,7 @@ export const MESSAGES = {
     draftHead: 'الوثائق المبدئية',
     draftSub: (n, c) => `${n} وثيقة تغطي ${c} ضابطا، وبنودها مولدة من بنود التحقق`,
     draftHint: 'شغل "nbcc draft <id> --out policy.md" لكتابة إحداها، وأضف ‎--ar‎ للعربية.',
-    draftUnknown: (id) => `وثيقة غير معروفة "${id}". شغل "nbcc draft" لعرض القائمة.`,
+    draftUnknown: (id) => `وثيقة غير معروفة "${id}"، ولعرض القائمة نفذ الأمر "nbcc draft".`,
     draftWrote: (p, n) => `أنشئ ${p} بـ ${n} بندا`,
     draftPolicy: 'سياسة', draftRegister: 'سجل',
 

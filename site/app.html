@@ -235,6 +235,31 @@ body.working .hero{display:none}
   .front dt{padding-bottom:0; border-bottom:0}
   .front dd{padding-top:var(--s-1)}}
 .hero .note{margin:var(--s-7) 0 0; color:var(--slate); font-size:var(--t-md); max-width:62ch}
+/* ---------- start here ---------- */
+/* Six steps set like the front matter, ruled and numbered and read across.
+   The next step carries the Kuwait Blue rule, the colour of the current
+   selection everywhere else on the page, and the states use the same pills
+   the assessment does. */
+.journey{margin-top:var(--s-10); padding-top:var(--s-9); border-top:1px solid var(--rule-2)}
+.journey-head{max-width:66ch; margin-bottom:var(--s-8)}
+.journey-head p{color:var(--slate); margin:var(--s-4) 0 0}
+.jsteps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--s-9) var(--s-8)}
+.jstep{display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); padding-top:var(--s-5);
+  border-top:2px solid var(--rule-2)}
+.jstep.is-next{border-top-color:var(--kblue)}
+.jstep-top{display:flex; align-items:center; gap:var(--s-4); min-height:24px}
+.jnum{font-family:var(--display); font-weight:600; font-size:var(--t-lg); line-height:1; color:var(--slate);
+  font-variant-numeric:tabular-nums}
+.jstep.is-next .jnum{color:var(--kblue)}
+.jnext{font-size:var(--t-xs); font-weight:600; color:var(--kblue)}
+.jstep h3{margin:0}
+.jstep p{margin:0; color:var(--ink-2); font-size:var(--t-md)}
+.jfoot{margin-top:auto; align-self:stretch; display:flex; flex-direction:column; align-items:flex-start;
+  gap:var(--s-3); padding-top:var(--s-4)}
+.jfoot .jstat{color:var(--slate); font-size:var(--t-sm)}
+.jfoot .jbar{align-self:stretch; margin-top:0}
+.jfoot .btn{margin-top:var(--s-2)}
 
 /* ---------- panels ---------- */
 .panel{display:none; padding:var(--s-10) 0 var(--s-12)}
@@ -596,6 +621,7 @@ footer :focus-visible{outline-color:var(--gold)}
 @keyframes scrim-in{from{opacity:0}}
 
 @media(max-width:980px){
+  .jsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wb{grid-template-columns:minmax(0,1fr)}
   .wb-side{position:static; max-height:none; order:2; border-inline-end:none; padding-inline-end:0}
   .about{grid-template-columns:minmax(0,1fr); gap:var(--s-9)}
@@ -655,6 +681,7 @@ footer :focus-visible{outline-color:var(--gold)}
 }
 @media(max-width:560px){
   .brand .bw b{font-size:var(--t-ms)}
+  .jsteps{grid-template-columns:minmax(0,1fr); gap:var(--s-8)}
   .notice-top{padding:var(--s-7) var(--s-7) 0}
   .notice h2{padding:var(--s-3) var(--s-7) var(--s-5)}
   .notice-body{padding:0 var(--s-7)}
@@ -667,7 +694,7 @@ footer :focus-visible{outline-color:var(--gold)}
   .notice[open]::backdrop{animation:none}
 }
 @media print{
-  .top,.tabs,.led-acts,.filters,footer,.wb-side,.toast,.install,.film,.notice{display:none !important}
+  .top,.tabs,.led-acts,.filters,footer,.wb-side,.toast,.install,.film,.notice,.journey{display:none !important}
   .panel{display:block !important; padding:var(--s-6) 0}
   .hero{border-bottom:none}
   body{background:var(--paper)}
@@ -721,6 +748,13 @@ footer :focus-visible{outline-color:var(--gold)}
     </div>
     <dl class="front" id="frontMatter"></dl>
     <p class="note" id="heroLede"></p>
+    <section class="journey" id="start" aria-labelledby="startH">
+      <div class="journey-head">
+        <h2 id="startH">Start here</h2>
+        <p id="startP"></p>
+      </div>
+      <ol class="jsteps" id="journeySteps"></ol>
+    </section>
   </div>
 </section>
 
@@ -833,6 +867,7 @@ footer :focus-visible{outline-color:var(--gold)}
     <h2 id="noticeH"></h2>
     <div class="notice-body" id="noticeBody"></div>
     <div class="notice-acts">
+      <button type="submit" class="linkbtn" value="start" id="noticeGo" hidden></button>
       <button type="submit" class="linkbtn" value="cancel" id="noticeNo" hidden></button>
       <button type="submit" class="btn" value="ok" id="noticeOk" autofocus></button>
     </div>
@@ -942,7 +977,7 @@ const W_IMPL = { met:1, partial:.5, gap:0, exception:0, na:0, unknown:0 };
 const W_POST = { met:1, partial:.5, gap:0, exception:1, na:0, unknown:0 };
 const BANDS = [
   [0,25,'Initial','مبدئي'],[25,50,'Developing','قيد التطوير'],[50,75,'Progressing','متقدم'],
-  [75,95,'Substantial','متقدم جوهريا'],[95,100.01,'Baseline met','مستوفٍ للحد الأدنى']
+  [75,95,'Substantial','شبه مكتمل'],[95,100.01,'Baseline met','الحد الأدنى مستوفى']
 ];
 function band(p){ const b = BANDS.find(b => p >= b[0] && p < b[1]) || BANDS[0]; return lang==='ar'?b[3]:b[2]; }
 function pct(n,d){ return d ? Math.round((n/d)*1000)/10 : 0; }
@@ -1255,19 +1290,37 @@ const STR = {
     ntDocK:'Before you download', ntDocH:'These files are working drafts',
     ntDoc:'Each one is generated from the checks of the controls it covers. Adapt it to your organisation and have your legal and security owners review it before you rely on it. It carries no NCSC approval and is not legal advice.',
     ntDocOk:'Download',
+    ntGo:'Show me where to start',
+    startH:'Start here',
+    startP:'Six steps from scope to the dated record GOV-5 asks for. Progress is read from this browser and moves as you work.',
+    startNext:'Next',
+    startStates:{ done:'Done', doing:'In progress', todo:'Not started' },
+    jSteps:{
+      scope:{ t:'Confirm what applies', p:()=>'Say whether the entity uses public cloud and runs official accounts on outside platforms. Controls that do not apply then drop out of every score.', go:'Set the scope' },
+      assess:{ t:'Answer the checks', p:()=>'Mark every check met, partial, gap, exception or not applicable. The number keys 1 to 5 set the check in focus.', go:'Open the assessment' },
+      evidence:{ t:'Record the evidence', p:(y)=>`Tick the evidence you hold and note where it is kept. GOV-5 requires the record to be kept for ${y} years.`, go:'Go to the evidence' },
+      plan:{ t:'Plan the open work', p:(n,d)=>`The plan ranks what is still open in ${n} phases to ${d}, starting with what unblocks the rest.`, go:'Open the plan' },
+      docs:{ t:'Draft the paperwork', p:(d)=>`Start from the ${d} draft policies and registers, and hand each desk its field checklist.`, go:'Open the documents' },
+      record:{ t:'Keep the dated record', p:()=>'Print the report as the dated self assessment GOV-5 asks for, and keep a JSON copy beside it.', go:'Print the report' }
+    },
+    jScope:(n,t)=>`${n} of ${t} controls apply`,
+    jAssess:(a,t)=>`${a} of ${t} checks answered`,
+    jEvidence:(a,t)=>`${a} of ${t} evidence items recorded`,
+    jPlan:n=>n===0 ? 'Nothing left open' : `${n} control${n===1?'':'s'} still open`,
+    jDocs:(d,r)=>`${d} drafts and ${r} field checklists`,
     fOffH:'Use it offline', fSrc:'Source on GitHub',
     installApp:'Install the app',
     installIos:'On iPhone, choose Share, then Add to Home Screen.'
   },
   ar:{
     heroTitle:'أصبح للكويت حد أدنى إلزامي للأمن السيبراني.',
-    heroLede:'كل ضابط أدناه يحمل نصه الرسمي، فأجب عن بنود التحقق لتقيس الأداة جاهزيتك وتصوغ الأوراق وترتب العمل، ولا يغادر ما تكتبه هذا المتصفح.',
+    heroLede:'كل ضابط أدناه يحمل نصه الرسمي، فأجب عن بنود التحقق لتقيس الأداة جاهزيتك وتصوغ الوثائق وترتب العمل، ولا يغادر ما تكتبه هذا المتصفح.',
     mastCite:(d,a)=>`الملحق الأول من ${d}، الصادر عن ${a}`,
     flagLabel:'علم دولة الكويت',
     filmLabel:'فيلم قصير من سور 1920 إلى الضوابط الوطنية، مدته دقيقة و34 ثانية',
     fStatus:'الصفة', frontStatus:'أداة للاستعداد، وليست وثيقة رسمية ولا صفة لها لدى المركز الوطني للأمن السيبراني.',
     fInstrument:'المرجع', fPublished:'النشر', fAuthority:'الجهة المصدرة',
-    fApplies:'نطاق السريان', fDue:'موعد الامتثال', fScope:'الحجم', fText:'النص المعتمد',
+    fApplies:'نطاق السريان', fDue:'موعد الامتثال', fScope:'المحتوى', fText:'النص المعتمد',
     frontAnnex:(d)=>`Annex (1) to ${d}`,
     frontAnnex:(d)=>`الملحق الأول من ${d}`,
     frontGazette:(d)=>`الكويت اليوم، العدد 1785، السنة الثانية والسبعون، في ${d}`,
@@ -1277,21 +1330,21 @@ const STR = {
     frontScope:(c,k,e)=>`${arCount(c,'control')} و${arCount(k,'check')} و${arCount(e,'evidence')}`,
     frontText:'الإنجليزية، وفق المادة السادسة من القرار',
     axisPublished:'النشر',
-    axisDue:'الضوابط كلها قائمة',
+    axisDue:'الضوابط كلها مطبقة',
     axisAlt:(p)=>`مدة الامتثال، وقد مضى منها ${p}٪`,
     axisToday:n=>`اليوم، ويتبقى ${arCount(n,'day')}`,
     axisTodayShort:n=>`يتبقى ${arCount(n,'day')}`,
     axisOver:n=>`مضى على الموعد ${arCount(n,'day')}`,
     daysUnit:'يوما متبقيا',
     overdueUnit:'يوما مضت على موعد الامتثال الكامل',
-    windowSub:p=>`يجب أن تكون الضوابط الـ44 كلها قائمة قبل <b>5 أكتوبر 2027</b>، وقد مضى ${p}٪ من المدة.`,
-    controls:'ضابطا', checks:'بندا للتحقق', functions:'وظائف الإطار، ويضاف إليها الملحق الأول', months:'شهرا للمهلة',
+    windowSub:p=>`يجب أن تكون الضوابط الـ44 كلها مطبقة بحلول <b>5 أكتوبر 2027</b>، وقد مضى ${p}٪ من المدة.`,
+    controls:'ضابطا', checks:'بندا للتحقق', functions:'وظائف الإطار، ويضاف إليها الملحق أ', months:'شهرا للمهلة',
     blH:'الضوابط كاملة',
     blP:'نص الحد الأدنى الرسمي لكل ضابط مفصلا إلى بنود يتحقق منها المدقق واحدا تلو الآخر.',
     plH:'ما ينبغي عمله ومتى',
     plP:'يرتب العمل بحسب ما يفتحه من طريق أمام غيره وقرب مرحلته وحجم ما تبقى منه وقلة كلفة البدء فيه.',
     cwH:'أعمال أنجزتها من قبل',
-    cwP:'يوائم البند الأول من الملحق هذه الضوابط مع ضوابط CIS الإصدار الثامن للمجموعة الأولى ومع إطار NIST للأمن السيبراني، أما عمود الأيزو فمضاف هنا تيسيرا على الجهات الحاصلة على الشهادة.',
+    cwP:'يوائم القسم الأول من الملحق هذه الضوابط مع ضوابط CIS الإصدار 8.1 للمجموعة الأولى ومع إطار NIST للأمن السيبراني، أما عمود الأيزو فمضاف هنا تيسيرا على الجهات الحاصلة على الشهادة.',
     phaseChip:n=>`المرحلة ${n}`, effortFit:'من الوقت المتاح',
     impl:'نسبة التطبيق', post:'الوضع القابل للإثبات', cov:'نسبة التقييم', bandL:'المستوى',
     metL:'مستوفى', gapL:'دون تغطية', evL:'موثق بالأدلة',
@@ -1308,19 +1361,19 @@ const STR = {
     nationalTag:'التزام وطني:',
     beyond:'زائد على الملحق',
     beyondNote:'ممارسة سليمة تضيفها الأداة، ولا ينص عليها الملحق.',
-    edmark:'تلخيص', edmarkT:'لا يتضمن الملحق الأول عمود الغرض، لذا فهذا التلخيص ليس من نص الملحق.',
-    workingAr:'ترجمة عاملة', showOfficial:'عرض النص الرسمي بالإنجليزية',
+    edmark:'تلخيص', edmarkT:'لا يتضمن الملحق أ عمود الغرض، لذا فهذا التلخيص ليس من نص الملحق.',
+    workingAr:'ترجمة غير رسمية', showOfficial:'عرض النص الرسمي بالإنجليزية',
     owner:'المسؤول', cadence:'الدورية', effort:'الجهد', phase:'المرحلة', unassigned:'غير محدد',
     cadences:{ 'annual':'سنويا', 'biennial':'كل سنتين', 'per hire':'عند كل تعيين', 'weekly':'أسبوعيا',
-      'monthly':'شهريا', 'quarterly':'ربع سنوي', 'continuous':'مستمر', 'per incident':'عند كل حادث',
+      'monthly':'شهريا', 'quarterly':'كل ثلاثة أشهر', 'continuous':'باستمرار', 'per incident':'عند كل حادث',
       'per engagement':'عند كل تعاقد' },
     efforts:{ 'low':'منخفض', 'medium':'متوسط', 'high':'مرتفع' },
     all:'الكل', showing:(a,b)=>`${a} من ${b} ضابطا`, openAll:'فتح الكل', closeAll:'إغلاق الكل',
     markAll:'تحديد حالة جميع البنود', reset:'مسح إجابات هذا الضابط',
-    saved:'حفظ في هذا المتصفح', exported:'تم تنزيل ملف التقييم',
-    imported:'تم تحميل التقييم', saveFail:'تعذر الحفظ، فقد تكون ذاكرة المتصفح ممتلئة أو محجوبة.',
+    saved:'اكتمل الحفظ في هذا المتصفح', exported:'اكتمل تنزيل ملف التقييم',
+    imported:'اكتمل فتح ملف التقييم', saveFail:'تعذر الحفظ، فقد تكون مساحة التخزين في المتصفح ممتلئة أو محجوبة.',
     importFail:'هذا الملف ليس ملف تقييم للضوابط الوطنية الأساسية.',
-    exportJson:'تنزيل الملف', importJson:'تحميل ملف', reportBtn:'طباعة التقرير', resetAll:'البدء من جديد',
+    exportJson:'تنزيل الملف', importJson:'فتح ملف', reportBtn:'طباعة التقرير', resetAll:'البدء من جديد',
     confirmReset:'هل تريد مسح التقييم بالكامل والبدء من جديد؟ لا يمكن التراجع عن ذلك.',
     entityName:'اسم الجهة', sector:'القطاع', assessor:'القائم بالتقييم', date:'تاريخ التقييم',
     notes:'ملاحظات', targetDate:'التاريخ المستهدف', evidenceRef:'مرجع الدليل',
@@ -1339,25 +1392,25 @@ const STR = {
     brandSub:'Kuwait National Basic Cybersecurity Controls',
     tabs:{ baseline:'الضوابط', assess:'التقييم', plan:'الخطة', crosswalk:'المواءمة', docs:'الوثائق', about:'عن الأداة' },
     clH:'قوائم تحقق تسلمها',
-    clP:'يضم الأساس 329 بندا لا يستطيع شخص واحد العمل بها كلها، لذا يسند كل ضابط إلى مكتب واحد بالضبط والتقسيم قسمة تامة، فإذا تسلم كل مكتب ورقته كان كل شيء مغطى بينها دون تكرار ولا سقوط، أما توزيع المسؤوليات فاجتهاد من هذه الأداة لأن الضابط GOV-1 هو الموضع الوحيد الذي يسمي فيه الملحق دورا.',
+    clP:'تضم الضوابط 329 بندا لا يقدر شخص واحد على إنجازها كلها، لذا يسند كل ضابط إلى مكتب واحد فقط، فإذا تسلم كل مكتب ورقته غطت الأوراق كل البنود دون تكرار ولا سقوط، أما توزيع المسؤوليات فاجتهاد من هذه الأداة لأن الضابط GOV-1 هو الموضع الوحيد الذي يسمي فيه الملحق دورا.',
     clFor:'لـ', clTickN:n=>n===1 ? 'مربع تأشير واحد' : n===2 ? 'مربعا تأشير' : arFew(n) ? `${n} مربعات تأشير` : `${n} مربع تأشير`,
     clTitle:'قائمة تحقق ميدانية للضوابط الوطنية الأساسية', controlsN:n=>arCount(n,'control'),
     clNational:'التزام وطني',
     scopeLine2:(c,k)=>`${arCount(c,'control')} و${arCount(k,'check')}`,
-    clIntro:'لكل بند سطر بالترتيب الذي يقع فيه العمل، فأشر إلى ما هو قائم اليوم وسجل موضع الدليل ثم احمل الباقي إلى التقييم.',
+    clIntro:'لكل بند سطر مرتب بحسب تسلسل العمل، فأشر إلى ما هو متحقق اليوم وسجل موضع الدليل ثم انقل الباقي إلى التقييم.',
     clAssign:'توزيع المسؤوليات اجتهاد هذه الأداة، فالملحق لا يسمي أدوارا عدا ما يوجبه الضابط GOV-1 من تعيين مدير وتوثيق المسؤوليات.',
     clAssessor:'القائم بالتقييم', clDate:'التاريخ', clEvidence:'الأدلة الواجب جمعها', clRef:'مرجع الدليل',
     clNotOfficial:'أداة للاستعداد لا وثيقة رسمية، والنص المعتمد هو الملحق كما نشر في جريدة الكويت اليوم بالعدد 1785.',
-    docH:'وثائق يجب أن تحوزها',
+    docH:'وثائق يجب أن تحتفظ بها الجهة',
     docP:'يسمي الضابط GOV-2 سبع سياسات، ويطلب GOV-5 سجل تقييم ذاتي مؤرخا، و70 من الأدلة الـ164 وثائق مكتوبة، أما المسودات أدناه فبنود كل منها مولدة من بنود التحقق الخاصة بالضوابط التي تغطيها، لذا فالوثيقة التي تستوفي المسودة تستوفي ما يختبره التقييم.',
     docDownload:'تنزيل', docClauses:'بندا', docCovers:'تغطي',
     docPdf:'PDF', docMd:'Markdown', pdfPages:n=>`PDF في ${arCount(n,'page')} مطبوع من النص نفسه`,
-    clFullT:'الأساس كاملا في ورقة عمل واحدة',
+    clFullT:'الضوابط كاملة في ورقة عمل واحدة',
     clFullP:(c,k)=>`${arCount(c,'control')} و${arCount(k,'check')} في ورقة عمل واحدة جاهزة للطباعة، مرتبة بحسب المكتب المسؤول عن كل منها، وفيها مربع لكل بند وسطر لكل دليل.`,
     refH:'مراجع', refP:'مصادر من خارج الملحق تستحق أن تبقى بجانبه.',
     cisT:'ورقة عمل ضوابط CIS الإصدار 8.1.2 باللغة العربية', cisMeta:'مركز أمن الإنترنت، يونيو 2026',
-    cisP:'أعدها علي العنزي بدعم من مركز أمن الإنترنت ونشرها المركز، ولأن البند الأول من الملحق يوائم هذه الضوابط مع ضوابط CIS الإصدار 8.1 للمجموعة الأولى فهذه هي ورقة العمل التي تكمل بها الجهة عملها على ضوابط CIS باللغة العربية.',
-    cisOpen:'افتحها لدى CIS',
+    cisP:'أعدها علي العنزي بدعم من مركز أمن الإنترنت ونشرها المركز، ولأن القسم الأول من الملحق يوائم هذه الضوابط مع ضوابط CIS الإصدار 8.1 للمجموعة الأولى فهذه هي ورقة العمل التي تكمل بها الجهة عملها على ضوابط CIS باللغة العربية.',
+    cisOpen:'افتحها في موقع CIS',
     docOpenN:n=>`${arOpen(n,'check')} في هذه الضوابط`, docPolicy:'سياسة', docRegister:'سجل',
     docClausesN:n=>arCount(n,'check'), docPlaceholder:'اسم الجهة', docStarter:'وثيقة مبدئية',
     docNotOfficial:'هذه مسودة أعدتها أدوات الضوابط الوطنية الأساسية للأمن السيبراني، وليست وثيقة رسمية ولا صفة لها لدى المركز، لذا اقرأها واحذف ما لا ينطبق على الجهة ثم استبدل كل ما بين المعقوفين قبل اعتمادها.',
@@ -1371,7 +1424,7 @@ const STR = {
     docClauseNote:'كل بند يعيد صياغة بند تحقق واحد، وحيثما لا ينطبق بند فسجل استثناء في سجل الاستثناءات بدل حذفه.',
     docBeyondNote:'البنود الموسومة زائدة على ما ينص عليه الملحق، وهي ممارسة سليمة تضيفها الأداة.',
     docEvidenceH:'الأدلة التي تدعمها هذه الوثيقة',
-    docSource:'مستمدة من الملحق الأول من قرار رقم (2) لسنة 2026 المنشور في جريدة الكويت اليوم، العدد 1785، السنة الثانية والسبعون.',
+    docSource:'مستمدة من الملحق الأول من القرار رقم (2) لسنة 2026 المنشور في جريدة الكويت اليوم، العدد 1785، السنة الثانية والسبعون.',
     fName:'أدوات الضوابط الوطنية الأساسية للأمن السيبراني', fBody:'أدوات مفتوحة المصدر للملحق الأول من القرار رقم 2 لسنة 2026 الصادر عن المركز الوطني للأمن السيبراني في دولة الكويت، من إعداد',
     fNotH:'ليست وثيقة رسمية',
     fNot:'هذه أداة تعين على الاستعداد، والنص المعتمد هو الملحق كما نشر في جريدة الكويت اليوم بالعدد 1785، ولا يعد أي مما ورد هنا حكما بالامتثال من المركز.',
@@ -1391,9 +1444,27 @@ const STR = {
     ntDocK:'قبل التنزيل', ntDocH:'هذه الملفات مسودات عمل',
     ntDoc:'كل ملف منها مولد من بنود الضوابط التي يغطيها، لذا عدله بما يناسب جهتك واعرضه على المختصين القانونيين والأمنيين لديك قبل الاعتماد عليه، علما بأنه غير معتمد من المركز الوطني للأمن السيبراني وليس استشارة قانونية.',
     ntDocOk:'تنزيل',
+    ntGo:'أرني من أين أبدأ',
+    startH:'ابدأ من هنا',
+    startP:'ست خطوات من تحديد النطاق إلى السجل المؤرخ الذي يطلبه الضابط GOV-5، ويقرأ التقدم من هذا المتصفح ويتحدث أولا بأول.',
+    startNext:'التالي',
+    startStates:{ done:'مكتمل', doing:'قيد التنفيذ', todo:'لم يبدأ' },
+    jSteps:{
+      scope:{ t:'حدد ما ينطبق على جهتك', p:()=>'حدد هل تستخدم الجهة خدمات سحابية عامة وهل تدير حسابات رسمية على منصات خارجية، فتخرج الضوابط غير المنطبقة من كل الدرجات.', go:'حدد النطاق' },
+      assess:{ t:'أجب عن بنود التحقق', p:()=>'اختر لكل بند حالته بين مستوفى وجزئي وفجوة واستثناء ولا ينطبق، وتحدد الأرقام من 1 إلى 5 حالة البند المحدد.', go:'افتح التقييم' },
+      evidence:{ t:'سجل الأدلة', p:(y)=>`أشر إلى الأدلة المتوفرة لديك وسجل موضع حفظها، فالضابط GOV-5 يوجب حفظ السجل ${arCount(y,'year')}.`, go:'انتقل إلى الأدلة' },
+      plan:{ t:'خطط للعمل المتبقي', p:(n,d)=>`ترتب الخطة ما بقي مفتوحا في ${arCount(n,'phase')} حتى ${d}، وتبدأ بما يفتح الطريق أمام غيره.`, go:'افتح الخطة' },
+      docs:{ t:'جهز الوثائق', p:(d)=>`ابدأ من ${arCount(d,'draft')} للسياسات والسجلات، وسلم كل مكتب قائمة التحقق الميدانية الخاصة به.`, go:'افتح الوثائق' },
+      record:{ t:'احفظ السجل المؤرخ', p:()=>'اطبع التقرير بوصفه سجل التقييم الذاتي المؤرخ الذي يطلبه الضابط GOV-5، واحفظ معه نسخة بصيغة JSON.', go:'اطبع التقرير' }
+    },
+    jScope:(n,t)=>`ينطبق ${n} من ${arCount(t,'control')}`,
+    jAssess:(a,t)=>`اكتملت الإجابة عن ${a} من ${arCount(t,'check')}`,
+    jEvidence:(a,t)=>`اكتمل تسجيل ${a} من ${arCount(t,'evidence')}`,
+    jPlan:n=>n===0 ? 'لم يبق عمل مفتوح' : `يبقى ${arOpen(n,'control')}`,
+    jDocs:(d,r)=>`${arCount(d,'draft')} و${arCount(r,'checklist')}`,
     fOffH:'استخدمها دون اتصال', fSrc:'الشيفرة المصدرية على GitHub',
     installApp:'ثبت التطبيق',
-    installIos:'على iPhone اختر مشاركة ثم إضافة إلى الشاشة الرئيسية.'
+    installIos:'في جهاز iPhone اختر «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».'
   }
 };
 function t(k, ...a){
@@ -1582,6 +1653,10 @@ function fillNotice(){
   const no = document.getElementById('noticeNo');
   no.textContent = t('ntCancel');
   no.hidden = !n.cancel;
+  // The first notice also offers the way in, straight to the guide.
+  const go = document.getElementById('noticeGo');
+  go.textContent = t('ntGo');
+  go.hidden = !n.lang;
   // The first notice can be read in either language before anything else is
   // touched, so it carries the same switch as the header.
   const sw = document.getElementById('noticeLang');
@@ -1590,25 +1665,123 @@ function fillNotice(){
   sw.textContent = top.textContent;
   sw.lang = top.lang;
 }
+// Resolves with how the notice was left: ok, start, cancel, or empty after
+// Escape.
 function showNotice(id){
   const dlg = document.getElementById('notice');
   // A browser without the dialog element is not held up by a notice it cannot show.
-  if (typeof dlg.showModal !== 'function') return Promise.resolve(true);
-  if (dlg.open) return Promise.resolve(false);
+  if (typeof dlg.showModal !== 'function') return Promise.resolve('ok');
+  if (dlg.open) return Promise.resolve('');
   noticeId = id;
   fillNotice();
   dlg.returnValue = '';
   dlg.showModal();
   return new Promise(resolve => {
-    dlg.addEventListener('close', () => resolve(dlg.returnValue === 'ok'), { once:true });
+    dlg.addEventListener('close', () => resolve(dlg.returnValue), { once:true });
   });
 }
-// True once the reader has gone on, false if they backed out or pressed Escape.
+// Going on, either way, counts as having read it. True if the reader went on.
+function afterNotice(id, how){
+  const ok = how === 'ok' || how === 'start';
+  if (ok) acknowledge(id);
+  if (how === 'start') showStart();
+  return ok;
+}
 async function noticeOnce(id){
   if (seenNotice(id)) return true;
-  const ok = await showNotice(id);
-  if (ok) acknowledge(id);
-  return ok;
+  return afterNotice(id, await showNotice(id));
+}
+
+// A printed score travels further than the screen it came from, so the first
+// one is preceded by what it is and what it is not.
+async function printReport(){
+  if (!(await noticeOnce('report'))) return;
+  switchTab('plan'); setTimeout(() => window.print(), 250);
+}
+
+/* ---------- start here ---------- */
+/*
+ * Six steps from scope to the dated record, read live from the saved
+ * assessment, so the guide shows where the reader actually is rather than a
+ * list anyone could print. The first step not yet finished is the next one.
+ */
+const JOURNEY = ['scope', 'assess', 'evidence', 'plan', 'docs', 'record'];
+const JOURNEY_TAB = { scope:'about', assess:'assess', evidence:'assess', plan:'plan', docs:'docs' };
+function journeyFacts(){
+  const live = score().rows.filter(r => r.scoped);
+  const checks = live.reduce((n, r) => n + r.c.checks.length, 0);
+  const answered = checks - live.reduce((n, r) => n + r.counts.unknown, 0);
+  const need = live.reduce((n, r) => n + r.c.evidence.length, 0);
+  const held = live.reduce((n, r) => n + Math.min(evHeld(r.c.id), r.c.evidence.length), 0);
+  const open = live.filter(r => !['met', 'covered-by-exception', 'not-applicable'].includes(r.state)).length;
+  return { inScope:live.length, checks, answered, need, held, open };
+}
+function stepState(done, started){ return done ? 'done' : started ? 'doing' : 'todo'; }
+function renderJourney(){
+  const box = document.getElementById('journeySteps');
+  if (!box) return;
+  const f = journeyFacts();
+  const state = {
+    assess: stepState(f.checks > 0 && f.answered === f.checks, f.answered > 0),
+    evidence: stepState(f.need > 0 && f.held === f.need, f.held > 0),
+    plan: stepState(f.checks > 0 && f.answered === f.checks && f.open === 0, f.answered > 0)
+  };
+  // Nothing answered yet means the scope is the place to begin.
+  const next = f.answered === 0 ? 'scope'
+    : ['assess', 'evidence', 'plan'].find(k => state[k] !== 'done') || 'record';
+  const status = {
+    scope: t('jScope', f.inScope, CONTROLS.length),
+    assess: t('jAssess', f.answered, f.checks),
+    evidence: t('jEvidence', f.held, f.need),
+    plan: t('jPlan', f.open),
+    docs: t('jDocs', DOCS.length, ROLES.length)
+  };
+  const bar = {
+    assess: f.checks ? f.answered / f.checks : 0,
+    evidence: f.need ? f.held / f.need : 0,
+    plan: f.inScope ? (f.inScope - f.open) / f.inScope : 0
+  };
+  const args = { evidence:[REG.recordRetentionYears], plan:[PHASES.length, fmtDate(REG.deadline)], docs:[DOCS.length] };
+  const pills = { done:'p-met', doing:'p-partial', todo:'p-unknown' };
+  const words = t('jSteps');
+  document.getElementById('startH').textContent = t('startH');
+  document.getElementById('startP').textContent = t('startP');
+  box.innerHTML = JOURNEY.map((k, i) => {
+    const w = words[k];
+    return `<li class="jstep${k === next ? ' is-next' : ''}">
+      <div class="jstep-top"><span class="jnum">${i + 1}</span>${state[k] ? `<span class="pill ${pills[state[k]]}">${esc(t('startStates')[state[k]])}</span>` : ''}${k === next ? `<span class="jnext">${esc(t('startNext'))}</span>` : ''}</div>
+      <h3>${esc(w.t)}</h3>
+      <p>${esc(w.p(...(args[k] || [])))}</p>
+      <div class="jfoot">
+        ${status[k] ? `<p class="jstat">${esc(status[k])}</p>` : ''}
+        ${k in bar ? `<span class="led-bar jbar" aria-hidden="true"><i style="--p:${Math.min(1, bar[k]).toFixed(3)}"></i></span>` : ''}
+        <button type="button" class="btn" data-journey="${k}">${esc(w.go)}</button>
+      </div>
+    </li>`;
+  }).join('');
+}
+// Each step opens where its work is done: the scope in the panel that holds
+// it, the evidence register of the control in hand, the report through the
+// same notice as the print button.
+function goJourney(k){
+  if (k === 'record') { printReport(); return; }
+  switchTab(JOURNEY_TAB[k]);
+  const target = k === 'scope' ? '#scopeH' : k === 'evidence' ? '#wbMain .evreg' : null;
+  if (!target) return;
+  requestAnimationFrame(() => {
+    const el = document.querySelector(target);
+    if (!el) return;
+    el.scrollIntoView({ block:'start', behavior:'instant' });
+    const first = k === 'scope' && document.querySelector('#scopeBox input');
+    if (first) first.focus({ preventScroll:true });
+  });
+}
+// The guide sits on the title page, so a link to it opens the first section
+// and brings the guide up under the header.
+function showStart(){
+  switchTab('baseline');
+  history.replaceState(null, '', '#start');
+  requestAnimationFrame(() => document.getElementById('start').scrollIntoView({ block:'start', behavior:'instant' }));
 }
 
 /* ---------- hero ---------- */
@@ -1680,6 +1853,7 @@ function renderHero(){
   document.getElementById('scaleSvg').dataset.w = '';
   paintAxis();
   watchAxis();
+  renderJourney();
 }
 
 /* ---------- baseline ---------- */
@@ -1775,12 +1949,7 @@ function renderScore(){
     </div>`;
   document.getElementById('exp').onclick = exportJSON;
   document.getElementById('imp').onclick = importJSON;
-  // A printed score travels further than the screen it came from, so the first
-  // one is preceded by what it is and what it is not.
-  document.getElementById('prt').onclick = async () => {
-    if (!(await noticeOnce('report'))) return;
-    switchTab('plan'); setTimeout(()=>window.print(), 250);
-  };
+  document.getElementById('prt').onclick = printReport;
   document.getElementById('rst').onclick = () => {
     if (confirm(t('confirmReset'))) { state = blank(); save(); renderAll(); toast(t('saved')); }
   };
@@ -2035,35 +2204,48 @@ function draftMarkdown(doc, entity){
  * rule the command line uses or the two documents disagree at every count
  * below eleven.
  */
+// One, two, the plural for three to ten, the singular accusative for eleven to
+// ninety nine, and the singular genitive after a round hundred or thousand.
 const AR_COUNTED = {
-  control: ['ضابط واحد', 'ضابطان', 'ضوابط', 'ضابطا'],
-  check: ['بند واحد', 'بندان', 'بنود', 'بندا'],
-  day: ['يوم واحد', 'يومان', 'أيام', 'يوما'],
-  evidence: ['دليل واحد', 'دليلان', 'أدلة', 'دليلا'],
-  page: ['صفحة واحدة', 'صفحتان', 'صفحات', 'صفحة']
+  control: ['ضابط واحد', 'ضابطان', 'ضوابط', 'ضابطا', 'ضابط'],
+  check: ['بند واحد', 'بندان', 'بنود', 'بندا', 'بند'],
+  day: ['يوم واحد', 'يومان', 'أيام', 'يوما', 'يوم'],
+  evidence: ['دليل واحد', 'دليلان', 'أدلة', 'دليلا', 'دليل'],
+  page: ['صفحة واحدة', 'صفحتان', 'صفحات', 'صفحة', 'صفحة'],
+  year: ['سنة واحدة', 'سنتان', 'سنوات', 'سنة', 'سنة'],
+  phase: ['مرحلة واحدة', 'مرحلتان', 'مراحل', 'مرحلة', 'مرحلة'],
+  draft: ['مسودة واحدة', 'مسودتان', 'مسودات', 'مسودة', 'مسودة'],
+  checklist: ['قائمة تحقق واحدة', 'قائمتا تحقق', 'قوائم تحقق', 'قائمة تحقق', 'قائمة تحقق']
 };
+// Past a hundred only the last two digits decide, so 103 takes أيام, 111 takes
+// يوما, and 100, 101 and 200 take يوم. The countdown on the masthead passes
+// every one of these on its way to the deadline.
+function arForm(c){
+  if (c === 1) return 0;
+  if (c === 2) return 1;
+  const r = c % 100;
+  if (r >= 3 && r <= 10) return 2;
+  if (c >= 100 && r <= 2) return 4;
+  return 3;
+}
 function arCount(n, kind){
-  const [one, two, few, many] = AR_COUNTED[kind];
+  const forms = AR_COUNTED[kind];
   const c = Math.abs(Math.round(Number(n) || 0));
-  if (c === 1) return one;
-  if (c === 2) return two;
-  if (c >= 3 && c <= 10) return `${c} ${few}`;
-  return `${c} ${many}`;
+  const f = arForm(c);
+  return f < 2 ? forms[f] : `${c} ${forms[f]}`;
 }
 // Three to ten take the plural, and so does any count whose last two digits do.
 function arFew(n){ const c = Math.abs(Math.round(Number(n) || 0)) % 100; return c >= 3 && c <= 10; }
 // A counted noun with the adjective that has to agree with it.
 const AR_OPEN = {
-  control: ['ضابط واحد مفتوح', 'ضابطان مفتوحان', 'ضوابط مفتوحة', 'ضابطا مفتوحا'],
-  check: ['بند واحد مفتوح', 'بندان مفتوحان', 'بنود مفتوحة', 'بندا مفتوحا']
+  control: ['ضابط واحد مفتوح', 'ضابطان مفتوحان', 'ضوابط مفتوحة', 'ضابطا مفتوحا', 'ضابط مفتوح'],
+  check: ['بند واحد مفتوح', 'بندان مفتوحان', 'بنود مفتوحة', 'بندا مفتوحا', 'بند مفتوح']
 };
 function arOpen(n, kind){
-  const [one, two, few, many] = AR_OPEN[kind];
+  const forms = AR_OPEN[kind];
   const c = Math.abs(Math.round(Number(n) || 0));
-  if (c === 1) return one;
-  if (c === 2) return two;
-  if (arFew(c)) return `${c} ${few}`;
-  return `${c} ${many}`;
+  const f = arForm(c);
+  return f < 2 ? forms[f] : `${c} ${forms[f]}`;
 }
 
 function checklistMarkdown(role){
@@ -2232,14 +2414,14 @@ npx github:SiteQ8/Kuwait-NBCC assess nbcc-assessment.json
 npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre>`;
   const ar = `
     <div class="phead"><h2>عن هذه الأداة</h2></div>
-        <p>نشر المركز الوطني للأمن السيبراني في الخامس من أبريل 2026 القرار رقم 2 لسنة 2026 في جريدة الكويت اليوم بالعدد 1785، ويضع الملحق الأول لهذا القرار وهو الضوابط الوطنية الأساسية للأمن السيبراني حدا أدنى وطنيا يجب على الجهات الخاضعة لاختصاص المركز تطبيقه، وقد منحت المادة السابعة مهلة ثمانية عشر شهرا من تاريخ النشر، ومن ثم يحل موعد الامتثال الكامل في الخامس من أكتوبر 2027.</p>
-    <p>تحفظ هذه الأداة الملحق كاملا في صورة بيانات منظمة، إذ يحتفظ كل ضابط من الضوابط الأربعة والأربعين بنص الحد الأدنى الرسمي حرفيا، ويقابله تفصيل إلى بنود يتحقق منها المدقق واحدا تلو الآخر، وهذا التفصيل هو ما يضيفه المشروع ولا يحمل أي صفة رسمية، غير أنه ما يحول فقرة تنظيمية إلى شيء قابل للقياس.</p>
-    <h3>بياناتك تبقى لديك</h3>
-    <p>يعمل كل شيء داخل صفحة المتصفح هذه، ويحفظ التقييم في ذاكرة الجهاز المحلية دون أن يرسل إلى أي جهة، ويمكنك تنزيله بصيغة JSON لنقله بين الأجهزة أو حفظه في نظام إدارة الوثائق لديك أو تمريره إلى أداة سطر الأوامر، وهذا بالنسبة لجهة تقيم فجواتها الأمنية ليس من قبيل التيسير بل هو مطلب أساسي.</p>
+        <p>أصدر المركز الوطني للأمن السيبراني القرار رقم (2) لسنة 2026، ونشر في جريدة الكويت اليوم بالعدد 1785 في الخامس من أبريل 2026، ويضع ملحقه الأول، وهو الضوابط الوطنية الأساسية للأمن السيبراني، حدا أدنى وطنيا يجب على الجهات الخاضعة لاختصاص المركز تطبيقه، وقد منحت المادة السابعة من القرار مهلة ثمانية عشر شهرا من تاريخ النشر، لذا يحل موعد الامتثال الكامل في الخامس من أكتوبر 2027.</p>
+    <p>تحفظ هذه الأداة الملحق كاملا في صورة بيانات منظمة، إذ يحتفظ كل ضابط من الضوابط الأربعة والأربعين بنص الحد الأدنى الرسمي حرفيا، ويقابله تفصيل إلى بنود يتحقق منها المدقق واحدا تلو الآخر، وهذا التفصيل هو ما يضيفه المشروع ولا يحمل أي صفة رسمية، غير أنه ما يحول فقرة تنظيمية إلى متطلب قابل للقياس.</p>
+    <h3>تبقى بياناتك لديك</h3>
+    <p>يعمل كل شيء داخل صفحة المتصفح هذه، ويحفظ التقييم في مساحة التخزين المحلية للمتصفح دون أن يرسل إلى أي جهة، ويمكنك تنزيله بصيغة JSON لنقله بين الأجهزة أو حفظه في نظام إدارة الوثائق لديك أو تمريره إلى أداة سطر الأوامر، وهذا ليس ترفا لجهة تقيم فجواتها الأمنية بل مطلب أساسي.</p>
     <h3>آلية الاحتساب</h3>
-    <p>تحتسب نسبة التطبيق ما تم بناؤه فعليا فقط ويعد البند الجزئي بنصف درجة، أما الوضع القابل للإثبات فيضيف ما يغطيه استثناء موثق ومقبول المخاطر وسار المفعول، لأن المادة الرابعة تجيز الخروج عن المتطلب الإلزامي بهذه الشروط تحديدا، وأي استثناء منتهي المدة أو خال من قبول المخاطر يفقد أثره ويعود بندا مفتوحا، وهو ما سينتهي إليه المدقق.</p>
+    <p>تحتسب نسبة التطبيق ما طبق فعلا فقط ويعد البند الجزئي بنصف درجة، أما الوضع القابل للإثبات فيضيف ما يغطيه استثناء موثق ومقبول المخاطر وساري المفعول، لأن المادة الرابعة تجيز الخروج عن المتطلب الإلزامي بهذه الشروط تحديدا، وأي استثناء منتهي المدة أو خال من قبول المخاطر يفقد أثره ويعود بندا مفتوحا، وهو ما سينتهي إليه المدقق.</p>
     <h3>سطر الأوامر</h3>
-    <p>يشغل الفهرس نفسه أداة لسطر الأوامر تتيح التقييم الآلي وإنتاج التقارير ومقارنة الوضع بين دورات المراجعة.</p>
+    <p>تعتمد أداة سطر الأوامر على البيانات نفسها، فتتيح التقييم الآلي وإنتاج التقارير ومقارنة الوضع بين دورات المراجعة.</p>
     <pre class="cli">npx github:SiteQ8/Kuwait-NBCC init
 npx github:SiteQ8/Kuwait-NBCC assess nbcc-assessment.json
 npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre>`;
@@ -2266,7 +2448,7 @@ npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre
       <span>${esc(L(f,'label'))} <span class="muted">(${esc(L(f,'affects'))})</span></span>
     </label>`).join('');
   box.querySelectorAll('[data-flag]').forEach(cb => cb.onchange = () => {
-    state.profile[cb.dataset.flag] = cb.checked; save(); renderWB(); renderPlan(); toast(t('saved'));
+    state.profile[cb.dataset.flag] = cb.checked; save(); renderWB(); renderPlan(); renderJourney(); toast(t('saved'));
   });
 
   const b2 = (id, fn2) => { const el = document.getElementById(id); el.onchange = () => { fn2(el.value); save(); renderHero(); }; };
@@ -2320,6 +2502,7 @@ function switchTab(name){
   if (name === 'crosswalk') renderCrosswalk();
   if (name === 'docs'){ renderDocs(); renderChecklists(); renderRefs(); }
   if (name === 'about') renderAbout();
+  if (name === 'baseline' || name === 'about') renderJourney();
   if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
   window.scrollTo({ top:0, behavior:'auto' });
 }
@@ -2347,7 +2530,7 @@ function renderFooter(){
   const ib = document.getElementById('install');
   if (ib) ib.onclick = installApp;
   document.getElementById('noticeOpen').onclick = () =>
-    showNotice('welcome').then(ok => { if (ok) acknowledge('welcome'); });
+    showNotice('welcome').then(how => afterNotice('welcome', how));
 }
 
 /* ---------- installing ---------- */
@@ -2460,6 +2643,11 @@ document.addEventListener('keydown', e => {
   if (b) { b.click(); e.preventDefault(); }
 });
 
+document.getElementById('journeySteps').addEventListener('click', e => {
+  const b = e.target.closest('[data-journey]');
+  if (b) goJourney(b.dataset.journey);
+});
+
 // The first file taken from the documents section is preceded by what it is.
 // This listens in the capture phase, ahead of each button's own handler, and
 // once the reader has gone on it lets every download straight through.
@@ -2487,11 +2675,13 @@ function showFilm(){
   requestAnimationFrame(() => document.getElementById('film').scrollIntoView({ block: 'start', behavior: 'instant' }));
 }
 if (start === 'film') showFilm();
+if (start === 'start') showStart();
 // A link to a section, or the back button, opens that section.
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
   if (TABS.includes(h)) switchTab(h);
   else if (h === 'film') showFilm();
+  else if (h === 'start') showStart();
 });
 // A first visit opens on what the toolkit is and is not.
 noticeOnce('welcome');

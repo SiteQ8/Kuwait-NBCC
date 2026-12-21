@@ -26,8 +26,8 @@ export const BANDS = [
   { min: 0, max: 24.999, key: 'initial', label: 'Initial', labelAr: 'مبدئي', color: '#dc2626' },
   { min: 25, max: 49.999, key: 'developing', label: 'Developing', labelAr: 'قيد التطوير', color: '#ea580c' },
   { min: 50, max: 74.999, key: 'progressing', label: 'Progressing', labelAr: 'متقدم', color: '#d97706' },
-  { min: 75, max: 94.999, key: 'substantial', label: 'Substantial', labelAr: 'متقدم جوهريا', color: '#2563eb' },
-  { min: 95, max: 100, key: 'baseline', label: 'Baseline met', labelAr: 'مستوفٍ للحد الأدنى', color: '#059669' }
+  { min: 75, max: 94.999, key: 'substantial', label: 'Substantial', labelAr: 'شبه مكتمل', color: '#2563eb' },
+  { min: 95, max: 100, key: 'baseline', label: 'Baseline met', labelAr: 'الحد الأدنى مستوفى', color: '#059669' }
 ];
 
 export function bandFor(percent) {

@@ -14,6 +14,7 @@
 
 import { CONTROLS, getControl, appliesTo, normalizeProfile } from './catalog.js';
 import { REGULATION } from './regulation.js';
+import { count } from './messages.js';
 
 /*
  * Days after collection at which an artifact stops being good enough to show.
@@ -197,7 +198,7 @@ export function evidenceRegister(assessment, asOf = new Date()) {
         severity: 'medium',
         control: control.id,
         issue: `Evidence "${r.artifact}" is ${r.ageDays} days old. This control has a cadence of ${r.cadence}, so anything past ${r.refreshDays} days is stale.`,
-        issueAr: `مضى على الدليل "${r.artifactAr}" ${r.ageDays} يوما، ودورية هذا الضابط ${CADENCE_AR[r.cadence] || r.cadence}، فما تجاوز ${r.refreshDays} يوما يعد متقادما.`,
+        issueAr: `مضى على الدليل "${r.artifactAr}" ${count(r.ageDays, 'day')}، ودورية هذا الضابط ${CADENCE_AR[r.cadence] || r.cadence}، فما تجاوز ${count(r.refreshDays, 'day')} يعد متقادما.`,
         fix: 'Collect a current copy. Stale evidence shows a control that once worked, not one that is operating.',
         fixAr: 'اجمع نسخة حديثة، فالدليل المتقادم يثبت ضابطا عمل يوما ما لا ضابطا يعمل الآن.'
       });

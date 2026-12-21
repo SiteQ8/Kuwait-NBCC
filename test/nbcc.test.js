@@ -218,13 +218,81 @@ test('Arabic counts agree with the noun they count', () => {
     'بقي 4 أيام على استحقاق الامتثال الكامل في 2027-10-05.');
 });
 
+test('Arabic counts hold past a hundred, where the countdown goes', () => {
+  // Past a hundred only the last two digits decide: 103 takes the plural, 111
+  // the singular accusative, and a round hundred the singular genitive. The
+  // days left on the masthead pass through every one of these.
+  const cases = [[100, 'day', '100 يوم'], [101, 'day', '101 يوم'], [102, 'day', '102 يوم'],
+    [103, 'day', '103 أيام'], [110, 'day', '110 أيام'], [111, 'day', '111 يوما'], [200, 'day', '200 يوم'],
+    [288, 'day', '288 يوما'], [1000, 'control', '1000 ضابط'], [329, 'check', '329 بندا'],
+    [300, 'check', '300 بند'], [164, 'evidence', '164 دليلا']];
+  for (const [n, kind, want] of cases) assert.equal(count(n, kind), want, `count(${n}, ${kind})`);
+  // The page carries its own copy of the rule, and the two have to agree.
+  const site = buildSite();
+  const src = site.slice(site.indexOf('const AR_COUNTED = {'), site.indexOf('function checklistMarkdown('));
+  const { arCount, arOpen } = new Function(`${src}; return { arCount, arOpen };`)();
+  for (const [n, kind, want] of cases) assert.equal(arCount(n, kind), want, `arCount(${n}, ${kind})`);
+  assert.equal(arOpen(44, 'control'), '44 ضابطا مفتوحا');
+  assert.equal(arOpen(5, 'check'), '5 بنود مفتوحة');
+  assert.equal(arOpen(200, 'control'), '200 ضابط مفتوح');
+  assert.equal(arCount(12, 'draft'), '12 مسودة');
+  assert.equal(arCount(8, 'checklist'), '8 قوائم تحقق');
+});
+
+test('Appendix A and the Decision keep their names in Arabic', () => {
+  // Appendix A is the cloud appendix inside the Annex, الملحق أ. Rendering it
+  // as الملحق الأول said the whole Annex had no Purpose column. And the
+  // Decision is definite wherever a sentence goes on to describe it.
+  const site = buildSite();
+  const src = site.slice(site.indexOf('const STR = {'), site.indexOf('\n};', site.indexOf('const STR = {')) + 3);
+  const STR = new Function(src.replace('const STR =', 'return'))();
+  for (const [k, en] of Object.entries(STR.en)) {
+    if (typeof en !== 'string') continue;
+    const ar = STR.ar[k];
+    if (/Appendix A/.test(en)) assert.ok(ar.includes('الملحق أ') && !ar.includes('الملحق الأول'), `${k}: ${ar}`);
+    if (/Section \d of the Annex/.test(en)) assert.ok(/القسم/.test(ar), `${k}: ${ar}`);
+  }
+  assert.equal(REGULATION.decisionAr, 'القرار رقم (2) لسنة 2026');
+  assert.equal(STR.ar.mastCite(REGULATION.decisionAr, REGULATION.authorityAr),
+    'الملحق الأول من القرار رقم (2) لسنة 2026، الصادر عن المركز الوطني للأمن السيبراني');
+});
+
+test('the title page carries a guide that starts from where the reader is', () => {
+  const site = buildSite();
+  assert.ok(site.includes('<section class="journey" id="start" aria-labelledby="startH">'));
+  assert.ok(site.includes('<ol class="jsteps" id="journeySteps"></ol>'));
+  assert.ok(site.includes("const JOURNEY = ['scope', 'assess', 'evidence', 'plan', 'docs', 'record'];"));
+  // Progress is read from the saved assessment and redrawn with the title page.
+  assert.ok(/function renderHero\(\)\{[\s\S]*?renderJourney\(\);\n\}/.test(site));
+  assert.ok(site.includes("if (name === 'baseline' || name === 'about') renderJourney();"));
+  // A link to #start opens it, the first notice offers it, and paper leaves it out.
+  assert.ok(site.includes("if (start === 'start') showStart();"));
+  assert.ok(site.includes('value="start" id="noticeGo"'));
+  assert.ok(/@media print\{\s*[^{]*\.journey[,{]/.test(site));
+  // The last step prints through the same notice as the print button.
+  assert.ok(site.includes("if (k === 'record') { printReport(); return; }"));
+  assert.ok(site.includes("document.getElementById('prt').onclick = printReport;"));
+  const src = site.slice(site.indexOf('const STR = {'), site.indexOf('\n};', site.indexOf('const STR = {')) + 3);
+  const STR = new Function(src.replace('const STR =', 'return'))();
+  for (const lang of ['en', 'ar']) {
+    for (const k of ['scope', 'assess', 'evidence', 'plan', 'docs', 'record']) {
+      const w = STR[lang].jSteps[k];
+      assert.ok(w && w.t && w.go && typeof w.p === 'function', `${lang} ${k} is incomplete`);
+    }
+    for (const k of ['startH', 'startP', 'startNext', 'ntGo', 'jScope', 'jAssess', 'jEvidence', 'jPlan', 'jDocs']) {
+      assert.ok(STR[lang][k], `${lang} is missing ${k}`);
+    }
+  }
+});
+
 test('the Arabic interface carries no calqued English idioms', () => {
   // Each of these was a phrase translated word for word out of the English and
   // does not read as Arabic. They are named so they cannot come back.
   const site = buildSite();
   const report = renderReport(JSON.parse(readFileSync(EXAMPLE, 'utf8')), { today: SEP, lang: 'ar' });
   const cli = readFileSync(resolve(root, 'src/messages.js'), 'utf8');
-  const surfaces = [site, report, cli].join('\n');
+  const reportSource = readFileSync(resolve(root, 'src/report.js'), 'utf8');
+  const surfaces = [site, report, cli, reportSource].join('\n');
   const calques = {
     'أين تقف الجهة': 'Where the entity stands, translated literally',
     'موقع الجهة اليوم': 'موقع reads as a physical location',
@@ -234,7 +302,17 @@ test('the Arabic interface carries no calqued English idioms', () => {
     'لا ضابط يخفق لدى معظم المحفظة': 'a portfolio is not the thing that fails',
     'يوما تبقى قبل أن يكون كل ضابط قائما': 'a control is مطبق, not قائم',
     'مسح هذا الضابط': 'مسح is ambiguous between survey and erase',
-    'تعيين كل البنود': 'تعيين is appointing somebody to a post'
+    'تعيين كل البنود': 'تعيين is appointing somebody to a post',
+    'الملحق الأول عمود الغرض': 'Appendix A is الملحق أ, while the Annex itself is الملحق الأول',
+    'ويضاف إليها الملحق الأول': 'Appendix A is الملحق أ, while the Annex itself is الملحق الأول',
+    'البند الأول من الملحق': 'Section 1 of the Annex is القسم الأول, not a clause',
+    'البند الخامس من الملحق': 'Section 5 of the Annex is القسم الخامس, not a clause',
+    'الإصدار الثامن للمجموعة': 'CIS Controls v8.1 is الإصدار 8.1, not the eighth',
+    'ترجمة عاملة': 'a working translation, word for word, where Arabic says ترجمة غير رسمية',
+    'تم تنزيل': 'تم with a verbal noun is translated passive voice',
+    'تم تحميل': 'تم with a verbal noun is translated passive voice',
+    'ذاكرة المتصفح': 'browser storage is مساحة التخزين, not the memory of the browser',
+    'حالة مقيمة': 'without its shadda مقيمة reads as resident, not assessed'
   };
   for (const [phrase, why] of Object.entries(calques)) {
     assert.ok(!surfaces.includes(phrase), `${why}: found "${phrase}"`);
@@ -1574,7 +1652,7 @@ test('the Arabic report is Arabic throughout', () => {
   assert.ok(!html.includes('undefined'));
 
   // Article 6 keeps the English authoritative, so it must still be present.
-  assert.ok(html.includes('ترجمة عاملة'), 'the Arabic requirement must be labelled a translation');
+  assert.ok(html.includes('ترجمة غير رسمية'), 'the Arabic requirement must be labelled a translation');
   assert.ok(html.includes('النص الرسمي بالإنجليزية'));
   assert.ok(html.includes('The entity MUST designate an employee'), 'official text must survive');
 });
@@ -1872,7 +1950,7 @@ test('Arabic output leads in Arabic and keeps the official text reachable', () =
   const text = cli(['show', 'GOV-6', '--ar']);
   assert.ok(ARABIC.test(text));
   assert.ok(text.includes('الحد الأدنى المطلوب'));
-  assert.ok(text.includes('ترجمة عاملة'), 'the translation must be labelled as working, not official');
+  assert.ok(text.includes('ترجمة غير رسمية'), 'the translation must be labelled as unofficial');
   assert.ok(text.includes('النص الرسمي بالإنجليزية'), 'the authoritative text must still be printed');
   assert.ok(text.includes('Establish and maintain an inventory'), 'the official English must follow');
   assert.ok(!text.includes('Purpose'), 'English section headings should not appear in Arabic output');
@@ -2394,7 +2472,7 @@ test('the notices say what the toolkit is not, once each, and stay within reach'
     assert.ok(site.includes(call), `nothing calls ${call}`);
   }
   assert.ok(site.includes('id="noticeOpen"'), 'the colophon has to reopen the first notice');
-  assert.ok(site.includes(',.notice{display:none !important}'), 'a printed page must never carry a notice');
+  assert.ok(/@media print\{\s*[^{]*,\.notice[,{][^}]*display:none !important/.test(site), 'a printed page must never carry a notice');
   const table = site.slice(site.indexOf('const STR = {'), site.indexOf('function t('));
   for (const key of ['fNotMore:', 'ntK:', 'ntList:', 'ntOk:', 'ntCancel:', 'ntArK:', 'ntArH:', 'ntAr:',
     'ntRepK:', 'ntRepH:', 'ntRep:', 'ntDocK:', 'ntDocH:', 'ntDoc:', 'ntDocOk:']) {

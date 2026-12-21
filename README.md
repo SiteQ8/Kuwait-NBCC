@@ -198,9 +198,11 @@ Each draft says on its face that it is a drafting aid with no standing at NCSC, 
 
 The [workbench](https://knbcc.3li.info/) is one page with its fonts and icons beside it; nothing it loads comes from another site. Browse the baseline, answer the checks, read the plan and export the work as JSON. Everything stays in local storage on the device, which for an entity recording its own control gaps is the point rather than a limitation. It installs from the browser, or on an iPhone with Share and then Add to Home Screen, and opens with no connection.
 
+The title page carries a six step guide, [Start here](https://knbcc.3li.info/#start): confirm what applies, answer the checks, record the evidence, plan the open work, draft the paperwork and keep the dated record. It reads its progress from the saved assessment, marks the next step, and opens each step where its work is done.
+
 Switch to Arabic and the whole instrument switches with it: right to left layout, translated requirements, checks, evidence, cadence and effort, with the authoritative English one click away under each requirement.
 
-<img src="assets/readme/workbench-baseline-ar.jpg" width="100%" alt="Figure 6. The baseline in Arabic, with GOV-1 open: the working translation of the minimum requirement, the link to the official English text, and the checks">
+<img src="assets/readme/workbench-baseline-ar.jpg" width="100%" alt="Figure 6. The baseline in Arabic, with GOV-1 open: the unofficial translation of the minimum requirement, the link to the official English text, and the checks">
 
 *Figure 6. The baseline in Arabic, with the official English one click away.*
 
@@ -278,15 +280,16 @@ python3 scripts/verify-against-gazette.py path/to/gazette.pdf
 
 ### Tested
 
-200 tests, run with `node --test`, hold the arithmetic to hand computed cases (every check met is 100, a partial is worth half, a control marked not applicable leaves the denominator, a valid exception raises the defensible posture and never the implementation), the forecast and portfolio thresholds, the README tables against the catalog, the generated pages, manifest, service worker, sitemap and PDFs against their sources, the subtitles of the film, and the reading back of a saved assessment.
+203 tests, run with `node --test`, hold the arithmetic to hand computed cases (every check met is 100, a partial is worth half, a control marked not applicable leaves the denominator, a valid exception raises the defensible posture and never the implementation), the forecast and portfolio thresholds, the README tables against the catalog, the generated pages, manifest, service worker, sitemap and PDFs against their sources, the subtitles of the film, and the reading back of a saved assessment.
 
 ### Arabic that reads as Arabic
 
 - **Meaning is checked, not only style.** Every numeral and every qualifier in an English check ("at least", "annually", "where feasible", "unless", "only") must be present in the Arabic, and every bilingual template carries the same values through both renderings.
 - **Written as Arabic, not translated into it.** Checks lead with the verb, interface phrasing avoids calqued English idioms, and terminology follows the wording regional regulators print: توطين البيانات, المسح الأمني, وسائط التخزين الخارجية. The banned literal renderings are asserted in the test suite.
-- **Counts agree with the noun they count:** يوم واحد, يومان, 4 أيام, 397 يوما.
+- **Counts agree with the noun they count:** يوم واحد, يومان, 4 أيام, 397 يوما, 200 يوم.
+- **Proofread by machine and by hand.** Every Arabic string in the repository was run through the Arabic module of LanguageTool and each finding was reviewed by hand. The tanween it suggests is declined, because the interface sets Arabic without diacritics, and a test keeps it that way.
 - **One numeral system and one percent sign per language**, and Arabic typography rather than Latin typography with the direction flipped.
-- **The English Annex stays authoritative.** The Arabic requirement is labelled a working translation and never replaces the official text, which sits one click away under **عرض النص الرسمي بالإنجليزية**.
+- **The English Annex stays authoritative.** The Arabic requirement is labelled an unofficial translation and never replaces the official text, which sits one click away under **عرض النص الرسمي بالإنجليزية**.
 
 ### Untrusted files
 
@@ -323,7 +326,7 @@ Node 18 or newer. No runtime dependencies.
 ```bash
 git clone https://github.com/SiteQ8/Kuwait-NBCC.git
 cd Kuwait-NBCC
-node --test test/*.test.js     # 200 tests
+node --test test/*.test.js     # 203 tests
 node scripts/logo.mjs          # redraw the mark into assets/ and docs/icons/
 node scripts/icons.mjs         # render the PNG icons and favicon.ico
 node scripts/pdf.mjs           # print the 42 PDFs into docs/pdf
