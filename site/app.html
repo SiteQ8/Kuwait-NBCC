@@ -455,7 +455,7 @@ body.working .hero{display:none}
 .check .n{font-family:var(--mono); font-size:var(--t-xs); color:var(--slate-2); font-variant-numeric:tabular-nums}
 .seg{display:inline-flex; gap:var(--s-1); flex:none; background:var(--rule); border-radius:var(--r); overflow:hidden;
   opacity:.62; transition:opacity var(--dur-micro) var(--ease-out)}
-.check:hover .seg, .seg:focus-within, .check.answered .seg{opacity:1}
+.check:hover .seg, .seg:focus-within, .check.answered .seg, .check.is-lit .seg{opacity:1}
 .seg button{border:none; background:var(--paper); padding:0 var(--s-4); min-height:32px; font-size:var(--t-xs); font-weight:500;
   color:var(--slate-2); min-width:48px; text-align:center; transition:background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out)}
 .seg button:hover{background:var(--paper-3); color:var(--ink)}
@@ -620,6 +620,43 @@ footer :focus-visible{outline-color:var(--gold)}
 @keyframes notice-in{from{opacity:0; transform:translateY(var(--s-4)) scale(.98)}}
 @keyframes scrim-in{from{opacity:0}}
 
+/* ---------- the tour ---------- */
+/* The live page under the same shade as a notice, with one part of it lit
+   and ringed in Kuwait Blue. The card beside it is a notice in small, and its
+   top rule is cut into one segment per stop, filled as far as the reader has
+   come. Between stops the light and the card slide from where they were. */
+html.touring{scroll-behavior:auto}
+.tour{position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0;
+  border:none; background:none; color:var(--ink); overflow:hidden}
+.tour::backdrop{background:none}
+.tour-hole{position:absolute; top:0; left:0; width:var(--hw,0); height:var(--hh,0); border-radius:var(--r);
+  transform:translate(var(--hx,50vw), var(--hy,50vh)); pointer-events:none;
+  box-shadow:0 0 0 2px var(--kblue), 0 0 0 100vmax var(--scrim)}
+.tour[open] .tour-hole{animation:scrim-in var(--dur-short) var(--ease-out)}
+.tour.is-cont .tour-hole{animation:none}
+.tour.is-plain .tour-hole{box-shadow:0 0 0 100vmax var(--scrim)}
+.tour.is-set .tour-hole{transition:transform var(--dur-short) var(--ease-out),
+  width var(--dur-short) var(--ease-out), height var(--dur-short) var(--ease-out)}
+.tour-card{position:absolute; top:0; left:0; width:min(24rem, calc(100% - 2 * var(--s-5)));
+  max-height:calc(100vh - 2 * var(--s-5)); max-height:calc(100dvh - 2 * var(--s-5)); overflow-y:auto;
+  transform:translate(var(--x,0), var(--y,0)); padding:var(--s-7) var(--s-8) 0;
+  background:var(--paper); border:1px solid var(--line-2); border-top:none; border-radius:var(--r);
+  box-shadow:var(--shadow-pop)}
+.tour[open] .tour-card{animation:tour-in var(--dur-short) var(--ease-out)}
+.tour.is-set .tour-card{transition:transform var(--dur-short) var(--ease-out)}
+@keyframes tour-in{from{opacity:0; scale:.98}}
+.tour-rail{position:absolute; top:0; inset-inline:0; display:flex; gap:var(--s-1); height:3px}
+.tour-rail i{flex:1 1 0; background:var(--rule-2)}
+.tour-rail i.done{background:var(--kblue-line)}
+.tour-rail i.on{background:var(--kblue)}
+.tour-k{margin:0; color:var(--slate); font-size:var(--t-sm)}
+.tour-card h2{font-family:var(--display); font-size:var(--t-xl); margin:var(--s-3) 0 var(--s-4)}
+.tour-p{margin:0; color:var(--ink-2); font-size:var(--t-ms)}
+.tour-acts{display:flex; justify-content:flex-end; align-items:center; gap:var(--s-5);
+  margin-top:var(--s-7); padding:var(--s-5) 0 var(--s-6); border-top:1px solid var(--rule-2)}
+.tour-acts .linkbtn{margin-inline-end:auto}
+.journey-head .linkbtn{margin-top:var(--s-4)}
+
 @media(max-width:980px){
   .jsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wb{grid-template-columns:minmax(0,1fr)}
@@ -687,6 +724,12 @@ footer :focus-visible{outline-color:var(--gold)}
   .notice-body{padding:0 var(--s-7)}
   .notice-acts{padding:var(--s-5) var(--s-7) var(--s-7)}
   .notice-acts .btn{flex:1 1 auto}
+  /* On a phone the card is a sheet along the bottom edge, and the lit part is
+     brought into the room left above it. */
+  .tour-card{top:auto; bottom:var(--s-4); bottom:calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+    left:var(--s-4); right:var(--s-4); width:auto; max-height:60vh; max-height:60dvh; transform:none;
+    padding:var(--s-6) var(--s-7) 0}
+  .tour-acts{gap:var(--s-4)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -694,7 +737,7 @@ footer :focus-visible{outline-color:var(--gold)}
   .notice[open]::backdrop{animation:none}
 }
 @media print{
-  .top,.tabs,.led-acts,.filters,footer,.wb-side,.toast,.install,.film,.notice,.journey{display:none !important}
+  .top,.tabs,.led-acts,.filters,footer,.wb-side,.toast,.install,.film,.notice,.journey,.tour{display:none !important}
   .panel{display:block !important; padding:var(--s-6) 0}
   .hero{border-bottom:none}
   body{background:var(--paper)}
@@ -752,6 +795,7 @@ footer :focus-visible{outline-color:var(--gold)}
       <div class="journey-head">
         <h2 id="startH">Start here</h2>
         <p id="startP"></p>
+        <button type="button" class="linkbtn" id="tourOpen"></button>
       </div>
       <ol class="jsteps" id="journeySteps"></ol>
     </section>
@@ -872,6 +916,23 @@ footer :focus-visible{outline-color:var(--gold)}
       <button type="submit" class="btn" value="ok" id="noticeOk" autofocus></button>
     </div>
   </form>
+</dialog>
+
+<dialog class="tour" id="tour" aria-labelledby="tourH" aria-describedby="tourP">
+  <div class="tour-hole" id="tourHole" aria-hidden="true"></div>
+  <div class="tour-card" id="tourCard">
+    <div class="tour-rail" id="tourRail" aria-hidden="true"></div>
+    <div aria-live="polite">
+      <p class="tour-k" id="tourK"></p>
+      <h2 id="tourH"></h2>
+      <p class="tour-p" id="tourP"></p>
+    </div>
+    <div class="tour-acts">
+      <button type="button" class="linkbtn" id="tourEnd"></button>
+      <button type="button" class="btn" id="tourBack"></button>
+      <button type="button" class="btn" id="tourNext" autofocus></button>
+    </div>
+  </div>
 </dialog>
 
 <script type="application/json" id="nbcc-data">__DATA__</script>
@@ -1308,6 +1369,17 @@ const STR = {
     jEvidence:(a,t)=>`${a} of ${t} evidence items recorded`,
     jPlan:n=>n===0 ? 'Nothing left open' : `${n} control${n===1?'':'s'} still open`,
     jDocs:(d,r)=>`${d} drafts and ${r} field checklists`,
+    tourStart:'Take the tour', tourSkip:'Skip the tour', tourNext:'Next', tourBack:'Back', tourDone:'Done',
+    tourK:(i,n,s)=>s ? `Step ${i} of ${n}, in ${s}` : `Step ${i} of ${n}`,
+    tourSteps:{
+      scope:{ h:'Confirm what applies', p:()=>'Tick whether the entity uses public cloud services and operates official accounts on outside platforms, so the controls that do not apply drop out of every score. The entity\'s name and the assessor go here too, for the report.' },
+      answer:{ h:'Answer each check', p:()=>'Every control is broken into checks, and each takes one answer: met, partial, gap, exception or not applicable. The number keys 1 to 5 answer the check in focus.' },
+      evidence:{ h:'Record the evidence', p:(y)=>`Tick each piece of evidence you hold and note where it is kept and when it was collected. GOV-5 requires the record to be kept for ${y} years.` },
+      score:{ h:'Watch the score move', p:()=>'Every answer moves the readiness score at once, and the assessment stays saved in this browser. These buttons download it as a file, load it on another device and print the report.' },
+      plan:{ h:'Plan the open work', p:(n,d)=>`The plan weighs the open work against the working days left to ${d}, then ranks it in ${n} phases, starting with what unblocks the rest.` },
+      docs:{ h:'Draft the paperwork', p:(d)=>`Each of the ${d} drafts comes as a PDF and in Markdown, with clauses generated from the checks of the controls it covers. Further down, every desk has its own field checklist.` },
+      start:{ h:'Start here', p:()=>'Six steps from scope to the dated record GOV-5 asks for. Begin at the step marked Next, and the guide moves along with you as the work goes on.' }
+    },
     fOffH:'Use it offline', fSrc:'Source on GitHub',
     installApp:'Install the app',
     installIos:'On iPhone, choose Share, then Add to Home Screen.'
@@ -1462,6 +1534,17 @@ const STR = {
     jEvidence:(a,t)=>`اكتمل تسجيل ${a} من ${arCount(t,'evidence')}`,
     jPlan:n=>n===0 ? 'لم يبق عمل مفتوح' : `يبقى ${arOpen(n,'control')}`,
     jDocs:(d,r)=>`${arCount(d,'draft')} و${arCount(r,'checklist')}`,
+    tourStart:'ابدأ الجولة', tourSkip:'تخطي الجولة', tourNext:'التالي', tourBack:'السابق', tourDone:'تم',
+    tourK:(i,n,s)=>s ? `الخطوة ${i} من ${n}، في قسم «${s}»` : `الخطوة ${i} من ${n}`,
+    tourSteps:{
+      scope:{ h:'حدد ما ينطبق على جهتك', p:()=>'أشر إلى ما ينطبق على جهتك من استخدام خدمات سحابية عامة وإدارة حسابات رسمية على منصات خارجية، فتخرج الضوابط غير المنطبقة من كل الدرجات، وأضف هنا أيضا اسم الجهة والقائم بالتقييم ليظهرا في التقرير.' },
+      answer:{ h:'أجب عن كل بند', p:()=>'يتفرع كل ضابط إلى بنود للتحقق، فاختر لكل بند حالته بين مستوفى وجزئي وفجوة واستثناء ولا ينطبق، وتحدد الأرقام من 1 إلى 5 حالة البند المحدد.' },
+      evidence:{ h:'سجل الأدلة', p:(y)=>`أشر إلى كل دليل متوفر لديك وسجل موضع حفظه وتاريخ جمعه، فالضابط GOV-5 يوجب حفظ السجل ${arCount(y,'year')}.` },
+      score:{ h:'تابع درجة الجاهزية', p:()=>'تتغير درجة الجاهزية مع كل إجابة ويبقى التقييم محفوظا في هذا المتصفح، ومن هذه الأزرار تنزله في ملف أو تفتحه على جهاز آخر أو تطبع التقرير.' },
+      plan:{ h:'خطط للعمل المتبقي', p:(n,d)=>`تقارن الخطة العمل المفتوح بأيام العمل المتبقية حتى ${d}، وترتبه في ${arCount(n,'phase')} وتبدأ بما يفتح الطريق أمام غيره.` },
+      docs:{ h:'جهز الوثائق', p:(d)=>`لكل مسودة من المسودات الـ${d} ملف PDF ونسخة Markdown، وبنودها مولدة من بنود التحقق الخاصة بالضوابط التي تغطيها، وتجد أسفلها قائمة تحقق ميدانية لكل مكتب.` },
+      start:{ h:'ابدأ من هنا', p:()=>'ست خطوات من تحديد النطاق إلى السجل المؤرخ الذي يطلبه الضابط GOV-5، فابدأ بالخطوة التي تحمل كلمة «التالي»، وسينتقل الدليل معك كلما تقدمت في العمل.' }
+    },
     fOffH:'استخدمها دون اتصال', fSrc:'الشيفرة المصدرية على GitHub',
     installApp:'ثبت التطبيق',
     installIos:'في جهاز iPhone اختر «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».'
@@ -1608,10 +1691,12 @@ function toast(msg){
 /* ---------- notices ---------- */
 /*
  * The page carries the weight of a state publication, so it says what it is
- * not at the moments a reader could take it for more: the first visit, the
- * first time the interface turns Arabic, the first printed report and the
- * first downloaded draft. Each notice is shown once on a device, and the
- * colophon opens the first one again whenever it is wanted.
+ * not at the moments a reader could take it for more: on arriving, the first
+ * time the interface turns Arabic, the first printed report and the first
+ * downloaded draft. The first notice opens every time the page does, because
+ * someone coming back to an assessment months later should meet the same
+ * terms as someone arriving today. The other three are shown once on a
+ * device, and the colophon opens the first one again whenever it is wanted.
  */
 const NOTICE_STORE = 'nbcc.notices.v1';
 const NOTICES = {
@@ -1649,14 +1734,20 @@ function fillNotice(){
   document.getElementById('noticeH').textContent = t(n.h);
   document.getElementById('noticeBody').innerHTML =
     (Array.isArray(body) ? body : [body]).map(p => `<p>${esc(p)}</p>`).join('');
-  document.getElementById('noticeOk').textContent = t(n.ok);
+  // A reader who has neither taken nor skipped the tour is offered it here,
+  // in place of the shortcut to the guide, since the tour ends on the guide.
+  const tour = Boolean(n.lang) && wantsTour();
+  const ok = document.getElementById('noticeOk');
+  ok.textContent = tour ? t('tourStart') : t(n.ok);
+  ok.value = tour ? 'tour' : 'ok';
   const no = document.getElementById('noticeNo');
-  no.textContent = t('ntCancel');
-  no.hidden = !n.cancel;
-  // The first notice also offers the way in, straight to the guide.
+  no.textContent = tour ? t('tourSkip') : t('ntCancel');
+  no.value = tour ? 'ok' : 'cancel';
+  no.hidden = !(n.cancel || tour);
+  // Otherwise the first notice offers the way in, straight to the guide.
   const go = document.getElementById('noticeGo');
   go.textContent = t('ntGo');
-  go.hidden = !n.lang;
+  go.hidden = !n.lang || tour;
   // The first notice can be read in either language before anything else is
   // touched, so it carries the same switch as the header.
   const sw = document.getElementById('noticeLang');
@@ -1665,8 +1756,8 @@ function fillNotice(){
   sw.textContent = top.textContent;
   sw.lang = top.lang;
 }
-// Resolves with how the notice was left: ok, start, cancel, or empty after
-// Escape.
+// Resolves with how the notice was left: ok, start, tour, cancel, or empty
+// after Escape.
 function showNotice(id){
   const dlg = document.getElementById('notice');
   // A browser without the dialog element is not held up by a notice it cannot show.
@@ -1682,14 +1773,24 @@ function showNotice(id){
 }
 // Going on, either way, counts as having read it. True if the reader went on.
 function afterNotice(id, how){
-  const ok = how === 'ok' || how === 'start';
+  const ok = how === 'ok' || how === 'start' || how === 'tour';
   if (ok) acknowledge(id);
   if (how === 'start') showStart();
+  if (how === 'tour') startTour(true);
   return ok;
 }
 async function noticeOnce(id){
   if (seenNotice(id)) return true;
   return afterNotice(id, await showNotice(id));
+}
+// The first notice, on every visit and from the colophon. A reader who skips
+// the tour it offers is not offered it again, and the guide keeps the link.
+async function openWelcome(){
+  const offered = wantsTour();
+  const how = await showNotice('welcome');
+  if (offered && how === 'ok') markNotice('tour');
+  if (how !== 'tour') tourAsked = false;
+  return afterNotice('welcome', how);
 }
 
 // A printed score travels further than the screen it came from, so the first
@@ -1746,6 +1847,7 @@ function renderJourney(){
   const words = t('jSteps');
   document.getElementById('startH').textContent = t('startH');
   document.getElementById('startP').textContent = t('startP');
+  document.getElementById('tourOpen').textContent = t('tourStart');
   box.innerHTML = JOURNEY.map((k, i) => {
     const w = words[k];
     return `<li class="jstep${k === next ? ' is-next' : ''}">
@@ -1783,6 +1885,177 @@ function showStart(){
   history.replaceState(null, '', '#start');
   requestAnimationFrame(() => document.getElementById('start').scrollIntoView({ block:'start', behavior:'instant' }));
 }
+
+/* ---------- the tour ---------- */
+/*
+ * Seven stops through the places where the work is actually done, from the
+ * scope to the guide on the title page. A first visit is offered it with the
+ * opening notice, and the guide carries a link to take it again. Each stop
+ * opens its section on the live page, brings the part in question into view
+ * and lights it, so the reader is shown the real controls, not a picture.
+ */
+const TOUR = [
+  { k:'scope', tab:'about', at:'.about-side' },
+  { k:'answer', tab:'assess', at:'#wbMain .check' },
+  { k:'evidence', tab:'assess', at:'#wbMain .evreg' },
+  { k:'score', tab:'assess', at:'#scoreStrip' },
+  { k:'plan', tab:'plan', at:'#planBody .fit' },
+  { k:'docs', tab:'docs', at:'#docList .doc' },
+  { k:'start', tab:'baseline', at:'#start .jstep.is-next' }
+];
+// The same width at which the CSS turns the card into a sheet.
+const TOUR_SHEET = window.matchMedia ? window.matchMedia('(max-width:560px)') : { matches:false };
+let tourAt = -1;
+let tourFrame = 0;
+let tourMoved = 0;
+// Set when the page is opened on #tour, read before the first section
+// replaces the address.
+let tourAsked = false;
+// Neither taken nor skipped yet, or asked for by a link.
+function wantsTour(){ return !seenNotice('tour') || tourAsked; }
+function tourArgs(k){
+  if (k === 'evidence') return [REG.recordRetentionYears];
+  if (k === 'plan') return [PHASES.length, fmtDate(REG.deadline)];
+  if (k === 'docs') return [DOCS.length];
+  return [];
+}
+function startTour(fromNotice){
+  const dlg = document.getElementById('tour');
+  if (typeof dlg.showModal !== 'function' || dlg.open) return;
+  markNotice('tour');
+  tourAsked = false;
+  // Straight after the notice the page is already shaded, so the shade does
+  // not fade in a second time.
+  dlg.classList.toggle('is-cont', fromNotice === true);
+  dlg.classList.remove('is-set');
+  document.documentElement.classList.add('touring');
+  dlg.showModal();
+  window.addEventListener('scroll', tourFollow, { passive:true });
+  window.addEventListener('resize', tourResize);
+  tourStep(0);
+}
+function tourStep(i){
+  tourAt = i;
+  const s = TOUR[i];
+  const w = t('tourSteps')[s.k];
+  const last = i === TOUR.length - 1;
+  const dlg = document.getElementById('tour');
+  document.getElementById('tourK').textContent = t('tourK', i + 1, TOUR.length, s.k === 'start' ? '' : STR[lang].tabs[s.tab]);
+  document.getElementById('tourH').textContent = w.h;
+  document.getElementById('tourP').textContent = w.p(...tourArgs(s.k));
+  document.getElementById('tourRail').innerHTML =
+    TOUR.map((x, j) => `<i class="${j < i ? 'done' : j === i ? 'on' : ''}"></i>`).join('');
+  const back = document.getElementById('tourBack');
+  back.textContent = t('tourBack');
+  back.hidden = i === 0;
+  const end = document.getElementById('tourEnd');
+  end.textContent = t('tourSkip');
+  end.hidden = last;
+  const next = document.getElementById('tourNext');
+  next.textContent = last ? t('tourDone') : t('tourNext');
+  // Every stop after the first slides from where the last one was.
+  if (i > 0) dlg.classList.add('is-set');
+  tourMoved = performance.now();
+  const on = document.querySelector('.tabs button[aria-selected="true"]');
+  if (!on || on.dataset.tab !== s.tab) switchTab(s.tab);
+  requestAnimationFrame(() => {
+    placeTour(true);
+    next.focus({ preventScroll:true });
+    if (i === 0) requestAnimationFrame(() => dlg.classList.add('is-set'));
+  });
+}
+// Lights the part a stop is about and sets the card beside it. Asked to,
+// it first scrolls the part into the room the header and the card leave,
+// with the card under it when both fit.
+function placeTour(bring){
+  const dlg = document.getElementById('tour');
+  if (!dlg.open || tourAt < 0) return;
+  const el = document.querySelector(TOUR[tourAt].at);
+  const card = document.getElementById('tourCard');
+  const hole = document.getElementById('tourHole');
+  const sheet = TOUR_SHEET.matches;
+  const vw = document.documentElement.clientWidth;
+  const vh = window.innerHeight;
+  const edge = 12, gap = 12, pad = sheet ? 6 : 8;
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  // The lit part shows itself as it would under the pointer, so a check
+  // shows its five answers.
+  const lit = document.querySelector('.is-lit');
+  if (lit !== el) {
+    if (lit) lit.classList.remove('is-lit');
+    if (el) el.classList.add('is-lit');
+  }
+  dlg.classList.toggle('is-plain', !el);
+  if (!el) {
+    card.style.setProperty('--x', `${Math.round((vw - cw) / 2)}px`);
+    card.style.setProperty('--y', `${Math.round((vh - ch) / 2)}px`);
+    return;
+  }
+  const chrome = document.querySelector('.top').offsetHeight;
+  const roomTop = chrome + edge;
+  const roomBottom = vh - edge - (sheet ? ch + gap : 0);
+  if (bring) {
+    const r = el.getBoundingClientRect();
+    const room = roomBottom - roomTop;
+    const block = sheet ? r.height : r.height + gap + ch;
+    const want = block <= room ? roomTop + (room - block) / 2
+      : r.height <= room ? roomTop + (room - r.height) / 2 : roomTop;
+    tourMoved = performance.now();
+    window.scrollTo({ top:Math.max(0, Math.round(window.scrollY + r.top - want)), behavior:'instant' });
+  }
+  const r = el.getBoundingClientRect();
+  // The header stays drawn over the page, so the light stops at its edge.
+  const top = Math.max(r.top - pad, chrome + 2);
+  const left = Math.max(r.left - pad, edge / 2);
+  const right = Math.min(r.right + pad, vw - edge / 2);
+  const bottom = Math.min(r.bottom + pad, vh - edge / 2);
+  hole.style.setProperty('--hx', `${Math.round(left)}px`);
+  hole.style.setProperty('--hy', `${Math.round(top)}px`);
+  hole.style.setProperty('--hw', `${Math.round(Math.max(0, right - left))}px`);
+  hole.style.setProperty('--hh', `${Math.round(Math.max(0, bottom - top))}px`);
+  if (sheet) return;
+  const rtl = lang === 'ar';
+  let x, y;
+  if (bottom + gap + ch <= vh - edge) y = bottom + gap;
+  else if (top - gap - ch >= edge) y = top - gap - ch;
+  if (y !== undefined) {
+    // Under or over the part, lined up with the edge a line of it starts from.
+    x = rtl ? right - cw : left;
+  } else {
+    const after = rtl ? left - gap - edge : vw - right - gap - edge;
+    const before = rtl ? vw - right - gap - edge : left - gap - edge;
+    if (after >= cw || before >= cw) {
+      const toRight = (after >= cw) !== rtl;
+      x = toRight ? right + gap : left - gap - cw;
+      y = r.top;
+    } else {
+      // A part that fills the screen both ways: the card takes its far corner.
+      x = rtl ? edge : vw - edge - cw;
+      y = vh - edge - ch;
+    }
+  }
+  x = Math.min(Math.max(x, edge), vw - edge - cw);
+  y = Math.min(Math.max(y, edge), vh - edge - ch);
+  card.style.setProperty('--x', `${Math.round(x)}px`);
+  card.style.setProperty('--y', `${Math.round(y)}px`);
+}
+// A reader who scrolls during a stop is followed at once rather than slid
+// after. The page's own scroll on each stop is left alone.
+function tourFollow(){
+  if (performance.now() - tourMoved < 160) return;
+  document.getElementById('tour').classList.remove('is-set');
+  cancelAnimationFrame(tourFrame);
+  tourFrame = requestAnimationFrame(() => placeTour(false));
+}
+function tourResize(){
+  cancelAnimationFrame(tourFrame);
+  tourFrame = requestAnimationFrame(() => placeTour(true));
+}
+function nextTour(){
+  if (tourAt < TOUR.length - 1) tourStep(tourAt + 1);
+  else document.getElementById('tour').close('done');
+}
+function backTour(){ if (tourAt > 0) tourStep(tourAt - 1); }
 
 /* ---------- hero ---------- */
 /*
@@ -2529,8 +2802,7 @@ function renderFooter(){
     </div>`;
   const ib = document.getElementById('install');
   if (ib) ib.onclick = installApp;
-  document.getElementById('noticeOpen').onclick = () =>
-    showNotice('welcome').then(how => afterNotice('welcome', how));
+  document.getElementById('noticeOpen').onclick = () => { openWelcome(); };
 }
 
 /* ---------- installing ---------- */
@@ -2648,6 +2920,37 @@ document.getElementById('journeySteps').addEventListener('click', e => {
   if (b) goJourney(b.dataset.journey);
 });
 
+document.getElementById('tourOpen').onclick = () => startTour();
+document.getElementById('tourNext').onclick = nextTour;
+document.getElementById('tourBack').onclick = backTour;
+document.getElementById('tourEnd').onclick = () => document.getElementById('tour').close('skip');
+// The arrows step through the tour in the direction the page reads.
+document.getElementById('tour').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  e.preventDefault();
+  if ((e.key === 'ArrowRight') !== (lang === 'ar')) { if (tourAt < TOUR.length - 1) tourStep(tourAt + 1); }
+  else backTour();
+});
+// Escape and the skip link leave the reader where the tour had got to. The
+// last stop is the guide, so finishing leaves them on its next step.
+document.getElementById('tour').addEventListener('close', () => {
+  const dlg = document.getElementById('tour');
+  window.removeEventListener('scroll', tourFollow);
+  window.removeEventListener('resize', tourResize);
+  cancelAnimationFrame(tourFrame);
+  document.documentElement.classList.remove('touring');
+  const lit = document.querySelector('.is-lit');
+  if (lit) lit.classList.remove('is-lit');
+  tourAt = -1;
+  if (dlg.returnValue === 'done') {
+    history.replaceState(null, '', '#start');
+    document.getElementById('start').scrollIntoView({ block:'start', behavior:'instant' });
+    const go = document.querySelector('.jstep.is-next [data-journey]');
+    if (go) go.focus({ preventScroll:true });
+  }
+  dlg.returnValue = '';
+});
+
 // The first file taken from the documents section is preceded by what it is.
 // This listens in the capture phase, ahead of each button's own handler, and
 // once the reader has gone on it lets every download straight through.
@@ -2661,6 +2964,7 @@ document.getElementById('panel-docs').addEventListener('click', e => {
 
 const TABS =['baseline', 'assess', 'plan', 'crosswalk', 'docs', 'about'];
 const start = location.hash.slice(1);
+tourAsked = start === 'tour';
 if (TABS.includes(start)) {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === start)));
 }
@@ -2682,9 +2986,11 @@ window.addEventListener('hashchange', () => {
   if (TABS.includes(h)) switchTab(h);
   else if (h === 'film') showFilm();
   else if (h === 'start') showStart();
+  else if (h === 'tour') startTour();
 });
-// A first visit opens on what the toolkit is and is not.
-noticeOnce('welcome');
+// Every visit opens on what the toolkit is and is not, and a link to #tour
+// is offered the tour from there.
+openWelcome();
 </script>
 </body>
 </html>

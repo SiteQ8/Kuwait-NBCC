@@ -200,6 +200,8 @@ The [workbench](https://knbcc.3li.info/) is one page with its fonts and icons be
 
 The title page carries a six step guide, [Start here](https://knbcc.3li.info/#start): confirm what applies, answer the checks, record the evidence, plan the open work, draft the paperwork and keep the dated record. It reads its progress from the saved assessment, marks the next step, and opens each step where its work is done.
 
+A first visit is offered a tour of seven stops on the live page: the scope, a check and its five answers, the evidence register, the score with its file buttons, the plan, the drafts and finally the guide. Each stop opens its section, brings the part into view and lights it under a shade, with a card beside it on a wide screen and a sheet along the bottom on a phone. The guide keeps a link to it, and [knbcc.3li.info/#tour](https://knbcc.3li.info/#tour) offers it from the address.
+
 Switch to Arabic and the whole instrument switches with it: right to left layout, translated requirements, checks, evidence, cadence and effort, with the authoritative English one click away under each requirement.
 
 <img src="assets/readme/workbench-baseline-ar.jpg" width="100%" alt="Figure 6. The baseline in Arabic, with GOV-1 open: the unofficial translation of the minimum requirement, the link to the official English text, and the checks">
@@ -280,7 +282,7 @@ python3 scripts/verify-against-gazette.py path/to/gazette.pdf
 
 ### Tested
 
-203 tests, run with `node --test`, hold the arithmetic to hand computed cases (every check met is 100, a partial is worth half, a control marked not applicable leaves the denominator, a valid exception raises the defensible posture and never the implementation), the forecast and portfolio thresholds, the README tables against the catalog, the generated pages, manifest, service worker, sitemap and PDFs against their sources, the subtitles of the film, and the reading back of a saved assessment.
+204 tests, run with `node --test`, hold the arithmetic to hand computed cases (every check met is 100, a partial is worth half, a control marked not applicable leaves the denominator, a valid exception raises the defensible posture and never the implementation), the forecast and portfolio thresholds, the README tables against the catalog, the generated pages, manifest, service worker, sitemap and PDFs against their sources, the subtitles of the film, and the reading back of a saved assessment.
 
 ### Arabic that reads as Arabic
 
@@ -297,7 +299,7 @@ An assessment file is treated as hostile. Control characters are stripped at the
 
 ### Accessibility
 
-Every text colour is held to the 4.5 to 1 ratio WCAG AA asks for, in the test suite. Every tab stop shows a visible focus indicator, the skip link is the first stop, tabs and panels reference each other and the arrow keys move along the tabs, there is one `h1` and no skipped heading level, score changes are announced in a polite live region, the notices are native modal dialogs that take focus when they open and give it back when they close, and `prefers-reduced-motion` is honoured.
+Every text colour is held to the 4.5 to 1 ratio WCAG AA asks for, in the test suite. Every tab stop shows a visible focus indicator, the skip link is the first stop, tabs and panels reference each other and the arrow keys move along the tabs, there is one `h1` and no skipped heading level, score changes are announced in a polite live region, the notices and the tour are native modal dialogs that take focus when they open and give it back when they close, the arrow keys step through the tour in the direction the page reads, and `prefers-reduced-motion` is honoured.
 
 ## 7. Design
 
@@ -315,7 +317,7 @@ Every text colour is held to the 4.5 to 1 ratio WCAG AA asks for, in the test su
 
 This is a readiness aid. The authoritative text is the Annex as published in *Kuwait Al Youm* issue 1785, and Article 6 makes the English version controlling. Nothing this tool produces is a determination of compliance by NCSC, and no output should be presented as one. Verify against the gazette before relying on it.
 
-The workbench says this itself, in a short notice at each point where it could be taken for more: the first visit, the first switch to Arabic, the first printed report and the first downloaded draft. Each appears once on a device, and the footer opens the full disclaimer again at any time.
+The workbench says this itself, in a short notice at each point where it could be taken for more: every visit, the first switch to Arabic, the first printed report and the first downloaded draft. The first opens every time the page does, the other three once on a device, and the footer opens the full disclaimer again at any time.
 
 **Found in both languages.** The English workbench lives at [knbcc.3li.info](https://knbcc.3li.info/) and the Arabic edition at [knbcc.3li.info/ar](https://knbcc.3li.info/ar). Each names the other to search engines, and a sitemap lists both editions and all 42 PDFs, each beside its counterpart in the other language.
 
@@ -326,7 +328,7 @@ Node 18 or newer. No runtime dependencies.
 ```bash
 git clone https://github.com/SiteQ8/Kuwait-NBCC.git
 cd Kuwait-NBCC
-node --test test/*.test.js     # 203 tests
+node --test test/*.test.js     # 204 tests
 node scripts/logo.mjs          # redraw the mark into assets/ and docs/icons/
 node scripts/icons.mjs         # render the PNG icons and favicon.ico
 node scripts/pdf.mjs           # print the 42 PDFs into docs/pdf

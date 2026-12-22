@@ -285,6 +285,49 @@ test('the title page carries a guide that starts from where the reader is', () =
   }
 });
 
+test('a first visit is offered a tour of the live page', () => {
+  const site = buildSite();
+  assert.ok(site.includes('<dialog class="tour" id="tour" aria-labelledby="tourH" aria-describedby="tourP">'));
+  // Seven stops, each opening a real section and lighting a part the page draws.
+  const tour = site.slice(site.indexOf('const TOUR = ['), site.indexOf('];', site.indexOf('const TOUR = [')));
+  const stops = [...tour.matchAll(/\{ k:'(\w+)', tab:'(\w+)', at:'([^']+)' \}/g)].map((m) => m.slice(1));
+  assert.deepEqual(stops.map((s) => s[0]), ['scope', 'answer', 'evidence', 'score', 'plan', 'docs', 'start']);
+  for (const [k, tab, at] of stops) {
+    assert.ok(site.includes(`id="tab-${tab}"`), `${k} opens a section that does not exist`);
+    const hook = at.split(' ')[0];
+    const named = hook.startsWith('#') ? `id="${hook.slice(1)}"` : `class="${hook.slice(1)}"`;
+    assert.ok(site.includes(named), `${k} lights ${at}, which the page never draws`);
+  }
+  // The first notice offers it in place of the shortcut, skipping it is
+  // remembered, the guide keeps a link to it and so does #tour.
+  assert.ok(site.includes("ok.value = tour ? 'tour' : 'ok';"));
+  assert.ok(site.includes("if (how === 'tour') startTour(true);"));
+  assert.ok(site.includes("if (offered && how === 'ok') markNotice('tour');"));
+  assert.ok(site.includes('<button type="button" class="linkbtn" id="tourOpen"></button>'));
+  assert.ok(site.includes("else if (h === 'tour') startTour();"));
+  // The arrows follow the reading direction, and paper never carries it.
+  assert.ok(site.includes("if ((e.key === 'ArrowRight') !== (lang === 'ar'))"));
+  assert.ok(/@media print\{\s*[^{]*,\.tour\{display:none !important/.test(site));
+  const src = site.slice(site.indexOf('const STR = {'), site.indexOf('\n};', site.indexOf('const STR = {')) + 3);
+  const STR = new Function(src.replace('const STR =', 'return'))();
+  for (const lang of ['en', 'ar']) {
+    for (const k of ['tourStart', 'tourSkip', 'tourNext', 'tourBack', 'tourDone']) {
+      assert.ok(typeof STR[lang][k] === 'string' && STR[lang][k], `${lang} is missing ${k}`);
+    }
+    for (const [k] of stops) {
+      const w = STR[lang].tourSteps[k];
+      assert.ok(w && w.h && typeof w.p === 'function', `${lang} ${k} is incomplete`);
+    }
+  }
+  assert.equal(STR.ar.tourK(2, 7, 'التقييم'), 'الخطوة 2 من 7، في قسم «التقييم»');
+  assert.equal(STR.ar.tourK(7, 7, ''), 'الخطوة 7 من 7');
+  assert.equal(STR.en.tourK(1, 7, 'About'), 'Step 1 of 7, in About');
+  // The English stops fill every figure they are handed.
+  const filled = [STR.en.tourSteps.evidence.p(3), STR.en.tourSteps.plan.p(3, '5 October 2027'), STR.en.tourSteps.docs.p(12)];
+  for (const line of filled) assert.ok(!/undefined|NaN/.test(line), line);
+  assert.ok(filled[1].includes('3 phases') && filled[1].includes('5 October 2027'));
+});
+
 test('the Arabic interface carries no calqued English idioms', () => {
   // Each of these was a phrase translated word for word out of the English and
   // does not read as Arabic. They are named so they cannot come back.
@@ -2456,19 +2499,22 @@ test('the sitemap lists both editions and every PDF beside its other language', 
   assert.ok(/^User-agent: \*\nAllow: \/$/m.test(buildRobots()));
 });
 
-test('the notices say what the toolkit is not, once each, and stay within reach', () => {
+test('the notices say what the toolkit is not, and stay within reach', () => {
   const site = buildSite();
   // A native modal closed through a form, so Escape, focus and the backdrop
   // behave as the platform defines them.
   assert.ok(site.includes('<dialog class="notice" id="notice" aria-labelledby="noticeH"'));
   assert.ok(site.includes('<form method="dialog">'));
   assert.ok(site.includes('dlg.showModal()'));
-  // Once per device under a versioned key, and storage that throws does not
-  // hold a reader in front of the same notice.
+  // The first notice opens on every visit. The other three are shown once per
+  // device under a versioned key, and storage that throws does not hold a
+  // reader in front of the same notice.
+  assert.ok(/\nopenWelcome\(\);\n<\/script>/.test(site), 'the page has to open on the first notice every time');
+  assert.ok(!site.includes("noticeOnce('welcome')"), 'the first notice is no longer a once only notice');
   assert.ok(site.includes("const NOTICE_STORE = 'nbcc.notices.v1';"));
   assert.ok(/function seenNotice\(id\)\{[\s\S]*?catch \(e\)/.test(site));
   assert.ok(site.includes('const noticeSeen = new Set();'));
-  for (const call of ["noticeOnce('welcome')", "noticeOnce('arabic')", "noticeOnce('report')", "noticeOnce('docs')"]) {
+  for (const call of ["noticeOnce('arabic')", "noticeOnce('report')", "noticeOnce('docs')"]) {
     assert.ok(site.includes(call), `nothing calls ${call}`);
   }
   assert.ok(site.includes('id="noticeOpen"'), 'the colophon has to reopen the first notice');
