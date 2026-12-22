@@ -28,7 +28,7 @@ Open it at [knbcc.3li.info](https://knbcc.3li.info/), or [in Arabic](https://knb
 | Item | Position |
 |---|---|
 | Mandate | Decision No. 2 of 2026, Annex (1), issued by the National Cyber Security Center |
-| Full compliance due | **2027-10-05**, the close of the 18 month window in Article 7 |
+| Full compliance due | **2027-10-05**, the close of the 18-month window in Article 7 |
 | The baseline | 44 controls across six functions and a cloud appendix |
 | Made measurable as | **329 checks** and **164 evidence artifacts** |
 | Languages | Arabic and English. The English Annex governs, per Article 6 |
@@ -43,12 +43,12 @@ On 31 March 2026 the National Cyber Security Center of the State of Kuwait issue
 | Instrument | Decision No. 2 of 2026, Annex (1) |
 | Authority | National Cyber Security Center (NCSC) |
 | Published | 5 April 2026 |
-| Compliance due | **5 October 2027**, the end of the 18 month window in Article 7 |
+| Compliance due | **5 October 2027**, the end of the 18-month window in Article 7 |
 | Authoritative text | The English Annex, per Article 6 |
 | Aligned with | NIST CSF 2.0 and CIS Controls v8.1 IG1, named in Annex Section 1 |
 | Related | Decision No. 35 of 2023 (Governance Framework), Decision No. 1 of 2025 (Data Classification) |
 
-Article 4 permits a deviation only under a documented exception that carries a risk acceptance and an expiry date, and GOV-5 requires an annual self assessment kept for three years.
+Article 4 permits a deviation only under a documented exception that carries a risk acceptance and an expiry date, and GOV-5 requires an annual self-assessment kept for three years.
 
 ## What it answers
 
@@ -59,7 +59,7 @@ Article 4 permits a deviation only under a documented exception that carries a r
 | Can we prove it? | An evidence register that ages on each control's own cadence | Assess | <code>nbcc&nbsp;evidence</code> |
 | What next, and by when? | A plan in three phases, ranked by what each control unblocks | Plan | <code>nbcc&nbsp;plan</code> |
 | Will we make the deadline? | A forecast from a series of assessments | | <code>nbcc&nbsp;trend</code> |
-| Which gaps are group wide? | Several entities rolled up, with systemic gaps apart from isolated ones | | <code>nbcc&nbsp;portfolio</code> |
+| Which gaps are group-wide? | Several entities rolled up, with systemic gaps apart from isolated ones | | <code>nbcc&nbsp;portfolio</code> |
 | What does an existing certification cover? | A crosswalk to NIST CSF 2.0, CIS Controls v8.1 IG1 and ISO 27001 | Crosswalk | <code>nbcc&nbsp;crosswalk</code> |
 | Who does what? | Eight field checklists, one for each desk | Documents | <code>nbcc&nbsp;checklist</code> |
 | What do we write first? | Twelve starter documents with clauses taken from the checks | Documents | <code>nbcc&nbsp;draft</code> |
@@ -89,7 +89,7 @@ Cloud controls leave the scope of an entity that runs no cloud. Nine of the chec
 - **Implementation** is what has been built, with a partial answer worth half. An exception never raises it.
 - **Defensible posture** adds what is not built but properly excepted, with a written reason, a recorded risk acceptance and an expiry date that has not passed.
 
-The gap between the two is the part of a position that rests on paper, and it is the part that expires. An expired exception falls back to a gap, an exception without a risk acceptance shelters nothing, a check marked not applicable without a written reason raises a high severity finding, and an exception within 90 days of its expiry is shown before it lapses.
+The gap between the two is the part of a position that rests on paper, and it is the part that expires. An expired exception falls back to a gap, an exception without a risk acceptance shelters nothing, a check marked not applicable without a written reason raises a high-severity finding, and an exception within 90 days of its expiry is shown before it lapses.
 
 ### Evidence
 
@@ -111,7 +111,7 @@ Work is ranked by how much it unblocks, how early its phase falls, how much of i
 
 ### Forecast and portfolio
 
-`nbcc trend` fits a straight line through a series of assessments, extends it to 2027-10-05 and returns one of on track, close, behind, stalled or regressing. When the programme is behind it gives the shortfall, the present rate and the rate required, and it flags a recent pace that differs from the average by 25% or more.
+`nbcc trend` fits a straight line through a series of assessments, extends it to 2027-10-05 and returns one of on track, close, behind, stalled or regressing. When the program is behind it gives the shortfall, the present rate and the rate required, and it flags a recent pace that differs from the average by 25% or more.
 
 `nbcc portfolio` serves a holding group, a ministry with subordinate bodies or an adviser with several clients. A control failing at 60% or more of the entities it applies to is reported as systemic, to be fixed once for the group, and everything else is listed with the entities affected.
 
@@ -120,8 +120,8 @@ Work is ranked by how much it unblocks, how early its phase falls, how much of i
 Each of the 44 controls maps to ISO 27001, CIS and NIST CSF, which would suggest that an existing certificate covers them all. It does not. Nine of them require an act toward a Kuwaiti authority or compliance with Kuwaiti law:
 
 - alignment with the National Data Classification Framework and submission to NCSC under Decision No. 1 of 2025 (GOV-3, PR-5, CLD-11, CLD-12)
-- prioritisation of Kuwaiti nationals in key cyber roles (GOV-4)
-- a self assessment on a checklist NCSC issues or accepts (GOV-5)
+- prioritization of Kuwaiti nationals in key cyber roles (GOV-4)
+- a self-assessment on a checklist NCSC issues or accepts (GOV-5)
 - notification of incidents to NCSC and triage of its notifications (RS-1, RS-2)
 - a cloud provider licensed to operate in the State of Kuwait (CLD-1)
 
@@ -147,7 +147,7 @@ Every sheet is printed from the text the command line writes, and a test fails w
 | Human resources | 2 | 18 | [PDF](docs/pdf/checklist-hr.en.pdf) | [PDF](docs/pdf/checklist-hr.ar.pdf) |
 | Facilities | 1 | 8 | [PDF](docs/pdf/checklist-facilities.en.pdf) | [PDF](docs/pdf/checklist-facilities.ar.pdf) |
 
-**Starter documents.** GOV-2 names seven policies an entity must hold, GOV-5 wants a dated self assessment record, and 70 of the 164 evidence artifacts are written documents. The drafts are nine policies and three registers, with 279 clauses taken from the checks of 33 controls. Each says on its face that it is a drafting aid with no standing at NCSC.
+**Starter documents.** GOV-2 names seven policies an entity must hold, GOV-5 wants a dated self-assessment record, and 70 of the 164 evidence artifacts are written documents. The drafts are nine policies and three registers, with 279 clauses taken from the checks of 33 controls. Each says on its face that it is a drafting aid with no standing at NCSC.
 
 | Document | English | Arabic |
 |---|---|---|
@@ -197,7 +197,7 @@ Understand the baseline
   search <term>                 Find controls whose text matches a term
   crosswalk [--to csf|cis|iso]  Map the baseline onto other frameworks
   national                      The controls no international certificate covers
-  deadline                      Where today sits in the 18 month window
+  deadline                      Where today sits in the 18-month window
 
 Measure an entity
   init [--out file]             Create a starter assessment file
@@ -209,7 +209,7 @@ Measure an entity
   portfolio <file...>           Roll several entities up and separate systemic gaps
 
 Write a document
-  report <file> [--out file]    Self contained HTML report
+  report <file> [--out file]    Self-contained HTML report
   export <file> --as md|csv|json|register
   draft [<id>] [--out file]     Starter policy or register, clauses from the checks
   checklist [<role>] [--out file]
@@ -256,7 +256,7 @@ python3 scripts/verify-against-gazette.py path/to/gazette.pdf
 
 **Against hostile files.** An assessment file is treated as untrusted. Control characters are stripped when it is read, keys such as `__proto__` are skipped, malformed shapes are run through every command and none may crash it, and the report escapes everything an entity types.
 
-**For access.** Text colours keep the 4.5 to 1 contrast that WCAG AA asks for, every tab stop shows its focus, the arrow keys move along the tabs and through the tour, score changes are announced to a screen reader, and `prefers-reduced-motion` is honoured.
+**For access.** Text colors keep the 4.5 to 1 contrast that WCAG AA asks for, every tab stop shows its focus, the arrow keys move along the tabs and through the tour, score changes are announced to a screen reader, and `prefers-reduced-motion` is honored.
 
 ## Limits
 
@@ -322,6 +322,6 @@ The [About page](https://knbcc.3li.info/about/en/) shows where each of these lan
 </div>
 <!-- /about -->
 
-## Licence
+## License
 
 MIT. See [LICENSE](LICENSE).

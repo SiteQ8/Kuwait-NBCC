@@ -211,7 +211,7 @@ ${C.bold}Understand the baseline${C.reset}
   search <term>               Find controls whose text matches a term
   crosswalk [--to csf|cis|iso]  Map the baseline onto other frameworks
   national                    The controls no international certificate covers
-  deadline                    Where today sits in the 18 month window
+  deadline                    Where today sits in the 18-month window
 
 ${C.bold}Measure an entity${C.reset}
   init [--out file]           Create a starter assessment file
@@ -223,7 +223,7 @@ ${C.bold}Measure an entity${C.reset}
   portfolio <file...>         Roll several entities up and separate systemic gaps
 
 ${C.bold}Write a document${C.reset}
-  report <file> [--out file]  Self contained HTML report
+  report <file> [--out file]  Self-contained HTML report
   export <file> --as md|csv|json|register
                               register is the evidence register as CSV
   draft [<id>] [--out file]   Starter policy or register, clauses from the checks

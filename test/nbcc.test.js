@@ -2711,7 +2711,7 @@ test('the control table in the README matches the catalog', () => {
 test('the README quotes the deadline the Decision actually sets', () => {
   const readme = readFileSync(resolve(root, 'README.md'), 'utf8');
   assert.ok(readme.includes(REGULATION.deadline));
-  assert.ok(readme.includes(String(REGULATION.complianceWindowMonths) + ' month window'));
+  assert.ok(readme.includes(String(REGULATION.complianceWindowMonths) + '-month window'));
 });
 
 /* ----------------------------------------------------------------- CLI */
