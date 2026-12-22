@@ -1061,7 +1061,10 @@ function score(){
 }
 
 /* ---------- deadline ---------- */
-function windowStatus(now){
+function windowStatus(at){
+  // The date in Kuwait, so the count changes at midnight there and the last day
+  // of a window still belongs to it. src/plan.js counts the same way.
+  const now = new Date(Math.floor((at.getTime() + 3 * 3600000)/DAY) * DAY);
   const start = new Date(REG.publishedOn + 'T00:00:00Z');
   const end = new Date(REG.deadline + 'T00:00:00Z');
   const total = Math.round((end - start)/DAY);

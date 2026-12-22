@@ -252,7 +252,7 @@ pip install pypdf
 python3 scripts/verify-against-gazette.py path/to/gazette.pdf
 ```
 
-**By tests.** 204 tests hold the arithmetic to cases worked out by hand, the forecast and portfolio thresholds, the tables of this file against the catalog, and the built pages, the sitemap and the PDFs against their sources. For the Arabic they check that every figure and every qualifier of an English check ("at least", "annually", "only") is in its Arabic, and that counts agree with the noun they count.
+**By tests.** 205 tests hold the arithmetic to cases worked out by hand, the forecast and portfolio thresholds, the tables of this file against the catalog, and the built pages, the sitemap and the PDFs against their sources. For the Arabic they check that every figure and every qualifier of an English check ("at least", "annually", "only") is in its Arabic, and that counts agree with the noun they count.
 
 **Against hostile files.** An assessment file is treated as untrusted. Control characters are stripped when it is read, keys such as `__proto__` are skipped, malformed shapes are run through every command and none may crash it, and the report escapes everything an entity types.
 
@@ -269,7 +269,7 @@ The mark is a gate of the old town wall and not an emblem of the State.
 ```bash
 git clone https://github.com/SiteQ8/Kuwait-NBCC.git
 cd Kuwait-NBCC
-node --test test/*.test.js     # 204 tests
+node --test test/*.test.js     # 205 tests
 node scripts/logo.mjs          # redraw the mark into assets/ and docs/icons/
 node scripts/icons.mjs         # render the PNG icons and favicon.ico
 node scripts/pdf.mjs           # print the 42 PDFs into docs/pdf

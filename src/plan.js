@@ -79,11 +79,20 @@ export function milestones() {
 }
 
 /*
+ * The date it is in Kuwait at a given moment, as midnight UTC. The days left are
+ * counted from date to date, so the count changes at midnight in Kuwait and the
+ * last day of a window still belongs to it.
+ */
+export function kuwaitDay(at) {
+  return new Date(Math.floor((at.getTime() + 3 * 3600000) / DAY) * DAY);
+}
+
+/*
  * Where the entity sits in the compliance window defined by Article 7, which
  * runs for eighteen months from publication in the official gazette.
  */
 export function deadlineStatus(today = new Date()) {
-  const now = today instanceof Date ? today : new Date(today);
+  const now = kuwaitDay(today instanceof Date ? today : new Date(today));
   const start = new Date(REGULATION.publishedOn + 'T00:00:00Z');
   const end = new Date(REGULATION.deadline + 'T00:00:00Z');
   const totalDays = Math.round((end - start) / DAY);

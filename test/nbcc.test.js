@@ -1133,6 +1133,23 @@ test('the compliance window and its milestones are fixed by the Decision', () =>
   assert.equal(deadlineStatus(new Date('2027-12-01T00:00:00Z')).overdue, true);
 });
 
+test('the days left change at midnight in Kuwait, and the last day still counts', () => {
+  const left = (at) => deadlineStatus(new Date(at)).remainingDays;
+  // Midnight, morning, three in the afternoon and a minute to midnight of one day in Kuwait.
+  for (const at of ['2026-12-21T21:00:00Z', '2026-12-22T06:10:00Z', '2026-12-22T12:00:00Z', '2026-12-22T20:59:00Z']) {
+    assert.equal(left(at), 287, `${at} is still 22 December in Kuwait`);
+  }
+  assert.equal(left('2026-12-22T21:00:00Z'), 286, 'the next day has begun in Kuwait');
+  const last = deadlineStatus(new Date('2027-10-05T15:00:00Z'));
+  assert.equal(last.remainingDays, 0);
+  assert.equal(last.overdue, false);
+  assert.equal(last.milestones.at(-1).passed, false);
+  assert.equal(deadlineStatus(new Date('2027-10-05T21:00:00Z')).overdue, true);
+  // The page keeps its own copy of the count, and it has to be the same one.
+  const site = readFileSync(resolve(root, 'site/app.html'), 'utf8');
+  assert.ok(site.includes('Math.floor((at.getTime() + 3 * 3600000)/DAY) * DAY'), 'the page counts the days another way');
+});
+
 test('prerequisites outrank the controls that depend on them', () => {
   const plan = buildPlan(build(), new Date('2026-09-03T00:00:00Z'));
   const rank = (id) => plan.backlog.findIndex((b) => b.id === id);
