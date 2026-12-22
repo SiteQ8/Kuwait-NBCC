@@ -39,6 +39,12 @@ export function count(n, kind) {
   return `${c} ${forms[3]}`;
 }
 
+/* The same count after a preposition or as an object, where the dual turns: ضابطان is من ضابطين. */
+export function countAfter(n, kind) {
+  const words = count(n, kind);
+  return Math.abs(Math.round(Number(n) || 0)) === 2 ? words.replace(/ان$/, 'ين').replace(/ا (?=\S)/, 'ي ') : words;
+}
+
 export const MESSAGES = {
   en: {
     dir: 'ltr',
@@ -247,9 +253,9 @@ export const MESSAGES = {
     assessedOn: (n, d) => `${n} بتاريخ ${d}`,
     implementation: 'نسبة التطبيق', posture: 'مع الاستثناءات المعتمدة', coverage: 'نسبة ما أجيب عنه',
     scoreLine: (m, p, g, u, e) =>
-      `مستوف ${m}، جزئي ${p}، فجوة ${g}، غير مقيم ${u}، مستثنى ${e}`,
+      `مستوفى ${m}، جزئي ${p}، فجوة ${g}، غير مقيم ${u}، مستثنى ${e}`,
     scopeLine: (i, o, k) => `${count(i, 'control')} ضمن النطاق، و${o} خارجه، و${count(k, 'check')} محسوبا في النتيجة`,
-    byFunction: 'بحسب الوظيفة', metShort: 'مستوف',
+    byFunction: 'بحسب الوظيفة', metShort: 'مستوفى',
     controlsHead: 'الضوابط', findingsHead: 'الملاحظات',
     findingsMore: (n) => `و${n} أخرى، انظر "nbcc report"`,
     evidenceHeadShort: 'الأدلة',
@@ -257,12 +263,12 @@ export const MESSAGES = {
     evidenceClaims: 'من الضوابط قيمت مستوفاة أو جزئية دون دليل',
     evidenceHint: (p) => `شغل "nbcc evidence ${p}" لعرض السجل.`,
 
-    planHead: 'خطة الجاهزية', planEffort: (d, w) => `يحتاج المتبقي إلى ${count(d, 'workday')}، وبقي على الموعد ${count(w, 'workday')}`,
+    planHead: 'خطة الجاهزية', planEffort: (d, w) => `يحتاج المتبقي إلى ${countAfter(d, 'workday')}، وبقي على الموعد ${count(w, 'workday')}`,
     planPhase: (n, d) => `يستحق ${d}`, planOpen: (n) => `المتبقي ${count(n, 'control')}`, planWaits: 'ينتظر', planUnblocks: 'يتوقف عليه',
     planNoWork: 'لم يبق عمل، فالضوابط المنطبقة مستوفاة كلها.',
 
     registerHead: 'سجل الأدلة',
-    registerSub: (n, y) => `${count(n, 'evidence')}، تحفظ ${count(y, 'year')} وتقدم للمركز عند الطلب`,
+    registerSub: (n, y) => `${count(n, 'evidence')}، تحفظ ${countAfter(y, 'year')} وتقدم للمركز عند الطلب`,
     regRecorded: 'مسجل', regProducible: 'يمكن تقديمه',
     regCounts: (h, u, s, d, m) =>
       `محفوظ ${h}، دون موضع ${u}، متقادم ${s}، دون تاريخ ${d}، مفقود ${m}`,
@@ -282,9 +288,9 @@ export const MESSAGES = {
     trendDrift: (p, dir, m) =>
       `كانت الفترة الأخيرة ${dir} بنسبة ${p}٪ وبمعدل ${m} شهريا، فقد يزيد الخط المستقيم على الواقع أو ينقص عنه`,
     faster: 'أسرع', slower: 'أبطأ',
-    trendReaches: (d, n) => `تبلغ نسبة التطبيق 100٪ نحو ${d}، أي قبل الموعد النهائي بـ ${count(n, 'day')}.`,
-    trendStalled: (c, m) => `لا تقدم يبنى عليه توقع، فالنسبة اليوم ${c}٪ ويحتاج إكمالها إلى ${count(m, 'point')} شهريا.`,
-    trendShort: (p, s) => `المتوقع ${p}٪ عند الموعد النهائي، أي أقل من المطلوب بمقدار ${count(s, 'point')}.`,
+    trendReaches: (d, n) => `تبلغ نسبة التطبيق 100٪ نحو ${d}، أي قبل الموعد النهائي بمدة ${countAfter(n, 'day')}.`,
+    trendStalled: (c, m) => `لا تقدم يبنى عليه توقع، فالنسبة اليوم ${c}٪ ويحتاج إكمالها إلى ${countAfter(m, 'point')} شهريا.`,
+    trendShort: (p, s) => `المتوقع ${p}٪ عند الموعد النهائي، أي أقل من المطلوب بمقدار ${countAfter(s, 'point')}.`,
     trendNeeded: (cur, need, mult) =>
       `المعدل الحالي ${cur} شهريا، والوصول في الموعد يحتاج إلى ${need} شهريا، أي نحو ${mult} أضعاف المعدل الحالي.`,
     trendEvidence: (p) => `يتوقع أن تبلغ الأدلة ${p}٪، والضابط الذي لا يمكن إثباته لا يمكن الدفاع عنه.`,
@@ -304,7 +310,7 @@ export const MESSAGES = {
     portfolioSeriesHint: 'إن كانت الملفات لجهة واحدة في تواريخ مختلفة فالأمر المطلوب هو "nbcc trend".',
     meanImpl: 'متوسط التطبيق', meanEvidence: 'متوسط الأدلة',
     portfolioRange: (lo, hi, sp, base, tot, hf, uc) =>
-      `المدى من ${lo}٪ إلى ${hi}٪ بفارق ${count(sp, 'point')}، وبلغ الحد الأدنى ${base} من ${tot}` +
+      `المدى من ${lo}٪ إلى ${hi}٪ بفارق ${countAfter(sp, 'point')}، وبلغ الحد الأدنى ${base} من ${tot}` +
       `، والملاحظات المرتفعة ${hf}، وما قيم مستوفى دون دليل ${uc}`,
     entitiesHead: 'الجهات', mostExposed: 'الأضعف أولا',
     systemicHead: 'ثغرات مشتركة',
@@ -320,7 +326,7 @@ export const MESSAGES = {
     crosswalkOfficial: 'منصوص عليه في الملحق', crosswalkConvenience: 'مضاف تيسيرا',
     crosswalkReferenced: 'مرجعا', colControl: 'الضابط',
 
-    states: { met: 'مستوف', partial: 'جزئي', gap: 'فجوة', 'covered-by-exception': 'مغطى باستثناء',
+    states: { met: 'مستوفى', partial: 'جزئي', gap: 'فجوة', 'covered-by-exception': 'مغطى باستثناء',
       unassessed: 'غير مقيم', 'not-applicable': 'لا ينطبق', 'out-of-scope': 'خارج النطاق' },
     passed: 'انقضت', startHere: 'ابدأ من هنا', startHereSub: 'جهده قليل ولم يكتمل بعد',
     checksUnit: 'بندا',
@@ -346,7 +352,7 @@ export const MESSAGES = {
     nationalTag: 'التزام وطني',
 
     draftHead: 'المسودات الأولية',
-    draftSub: (n, c) => `${n} مسودة تغطي ${count(c, 'control')}، وبنودها مأخوذة من بنود التحقق`,
+    draftSub: (n, c) => `${n} مسودة تغطي ${countAfter(c, 'control')}، وبنودها مأخوذة من بنود التحقق`,
     draftHint: 'شغل "nbcc draft <id> --out policy.md" لكتابة إحداها، وأضف ‎--ar‎ للعربية.',
     draftUnknown: (id) => `لا توجد مسودة باسم "${id}"، والقائمة في الأمر "nbcc draft".`,
     draftWrote: (p, n) => `كتب الملف ${p} وفيه ${count(n, 'check')}`,

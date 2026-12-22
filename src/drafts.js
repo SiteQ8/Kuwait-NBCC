@@ -2,7 +2,7 @@
  * Starter documents.
  *
  * GOV-2 names seven policies an entity must hold, GOV-5 wants a dated self
- * assessment record, and 70 of the 164 evidence items are a written document
+ * assessment record, and 70 of the 164 evidence items are written documents
  * of some kind. Each draft takes its clauses from the checks of the controls
  * it covers, so what the entity writes is what the assessment will test.
  *

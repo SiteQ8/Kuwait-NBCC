@@ -17,7 +17,7 @@ import { diffAssessments } from '../src/diff.js';
 import { evidenceRegister, unevidencedClaims, renderRegisterCSV, readEvidenceRecords, REFRESH_DAYS } from '../src/evidence.js';
 import { forecast, buildSeries } from '../src/trend.js';
 import { rollUp, renderPortfolioCSV, SYSTEMIC_SHARE } from '../src/portfolio.js';
-import { MESSAGES, count } from '../src/messages.js';
+import { MESSAGES, count, countAfter } from '../src/messages.js';
 import { DOCUMENTS, getDocument, renderDraft, validateDocuments, DRAFT_STATS } from '../src/drafts.js';
 import { ROLES, buildChecklist, renderChecklist, validateRoles, CHECKLIST_STATS } from '../src/checklists.js';
 import {
@@ -234,6 +234,13 @@ test('Arabic counts hold past a hundred, where the countdown goes', () => {
   for (const [n, kind, want] of cases) assert.equal(arCount(n, kind), want, `arCount(${n}, ${kind})`);
   assert.equal(arCount(12, 'draft'), '12 مسودة');
   assert.equal(arCount(8, 'checklist'), '8 قوائم تحقق');
+  // After a preposition the dual turns, and nothing else does.
+  const arAfter = new Function(`${src}; return arAfter;`)();
+  assert.equal(arAfter(2, 'page'), 'صفحتين');
+  assert.equal(arAfter(3, 'page'), arCount(3, 'page'));
+  assert.equal(countAfter(2, 'control'), 'ضابطين');
+  assert.equal(countAfter(2, 'workday'), 'يومي عمل');
+  assert.equal(countAfter(12, 'day'), count(12, 'day'));
 });
 
 test('Appendix A and the Decision keep their names in Arabic', () => {
@@ -1611,7 +1618,7 @@ const ARABIC = /[\u0600-\u06FF]/;
 
 // Latin text that legitimately survives in Arabic output: framework and
 // protocol names, control ids, flags, and the entity's own data.
-const LATIN_OK = new Set(`NIST CSF ISO CIS GOV NCSC SOC CSA STAR Type Bayan Holding Group
+const LATIN_OK = new Set(`NIST CSF ISO CIS GOV NCSC SOC CSA STAR Type Example Holding Group
 Internal audit and GRC Kuwait NBCC Toolkit CLD Lead Cloud Platform Owner Infrastructure
 Head Risk Compliance Security Operations Manager HR Officer Data Network Team IT Director
 Asset SPF DKIM DMARC TLS MFA OIDC SLA Business Continuity Incident Response nbcc show csv
@@ -2253,7 +2260,7 @@ test('the HTML report is self contained and complete', () => {
   assert.ok(!/<script/i.test(html), 'the report must not carry script');
   assert.ok(!html.includes('undefined'), 'the report leaked an undefined value');
   assert.ok(!html.includes('[object Object]'));
-  assert.ok(html.includes('Bayan Holding Group'));
+  assert.ok(html.includes('Example Holding Group'));
   assert.ok(html.includes('Decision No. 2 of 2026'));
   for (const c of CONTROLS) assert.ok(html.includes(`>${c.id}<`), `${c.id} missing from the report`);
 });
@@ -2273,7 +2280,7 @@ test('markdown and CSV exports carry the same numbers', () => {
   const r = assess(doc);
   const md = renderMarkdown(doc);
   assert.ok(md.includes(`| Implementation | ${r.scores.implementation}% |`));
-  assert.ok(md.startsWith('# Bayan Holding Group'));
+  assert.ok(md.startsWith('# Example Holding Group'));
 
   const csv = renderCSV(doc);
   const lines = csv.trim().split('\n');
@@ -2730,7 +2737,7 @@ test('cli doctor passes on the shipped catalog', () => {
 
 test('cli assess prints scores for the example', () => {
   const out = cli(['assess', EXAMPLE]);
-  assert.ok(out.includes('Bayan Holding Group'));
+  assert.ok(out.includes('Example Holding Group'));
   assert.ok(out.includes('Implementation'));
   assert.ok(out.includes('Findings'));
 });

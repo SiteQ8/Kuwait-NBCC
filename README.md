@@ -147,7 +147,7 @@ Every sheet is printed from the text the command line writes, and a test fails w
 | Human resources | 2 | 18 | [PDF](docs/pdf/checklist-hr.en.pdf) | [PDF](docs/pdf/checklist-hr.ar.pdf) |
 | Facilities | 1 | 8 | [PDF](docs/pdf/checklist-facilities.en.pdf) | [PDF](docs/pdf/checklist-facilities.ar.pdf) |
 
-**Starter documents.** GOV-2 names seven policies an entity must hold, GOV-5 wants a dated self assessment record, and 70 of the 164 evidence artifacts are a written document. The drafts are nine policies and three registers, with 279 clauses taken from the checks of 33 controls. Each says on its face that it is a drafting aid with no standing at NCSC.
+**Starter documents.** GOV-2 names seven policies an entity must hold, GOV-5 wants a dated self assessment record, and 70 of the 164 evidence artifacts are written documents. The drafts are nine policies and three registers, with 279 clauses taken from the checks of 33 controls. Each says on its face that it is a drafting aid with no standing at NCSC.
 
 | Document | English | Arabic |
 |---|---|---|
@@ -222,7 +222,7 @@ Flags: `--fn <GOV|ID|PR|DE|RS|RC|CLD>`, `--phase <1|2|3>`, `--gaps`, `--missing`
 ```
 $ nbcc assess templates/example-assessment.json
 
-Bayan Holding Group assessed 2026-09-01
+Example Holding Group assessed 2026-09-01
 
   Implementation      ███████████████░░░░░░░░░░░  58.4%
   Defensible posture  ████████████████░░░░░░░░░░    60%

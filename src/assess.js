@@ -1,6 +1,7 @@
 // Scores an assessment file against the Kuwait NBCC catalog.
 
 import { CONTROLS, FUNCTIONS, REGULATION, getControl, appliesTo, normalizeProfile } from './catalog.js';
+import { countAfter } from './messages.js';
 
 /*
  * Status model.
@@ -187,7 +188,7 @@ export function assess(assessment = {}, options = {}) {
             severity: days <= 30 ? 'medium' : 'low',
             control: control.id,
             issue: `Exception expires in ${days} day(s) on ${ex.expiry}.`,
-            issueAr: `ينتهي الاستثناء خلال ${days} يوما بتاريخ ${ex.expiry}.`,
+            issueAr: `ينتهي الاستثناء خلال ${countAfter(days, 'day')} بتاريخ ${ex.expiry}.`,
             fix: 'Close the underlying gap or renew the exception with a fresh risk acceptance before expiry.',
             fixAr: 'عالج الفجوة نفسها أو جدد الاستثناء بقبول جديد للمخاطر قبل انتهائه.'
           });

@@ -49,7 +49,7 @@ export const PHASES = [
     blurb:
       'Deliver the technical work that needs design, budget and change windows, such as hardening, segmentation, vulnerability management and central logging.',
     blurbAr:
-      'إنجاز الأعمال التقنية التي تحتاج تصميما وميزانية ونوافذ تغيير مثل التحصين والتجزئة وإدارة الثغرات والتسجيل المركزي.'
+      'إنجاز الأعمال التقنية التي تحتاج إلى تصميم وميزانية ومواعيد متفق عليها للتغيير، مثل التحصين وتجزئة الشبكة وإدارة الثغرات والتسجيل المركزي.'
   },
   {
     id: 3,

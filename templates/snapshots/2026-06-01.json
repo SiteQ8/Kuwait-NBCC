@@ -1,7 +1,7 @@
 {
   "nbcc": "1",
   "entity": {
-    "name": "Bayan Holding Group",
+    "name": "Example Holding Group",
     "sector": "Financial services",
     "contact": "grc@example.kw"
   },
@@ -903,5 +903,5 @@
       "notes": ""
     }
   },
-  "label": "Bayan Holding Group 2026-06-01"
+  "label": "Example Holding Group 2026-06-01"
 }

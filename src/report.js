@@ -5,7 +5,7 @@ import { assess } from './assess.js';
 import { buildPlan, deadlineStatus, evidencePack } from './plan.js';
 import { evidenceRegister, unevidencedClaims } from './evidence.js';
 import { mappingsFor } from './crosswalk.js';
-import { count } from './messages.js';
+import { count, countAfter } from './messages.js';
 import { BASE_CSS, TOKENS, windowScaleSVG, statusPill, scoreColor } from './theme.js';
 
 /*
@@ -132,22 +132,22 @@ const T = {
     windowSub: (p, d, e) => `نشر في ${p} ويستحق في ${d}، وقد انقضى ${e}٪ من المدة`,
     functionH: 'بحسب الوظيفة',
     functionP: 'يصنف القسم الخامس من الملحق هذه الضوابط في وظائف الإطار الست، ويضاف إليها الملحق أ للحوسبة السحابية.',
-    functionMet: (m, t, c) => `استوفي ${m} من ${count(t, 'control')}، واحتسب ${count(c, 'check')}`,
+    functionMet: (m, t, c) => `استوفي ${m} من ${countAfter(t, 'control')}، واحتسب ${count(c, 'check')}`,
     fixH: 'ما يعالج أولا',
     fixP: 'مرتبة بحسب عدد الضوابط التي تتوقف على كل منها وقرب مرحلته وحجم ما بقي منه وقلة كلفة البدء فيه.',
     unblocks: 'يتوقف عليه', noOpen: 'لم يبق عمل، فالضوابط المنطبقة مستوفاة كلها.',
     findingsH: 'الملاحظات',
     findingsP: 'مسائل تتعلق بسجل التقييم نفسه لا بحالة الضوابط، والمدقق يقرأها أولا.',
-    effortLine: (d, w, p) => `يحتاج المتبقي إلى نحو ${count(d, 'workday')} مقابل ${count(w, 'workday')} قبل الموعد النهائي` +
+    effortLine: (d, w, p) => `يحتاج المتبقي إلى نحو ${countAfter(d, 'workday')} مقابل ${countAfter(w, 'workday')} قبل الموعد النهائي` +
       (p ? `، أي إلى نحو ${p} من فرق العمل المتوازية` : '') + '.',
     detailH: 'تفصيل الضوابط',
     detailP: (y) => `كل ضابط منطبق مع الحد الأدنى المطلوب وبنود التحقق التي بني عليها التقييم والأدلة الواجب حفظها ${y} سنوات.`,
-    reqL: 'الحد الأدنى المطلوب.', reqWorking: 'ترجمة غير رسمية',
+    reqL: 'الحد الأدنى المطلوب', reqWorking: 'ترجمة غير رسمية',
     officialL: 'النص الرسمي بالإنجليزية',
     checksL: 'بنود التحقق', evidenceL: 'الأدلة الواجب حفظها',
     cadence: 'الدورية', effort: 'الجهد', phase: 'المرحلة',
     registerH: 'سجل الأدلة',
-    registerP: (n, c, y) => `يغطي السجل ${count(n, 'evidence')} في الضوابط المنطبقة وعددها ${c}، ويوجب الضابط GOV-5 حفظ السجل ${y} سنوات وتقديمه للمركز عند الطلب، لذلك فالنتيجة التي لا دليل عليها هي أول ما يقف عنده التدقيق.`,
+    registerP: (n, c, y) => `يغطي السجل ${countAfter(n, 'evidence')} في الضوابط المنطبقة وعددها ${c}، ويوجب الضابط GOV-5 حفظ السجل ${y} سنوات وتقديمه للمركز عند الطلب، لذلك فالنتيجة التي لا دليل عليها هي أول ما يقف عنده التدقيق.`,
     regProducible: 'مسجل ويمكن تقديمه', regOnFile: 'أدلة محفوظة',
     regStale: 'تجاوزت دوريتها', regClaims: 'ادعي استيفاؤها دون دليل',
     regRange: (a, b) => `جمعت الأدلة المحفوظة بين ${a} و${b}، وتقاس حداثتها بدورية كل ضابط على حدة، فالمراجعة الأسبوعية واعتماد السياسة كل سنتين لا يخضعان لمعيار واحد.`,
@@ -310,6 +310,7 @@ details.ctl[open] > summary{padding-bottom:3px}
 [dir=rtl] .chk li,[dir=rtl] .req,[dir=rtl] td,[dir=rtl] .finding{ line-height:1.78 }
 .edmark{font-size:.75rem; border:1px solid var(--line-2); border-radius:3px; padding:1px 5px; color:var(--slate); vertical-align:1px}
 .req{background:var(--paper-alt); padding:14px 16px; border-radius:var(--r); font-size:.9rem; margin:0 0 15px}
+[dir=rtl] .req > b{display:block; margin-bottom:4px}
 .chk{list-style:none; padding:0; margin:0 0 15px}
 .chk li{display:grid; grid-template-columns:26px 1fr 108px; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.88rem; align-items:start}
 .chk li:last-child{border-bottom:none}

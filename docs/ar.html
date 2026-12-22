@@ -218,7 +218,7 @@ body.working .hero{display:none}
   letter-spacing:var(--ls-head); line-height:1.3; margin:var(--s-4) auto 0; max-width:40ch;
   color:var(--ink-3); direction:ltr}
 .masthead .cite{font-size:var(--t-sm); color:var(--slate); margin:var(--s-6) auto var(--s-5);
-  max-width:66ch; line-height:1.6}
+  max-width:66ch; line-height:1.6; text-wrap:balance}
 /* The flag at two to one, the black trapezoid at the hoist reaching a quarter
    of the length. A hairline holds the white band against the paper. */
 .masthead .flag{display:block; width:48px; height:24px; margin:0 auto var(--s-8); box-shadow:0 0 0 1px var(--line)}
@@ -348,6 +348,7 @@ body.working .hero{display:none}
 .natl b{color:var(--kblue)}
 .ltx{direction:ltr; text-align:left}
 [dir=rtl] .ltx{unicode-bidi:isolate}
+[dir=rtl] .rec dd.f{text-align:right}
 .klist{list-style:none; padding:0; margin:0 0 var(--s-6)}
 .klist li{display:flex; gap:var(--s-5); padding:var(--s-3) 0; border-bottom:1px solid var(--line); font-size:var(--t-ms); align-items:baseline}
 .klist li:last-child{border-bottom:none}
@@ -485,6 +486,7 @@ body.working .hero{display:none}
 .fld input,.fld textarea,.fld select{width:100%; min-height:40px; padding:var(--s-3) var(--s-5); border:1px solid var(--line-2); border-radius:var(--r);
   font:inherit; font-size:var(--t-base); background:var(--paper); color:var(--ink)}
 .fld input:focus-visible,.fld textarea:focus-visible{outline-offset:-1px}
+.fld input{height:44px}
 .fld textarea{min-height:72px; resize:vertical}
 .grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 var(--s-6)}
 .evreg{margin-top:var(--s-7); padding-top:var(--s-6); border-top:1px solid var(--line)}
@@ -503,7 +505,7 @@ body.working .hero{display:none}
 .evflag.warn{background:var(--gold-2); color:var(--gold-ink); border-color:var(--gold-line)}
 .evflag.bad{background:var(--red-2); color:var(--red); border-color:var(--red-line)}
 .evfields{display:grid; grid-template-columns:minmax(0,1fr) 160px; gap:var(--s-4); margin-top:var(--s-3)}
-.evfields input{font:inherit; font-size:var(--t-md); min-height:36px; padding:var(--s-2) var(--s-4); border:1px solid var(--line-2); border-radius:var(--r); background:var(--paper); color:var(--ink); width:100%}
+.evfields input{font:inherit; font-size:var(--t-md); height:40px; padding:var(--s-2) var(--s-4); border:1px solid var(--line-2); border-radius:var(--r); background:var(--paper); color:var(--ink); width:100%}
 .evfields input:focus-visible{outline-offset:-1px}
 
 /* ---------- tables ---------- */
@@ -675,6 +677,7 @@ footer :focus-visible{outline-color:var(--gold)}
   .fit-row{grid-template-columns:minmax(0,1fr)}
   .fit-cap{padding-inline-start:0}
   .prow{grid-template-columns:minmax(0,1fr); gap:var(--s-2)}
+  .doc-t,.bulk span{flex-basis:100%}
   .phase .h .sum{margin-inline-start:0; flex-basis:100%}
   .tscroll{overflow:visible; max-height:none}
   #cwTable, #cwTable tbody, #cwTable tr, #cwTable td{display:block; width:auto}
@@ -1244,7 +1247,7 @@ const STR = {
     clAssessor:'Assessor', clDate:'Date', clEvidence:'Evidence to collect', clRef:'evidence reference',
     clNotOfficial:'A readiness aid, not an official instrument. The authoritative text is the Annex as published in Kuwait Al Youm issue 1785.',
     docH:'Documents you have to hold',
-    docP:'GOV-2 names seven policies, GOV-5 wants a dated self assessment record, and 70 of the 164 evidence artifacts are a written document. Each draft below takes its clauses from the checks of the controls it covers, so a document that satisfies the draft satisfies what the assessment tests.',
+    docP:'GOV-2 names seven policies, GOV-5 wants a dated self assessment record, and 70 of the 164 evidence artifacts are written documents. Each draft below takes its clauses from the checks of the controls it covers, so a document that satisfies the draft satisfies what the assessment tests.',
     docPdf:'PDF', docMd:'Markdown', pdfPages:n=>`PDF, ${n} page${n===1?'':'s'}, printed from the same text`,
     clFullT:'The whole baseline on one worksheet',
     clFullP:(c,k)=>`All ${c} controls and ${k} checks in one printable worksheet, grouped by the desk that owns them, with a box to tick for every check and a line for every piece of evidence.`,
@@ -1394,7 +1397,7 @@ const STR = {
     clNotOfficial:'أداة للاستعداد لا وثيقة رسمية، والنص المعتمد هو الملحق كما نشر في جريدة الكويت اليوم بالعدد 1785.',
     docH:'وثائق يجب أن تحتفظ بها الجهة',
     docP:'يسمي الضابط GOV-2 سبع سياسات، ويطلب GOV-5 سجل تقييم ذاتي مؤرخا، و70 من الأدلة الـ164 وثائق مكتوبة، وبنود كل مسودة أدناه مأخوذة من بنود التحقق في الضوابط التي تغطيها، فإذا استوفت وثيقتك المسودة استوفت ما يسأل عنه التقييم.',
-    docPdf:'PDF', docMd:'Markdown', pdfPages:n=>`PDF في ${arCount(n,'page')} مطبوع من النص نفسه`,
+    docPdf:'PDF', docMd:'Markdown', pdfPages:n=>`PDF في ${arAfter(n,'page')} مطبوع من النص نفسه`,
     clFullT:'الضوابط كاملة في ورقة عمل واحدة',
     clFullP:(c,k)=>`${arCount(c,'control')} و${arCount(k,'check')} في ورقة عمل واحدة تطبعها، مرتبة بحسب الإدارة المسؤولة عن كل منها، وفيها مربع لكل بند وسطر لكل دليل.`,
     refH:'مراجع', refP:'مصادر من خارج الملحق يحسن أن تبقى بجانبه.',
@@ -2184,7 +2187,7 @@ function renderPlan(){
       </div>
       <div class="b">${items.length ? items.map(x => `<div class="prow">
         <span class="cid">${x.r.c.id}</span>
-        <span>${esc(L(x.r.c,'title'))}${x.waits.length?`<span class="dep">${t('waitsOn')} ${x.waits.join(t('comma'))}</span>`:''}${x.unblocks.length?`<span class="unb">${t('unblocksN', x.unblocks.length)}</span>`:''}</span>
+        <span>${esc(L(x.r.c,'title'))}${x.waits.length?` <span class="dep">${t('waitsOn')} ${x.waits.join(t('comma'))}</span>`:''}${x.unblocks.length?` <span class="unb">${t('unblocksN', x.unblocks.length)}</span>`:''}</span>
         <span class="st">${pill(x.r.state)}<span>${t('openChecksN', x.openChecks)}</span></span>
       </div>`).join('') : `<p class="none">${t('nothingOpen')}</p>`}</div>
     </section>`;
@@ -2282,6 +2285,8 @@ function arCount(n, kind){
   const f = arForm(c);
   return f < 2 ? forms[f] : `${c} ${forms[f]}`;
 }
+// After a preposition the dual turns: صفحتان is في صفحتين.
+function arAfter(n, kind){ return Math.abs(Math.round(Number(n) || 0)) === 2 ? arCount(n, kind).replace(/ان$/, 'ين') : arCount(n, kind); }
 // Three to ten take the plural, and so does any count whose last two digits do.
 function arFew(n){ const c = Math.abs(Math.round(Number(n) || 0)) % 100; return c >= 3 && c <= 10; }
 
@@ -2428,9 +2433,9 @@ function renderCrosswalk(){
   <tbody>${rows.map(c => `<tr>
     <td data-l="${esc(cols[0])}"><span class="cid">${c.id}</span></td>
     <td data-l="${esc(cols[1])}">${esc(L(c,'title'))}</td>
-    <td data-l="${esc(cols[2])}" class="ref ltx">${c.crosswalk.csf.join(' ')}</td>
-    <td data-l="${esc(cols[3])}" class="ref ltx">${c.crosswalk.cis.join(' ')}</td>
-    <td data-l="${esc(cols[4])}" class="ref ltx">${(ISO[c.id]||[]).join(' ')}</td>
+    <td data-l="${esc(cols[2])}" class="ref"><bdi dir="ltr">${c.crosswalk.csf.join(' ')}</bdi></td>
+    <td data-l="${esc(cols[3])}" class="ref"><bdi dir="ltr">${c.crosswalk.cis.join(' ')}</bdi></td>
+    <td data-l="${esc(cols[4])}" class="ref"><bdi dir="ltr">${(ISO[c.id]||[]).join(' ')}</bdi></td>
   </tr>`).join('')}</tbody>`;
 }
 
