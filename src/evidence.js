@@ -36,7 +36,7 @@ export const REFRESH_DAYS = Object.freeze({
 // Cadence keys are data, so the Arabic finding text has to render them rather
 // than interpolate the English word into an Arabic sentence.
 export const CADENCE_AR = Object.freeze({
-  weekly: 'أسبوعية', monthly: 'شهرية', quarterly: 'ربع سنوية', annual: 'سنوية',
+  weekly: 'أسبوعية', monthly: 'شهرية', quarterly: 'كل ثلاثة أشهر', annual: 'سنوية',
   biennial: 'كل سنتين', continuous: 'مستمرة', 'per hire': 'عند كل تعيين',
   'per incident': 'عند كل حادث', 'per engagement': 'عند كل تعاقد'
 });
@@ -179,7 +179,7 @@ export function evidenceRegister(assessment, asOf = new Date()) {
         severity: 'medium',
         control: control.id,
         issue: `No evidence recorded for any of the ${rows.length} artifacts this control needs.`,
-        issueAr: `لم يسجل أي دليل من الأدلة ${rows.length} التي يحتاجها هذا الضابط.`,
+        issueAr: `لم يسجل أي دليل من أدلة هذا الضابط وعددها ${rows.length}.`,
         fix: 'Record where each artifact is held so it can be produced for NCSC under GOV-5.',
         fixAr: 'سجل موضع حفظ كل دليل حتى يمكن تقديمه للمركز وفق الضابط GOV-5.'
       });
@@ -188,7 +188,7 @@ export function evidenceRegister(assessment, asOf = new Date()) {
         severity: 'low',
         control: control.id,
         issue: `${missing} of ${rows.length} evidence artifacts have no record.`,
-        issueAr: `${missing} من ${rows.length} من الأدلة دون تسجيل.`,
+        issueAr: `لم يسجل ${missing} من أدلة هذا الضابط وعددها ${rows.length}.`,
         fix: 'Complete the register so the evidence pack is whole before the deadline.',
         fixAr: 'أكمل السجل حتى تكتمل حزمة الأدلة قبل الموعد النهائي.'
       });
@@ -218,7 +218,7 @@ export function evidenceRegister(assessment, asOf = new Date()) {
         severity: 'low',
         control: control.id,
         issue: `${undated} evidence artifact(s) are held but carry no collection date.`,
-        issueAr: `${undated} من الأدلة محفوظة دون تاريخ جمع.`,
+        issueAr: `أدلة محفوظة دون تاريخ جمع، وعددها ${undated}.`,
         fix: 'Record when each artifact was collected so its freshness can be judged.',
         fixAr: 'سجل تاريخ جمع كل دليل حتى يمكن الحكم على حداثته.'
       });
@@ -228,7 +228,7 @@ export function evidenceRegister(assessment, asOf = new Date()) {
         severity: 'low',
         control: control.id,
         issue: `${unreferenced} evidence artifact(s) are held but record no location.`,
-        issueAr: `${unreferenced} من الأدلة محفوظة دون تسجيل موضعها.`,
+        issueAr: `أدلة محفوظة لم يسجل موضعها، وعددها ${unreferenced}.`,
         fix: 'Record a reference so the artifact can actually be produced on request.',
         fixAr: 'سجل مرجعا لموضع الدليل حتى يمكن تقديمه فعلا عند الطلب.'
       });

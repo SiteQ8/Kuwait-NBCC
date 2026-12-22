@@ -17,7 +17,7 @@ import {
   applicableControls,
   validateCatalog
 } from '../src/catalog.js';
-import { assess, scaffold, validateAssessment, STATUSES } from '../src/assess.js';
+import { assess, scaffold, validateAssessment } from '../src/assess.js';
 import { buildPlan, deadlineStatus, evidencePack, milestones } from '../src/plan.js';
 import { crosswalkTable, reverseIndex, mappingsFor, coverageSummary, FRAMEWORKS } from '../src/crosswalk.js';
 import { renderReport, renderMarkdown, renderCSV } from '../src/report.js';
@@ -68,7 +68,7 @@ const C = {
 function out(s = '') {
   process.stdout.write(s + '\n');
 }
-// For generated documents, which carry their own trailing newline.
+// For whole documents, which carry their own trailing newline.
 function emit(body) {
   process.stdout.write(body.endsWith('\n') ? body : `${body}\n`);
 }
@@ -207,9 +207,10 @@ ${C.bold}Usage${C.reset}
 
 ${C.bold}Understand the baseline${C.reset}
   catalog                     List all ${CATALOG_STATS.controls} controls
-  show <id> [--ar]            Full detail of one control, for example: nbcc show PR-2
+  show <id>                   Full detail of one control, for example: nbcc show PR-2
   search <term>               Find controls whose text matches a term
   crosswalk [--to csf|cis|iso]  Map the baseline onto other frameworks
+  national                    The controls no international certificate covers
   deadline                    Where today sits in the 18 month window
 
 ${C.bold}Measure an entity${C.reset}
@@ -221,14 +222,17 @@ ${C.bold}Measure an entity${C.reset}
   trend <file...>             Project a series of assessments at the deadline
   portfolio <file...>         Roll several entities up and separate systemic gaps
 
-${C.bold}Produce a record${C.reset}
-  report <file> [--out f]     Self contained HTML report
+${C.bold}Write a document${C.reset}
+  report <file> [--out file]  Self contained HTML report
   export <file> --as md|csv|json|register
-                              register exports the evidence register as CSV
+                              register is the evidence register as CSV
+  draft [<id>] [--out file]   Starter policy or register, clauses from the checks
+  checklist [<role>] [--out file]
+                              Field checklist for one desk, with tick boxes
 
 ${C.bold}Options${C.reset}
-  --ar                        Print everything in Arabic
-  --csv                       Export the evidence register as CSV
+  --ar                        Print in Arabic, on every command but diff and export
+  --csv                       Print the evidence register as CSV
   --missing, --stale          Narrow the evidence register to one state
   --fn GOV|ID|PR|DE|RS|RC|CLD   Filter by function
   --phase 1|2|3                 Filter by readiness phase
@@ -237,6 +241,8 @@ ${C.bold}Options${C.reset}
   --no-cloud                    Scaffold without the Appendix A cloud controls
   --out <file>                  Write output to a file
   --date YYYY-MM-DD             Treat this as today for deadline maths
+
+  doctor checks that the catalog is whole, version prints the version.
 
 ${C.dim}Assessment data stays on your machine. Nothing is uploaded.${C.reset}`);
 }
@@ -260,7 +266,7 @@ function cmdCatalog(flags) {
       out(`${C.bold}${C.cyan}${ar ? fn.nameAr : fn.name}${C.reset} ${C.dim}${ar ? fn.blurbAr : fn.blurb}${C.reset}`);
     }
     out(
-      `  ${C.bold}${pad(c.id, 9)}${C.reset} ${pad(ar ? c.titleAr : c.title, 46)} ${C.dim}${padStart(c.checks.length, 3)} ${m('checksUnit')}  ${m('phase')} ${c.phase}${C.reset}`
+      `  ${C.bold}${pad(c.id, 9)}${C.reset} ${pad(ar ? c.titleAr : c.title, 46)} ${C.dim}${padStart(m('checksN', c.checks.length), 10)}  ${m('phase')} ${c.phase}${C.reset}`
     );
   }
   out(`\n${C.dim}${m('catalogHint')}${C.reset}`);
@@ -314,7 +320,7 @@ function cmdShow(positional, flags) {
   if (beyond.size) out(`  ${C.dim}${m('beyondNote')}${C.reset}`);
   out('');
   out(`${C.cyan}${m('evidenceHead')}${C.reset}`);
-  for (const e of (ar ? c.evidenceAr : c.evidence)) out(`  \u00b7 ${e}`);
+  for (const e of (ar ? c.evidenceAr : c.evidence)) out(`  - ${e}`);
   const maps = mappingsFor(c.id);
   out('');
   out(`${C.cyan}${m('mapsTo')}${C.reset}`);
@@ -375,7 +381,7 @@ function cmdDeadline(flags) {
   for (const stone of s.milestones) {
     const mark = stone.passed
       ? `${C.red}${m('passed')}${C.reset}`
-      : `${C.green}${stone.daysRemaining} ${m('days')}${C.reset}`;
+      : `${C.green}${m('daysN', stone.daysRemaining)}${C.reset}`;
     out(`  ${stone.passed ? '\u25cf' : '\u25cb'} ${pad(arabic() ? stone.nameAr : stone.name, arabic() ? 16 : 12)} ${C.dim}${m('dueOn')}${C.reset} ${stone.due}  ${mark}`);
     for (const l of wrap(arabic() ? stone.blurbAr : stone.blurb, 66)) out(`    ${C.dim}${l}${C.reset}`);
   }
@@ -399,10 +405,10 @@ function cmdInit(flags) {
   writeFileSync(resolve(process.cwd(), path), json + '\n', 'utf8');
   const n = Object.keys(doc.controls).length;
   const checks = applicableControls(profile).reduce((a, c) => a + c.checks.length, 0);
-  out(`${C.green}Created${C.reset} ${path}`);
-  out(`  ${n} applicable controls, ${checks} checks to answer.`);
-  out(`  Statuses: ${STATUSES.join(', ')}.`);
-  out(`\n${C.dim}Fill in the checks, then run "nbcc assess ${path}".${C.reset}`);
+  out(`${C.green}${m('initWrote', path)}${C.reset}`);
+  out(`  ${m('initScope', n, checks)}`);
+  out(`  ${m('initStatuses')}`);
+  out(`\n${C.dim}${m('initNext', path)}${C.reset}`);
 }
 
 function cmdAssess(positional, flags) {
@@ -412,7 +418,7 @@ function cmdAssess(positional, flags) {
   if (flags.json) return out(JSON.stringify(r, null, 2));
 
   const s = r.scores;
-  const W = arabic() ? 22 : 20;
+  const W = arabic() ? 25 : 20;
   out(`${C.bold}${r.entity.name || m('notRecorded')}${C.reset} ${C.dim}${m('assessedOn', '', r.assessmentDate).trim()}${C.reset}\n`);
   out(`  ${pad(m('implementation'), W)}${bar(s.implementation)} ${padStart(s.implementation + '%', 6)}`);
   out(`  ${pad(m('posture'), W)}${bar(s.posture)} ${padStart(s.posture + '%', 6)}`);
@@ -468,18 +474,18 @@ function cmdPlan(positional, flags) {
 
   out(`${C.bold}${m('planHead')}${C.reset} ${C.dim}${p.entity.name || m('notRecorded')}${C.reset}\n`);
   const d = p.deadline;
-  out(`  ${bar(d.elapsedPercent, 40)} ${d.remainingDays} ${m('days')} ${m('dueOn')} ${d.deadline}`);
+  out(`  ${bar(d.elapsedPercent, 40)} ${m('daysN', d.remainingDays)}${m('listComma')}${m('dueOn')} ${d.deadline}`);
   out(`  ${m('planEffort', p.effort.totalPersonDays, p.effort.workingDaysRemaining)}`);
 
   for (const phase of p.phases) {
     out(`\n${C.cyan}${m('phase')} ${phase.id}: ${arabic() ? phase.nameAr : phase.name}${C.reset} ` +
-        `${C.dim}${m('dueOn')} ${phase.due}, ${phase.passed ? m('passed') : phase.daysRemaining + ' ' + m('days')}${C.reset}`);
+        `${C.dim}${m('dueOn')} ${phase.due}${m('listComma')}${phase.passed ? m('passed') : m('daysN', phase.daysRemaining)}${C.reset}`);
     for (const l of wrap(arabic() ? phase.blurbAr : phase.blurb, 74)) out(`  ${C.dim}${l}${C.reset}`);
     if (!phase.items.length) {
       out(`  ${C.green}${m('planNoWork')}${C.reset}`);
       continue;
     }
-    out(`  ${C.dim}${phase.openControls} ${m('planOpen')}, ${phase.estimatedPersonDays} ${m('days')}${C.reset}`);
+    out(`  ${C.dim}${m('planOpen', phase.openControls)}${m('listComma')}${m('daysN', phase.estimatedPersonDays)}${C.reset}`);
     for (const item of phase.items) {
       const wait = item.waitingOn.length ? ` ${C.dim}${m('planWaits')} ${item.waitingOn.join(',')}${C.reset}` : '';
       const unb = item.unblocks.length ? ` ${C.yellow}${m('planUnblocks')} ${item.unblocks.length}${C.reset}` : '';
@@ -530,7 +536,7 @@ function cmdEvidence(positional, flags) {
     const shown = only ? items.filter((i) => i.state === only) : items;
     if (shown.length === 0) continue;
     const usable = items.filter((i) => i.state === 'held' || i.state === 'unreferenced').length;
-    out(`${C.bold}${id}${C.reset} ${arabic() ? items[0].controlTitleAr : items[0].controlTitle} ${C.dim}${usable}/${items.length} \u00b7 ${m('cadences')[items[0].cadence] || items[0].cadence}${C.reset}`);
+    out(`${C.bold}${id}${C.reset} ${arabic() ? items[0].controlTitleAr : items[0].controlTitle} ${C.dim}${usable}/${items.length}${m('listComma')}${m('cadences')[items[0].cadence] || items[0].cadence}${C.reset}`);
     for (const i of shown) {
       const detail = i.state === 'missing' ? ''
         : i.state === 'unreferenced' ? `${C.dim} ${m('regNoLocation')}${C.reset}`
@@ -576,7 +582,7 @@ function cmdTrend(positional, flags) {
 
   if (flags.json) return out(JSON.stringify(f, null, 2));
   if (!f.ok) {
-    for (const r of f.rejected) out(`${C.yellow}skipped${C.reset} ${r.label}: ${r.reason}`);
+    for (const r of f.rejected) out(`${C.yellow}${m('trendSkipped')}${C.reset} ${r.label}: ${r.reason}`);
     return fail(f.reason);
   }
 
@@ -630,7 +636,7 @@ function cmdTrend(positional, flags) {
   }
 
   if (f.duplicates.length > 0) {
-    out(`\n${C.yellow}warning${C.reset} ${m('trendDupes', f.duplicates.join(', '))}`);
+    out(`\n${C.yellow}${m('warnWord')}${C.reset} ${m('trendDupes', f.duplicates.join(', '))}`);
   }
   for (const r of f.rejected) out(`${C.yellow}${m('trendSkipped')}${C.reset} ${r.label}: ${r.reason}`);
   out(`\n${C.dim}${m('trendCaveat')}${C.reset}`);
@@ -651,7 +657,7 @@ function cmdPortfolio(positional, flags) {
   out(`${C.bold}${m('portfolioHead')}${C.reset} ${C.dim}${m('portfolioSub', r.entities, r.daysToDeadline, r.deadline)}${C.reset}\n`);
 
   if (r.looksLikeSeries) {
-    out(`${C.yellow}warning${C.reset} ${m('portfolioSeriesWarn')}`);
+    out(`${C.yellow}${m('warnWord')}${C.reset} ${m('portfolioSeriesWarn')}`);
     out(`${C.dim}        ${m('portfolioSeriesHint')}${C.reset}\n`);
   }
 
@@ -674,7 +680,7 @@ function cmdPortfolio(positional, flags) {
     out(`${C.dim}${m('systemicNote')}${C.reset}`);
     for (const c of r.systemic.slice(0, 12)) {
       out(`  ${C.red}${pad(c.id, 9)}${C.reset} ${pad(arabic() ? c.titleAr : c.title, 42)} ${C.red}${padStart(`${c.entitiesFailing}/${c.entitiesApplicable}`, 6)}${C.reset}` +
-          `  ${C.dim}${m('mean')} ${padStart(`${c.mean}%`, 6)} \u00b7 ${m('phase')} ${c.phase} \u00b7 ${m('efforts')[c.effort] || c.effort}${C.reset}`);
+          `  ${C.dim}${m('mean')} ${padStart(`${c.mean}%`, 6)}${m('listComma')}${m('phase')} ${c.phase}${m('listComma')}${m('efforts')[c.effort] || c.effort}${C.reset}`);
     }
     if (r.systemic.length > 12) out(`  ${C.dim}${m('findingsMore', r.systemic.length - 12)}${C.reset}`);
   } else {
@@ -697,7 +703,7 @@ function cmdPortfolio(positional, flags) {
   }
 
   if (r.duplicateNames.length > 0) {
-    out(`\n${C.yellow}warning${C.reset} ${m('portfolioDupes', r.duplicateNames.join(', '))}`);
+    out(`\n${C.yellow}${m('warnWord')}${C.reset} ${m('portfolioDupes', r.duplicateNames.join(', '))}`);
   }
   out(`\n${C.dim}${m('portfolioHint')}${C.reset}`);
 }
@@ -711,7 +717,7 @@ function cmdCrosswalk(flags) {
     if (flags.json) return out(JSON.stringify(index, null, 2));
     const fw = FRAMEWORKS[to];
     out(`${C.bold}${fw.name}${C.reset} ${C.dim}${m('crosswalkTo')}${C.reset}`);
-    out(`${C.dim}${fw.note}${C.reset}\n`);
+    out(`${C.dim}${arabic() ? fw.noteAr : fw.note}${C.reset}\n`);
     for (const row of index) out(`  ${pad(row.ref, 12)} ${row.controls.join(', ')}`);
     return;
   }
@@ -740,10 +746,10 @@ function cmdReport(positional, flags) {
   const path = typeof flags.out === 'string' ? flags.out : 'nbcc-report.html';
   writeFileSync(resolve(process.cwd(), path), html, 'utf8');
   const r = assess(data);
-  out(`${C.green}Wrote${C.reset} ${path} ${C.dim}(${Math.round(html.length / 1024)} KB)${C.reset}`);
+  out(`${C.green}${m('initWrote', path)}${C.reset} ${C.dim}(${Math.round(html.length / 1024)} KB)${C.reset}`);
   out(`  ${m('reportLine', r.entity.name || m('notRecorded'),
     r.scores.implementation, arabic() ? r.scores.band.labelAr : r.scores.band.label)}`);
-  out(`  ${C.dim}Open it in a browser or print it to PDF. Nothing loads from the network except the web font.${C.reset}`);
+  out(`  ${C.dim}${m('reportHint')}${C.reset}`);
 }
 
 function cmdExport(positional, flags) {
@@ -818,7 +824,7 @@ function cmdChecklist(positional, flags) {
     for (const r of ROLES) {
       const l = buildChecklist({ role: r.id, profile });
       out(`  ${C.bold}${pad(r.id, 15)}${C.reset} ${pad(arabic() ? r.nameAr : r.name, 30)}` +
-          `  ${C.dim}${padStart(l.controls, 2)} ${m('controls')} \u00b7 ${padStart(l.checks, 3)} ${m('checksUnit')}${C.reset}`);
+          `  ${C.dim}${padStart(m('controlsN', l.controls), 11)}  ${padStart(m('checksN', l.checks), 10)}${C.reset}`);
       for (const line of wrap(arabic() ? r.blurbAr : r.blurb, 70)) out(`  ${' '.repeat(15)} ${C.dim}${line}${C.reset}`);
     }
     return out(`\n${C.dim}${m('checklistHint')}${C.reset}`);
@@ -864,7 +870,7 @@ function cmdDraft(positional, flags) {
     for (const d of DOCUMENTS) {
       const clauses = d.controls.reduce((n, c) => n + getControl(c).checks.length, 0);
       out(`  ${C.bold}${pad(d.id, 22)}${C.reset} ${pad(arabic() ? d.titleAr : d.title, 44)}` +
-          `  ${C.dim}${padStart(clauses, 3)} ${m('checksUnit')} \u00b7 ${d.kind === 'policy' ? m('draftPolicy') : m('draftRegister')}${C.reset}`);
+          `  ${C.dim}${padStart(m('checksN', clauses), 10)}  ${d.kind === 'policy' ? m('draftPolicy') : m('draftRegister')}${C.reset}`);
     }
     return out(`\n${C.dim}${m('draftHint')}${C.reset}`);
   }

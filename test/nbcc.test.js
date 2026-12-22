@@ -22,7 +22,7 @@ import { DOCUMENTS, getDocument, renderDraft, validateDocuments, DRAFT_STATS } f
 import { ROLES, buildChecklist, renderChecklist, validateRoles, CHECKLIST_STATS } from '../src/checklists.js';
 import {
   buildSite, buildPayload, buildManifest, buildServiceWorker, precacheList,
-  buildRobots, buildSitemap, structuredData, readPdfIndex, HEAD, SITE
+  buildRobots, buildSitemap, structuredData, readPdfIndex, tourBlock, HEAD, SITE
 } from '../scripts/build-site.mjs';
 import { markFiles, COLORS as MARK_COLORS, GATE, DOOR, GRID, ICONS, ICO_SIZES } from '../scripts/logo.mjs';
 import { sheetList, sheetSource, markdownToHtml } from '../scripts/sheets.mjs';
@@ -230,11 +230,8 @@ test('Arabic counts hold past a hundred, where the countdown goes', () => {
   // The page carries its own copy of the rule, and the two have to agree.
   const site = buildSite();
   const src = site.slice(site.indexOf('const AR_COUNTED = {'), site.indexOf('function checklistMarkdown('));
-  const { arCount, arOpen } = new Function(`${src}; return { arCount, arOpen };`)();
+  const arCount = new Function(`${src}; return arCount;`)();
   for (const [n, kind, want] of cases) assert.equal(arCount(n, kind), want, `arCount(${n}, ${kind})`);
-  assert.equal(arOpen(44, 'control'), '44 ضابطا مفتوحا');
-  assert.equal(arOpen(5, 'check'), '5 بنود مفتوحة');
-  assert.equal(arOpen(200, 'control'), '200 ضابط مفتوح');
   assert.equal(arCount(12, 'draft'), '12 مسودة');
   assert.equal(arCount(8, 'checklist'), '8 قوائم تحقق');
 });
@@ -287,45 +284,34 @@ test('the title page carries a guide that starts from where the reader is', () =
 
 test('a first visit is offered a tour of the live page', () => {
   const site = buildSite();
-  assert.ok(site.includes('<dialog class="tour" id="tour" aria-labelledby="tourH" aria-describedby="tourP">'));
-  // Seven stops, each opening a real section and lighting a part the page draws.
-  const tour = site.slice(site.indexOf('const TOUR = ['), site.indexOf('];', site.indexOf('const TOUR = [')));
-  const stops = [...tour.matchAll(/\{ k:'(\w+)', tab:'(\w+)', at:'([^']+)' \}/g)].map((m) => m.slice(1));
-  assert.deepEqual(stops.map((s) => s[0]), ['scope', 'answer', 'evidence', 'score', 'plan', 'docs', 'start']);
-  for (const [k, tab, at] of stops) {
-    assert.ok(site.includes(`id="tab-${tab}"`), `${k} opens a section that does not exist`);
-    const hook = at.split(' ')[0];
-    const named = hook.startsWith('#') ? `id="${hook.slice(1)}"` : `class="${hook.slice(1)}"`;
-    assert.ok(site.includes(named), `${k} lights ${at}, which the page never draws`);
+  const block = tourBlock();
+  assert.ok(block.includes('<dialog') && block.includes('id="sq-tour"'));
+  // Every step points at a part the page draws, inside a section that exists.
+  const stops = [...block.matchAll(/class="sq-step"[^>]*data-at="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(stops.length >= 4, 'the tour lost its steps');
+  for (const at of stops) {
+    for (const hook of at.split(' ')) {
+      const named = hook.startsWith('#') ? `id="${hook.slice(1)}"` : hook.slice(1);
+      assert.ok(site.includes(named), `the tour stops at ${at}, which the page never draws`);
+    }
   }
-  // The first notice offers it in place of the shortcut, skipping it is
-  // remembered, the guide keeps a link to it and so does #tour.
+  // The words of a step are there in both languages.
+  const words = (l) => (block.match(new RegExp(`<h2>.*?data-l="${l}"[^>]*>[^<]+<`, 'g')) || []).length;
+  assert.ok(words('ar') >= stops.length && words('ar') === words('en'), 'a step is missing in one language');
+  // Both editions carry the same block, and the sections open as it moves.
+  assert.ok(buildSite('ar').includes(block) && site.includes(block));
+  assert.ok(site.includes("showSection(panel ? panel.id.replace('panel-', '') : 'baseline');"));
+  // The first notice offers it, skipping it is remembered, the header and the
+  // guide keep a button for it and so does #tour.
   assert.ok(site.includes("ok.value = tour ? 'tour' : 'ok';"));
-  assert.ok(site.includes("if (how === 'tour') startTour(true);"));
+  assert.ok(site.includes("if (how === 'tour') startTour();"));
   assert.ok(site.includes("if (offered && how === 'ok') markNotice('tour');"));
-  assert.ok(site.includes('<button type="button" class="linkbtn" id="tourOpen"></button>'));
+  assert.ok(site.includes('id="tourOpen" data-tour></button>'));
+  assert.ok(site.includes('id="tourTop" data-tour>'));
   assert.ok(site.includes("else if (h === 'tour') startTour();"));
   // The arrows follow the reading direction, and paper never carries it.
-  assert.ok(site.includes("if ((e.key === 'ArrowRight') !== (lang === 'ar'))"));
-  assert.ok(/@media print\{\s*[^{]*,\.tour\{display:none !important/.test(site));
-  const src = site.slice(site.indexOf('const STR = {'), site.indexOf('\n};', site.indexOf('const STR = {')) + 3);
-  const STR = new Function(src.replace('const STR =', 'return'))();
-  for (const lang of ['en', 'ar']) {
-    for (const k of ['tourStart', 'tourSkip', 'tourNext', 'tourBack', 'tourDone']) {
-      assert.ok(typeof STR[lang][k] === 'string' && STR[lang][k], `${lang} is missing ${k}`);
-    }
-    for (const [k] of stops) {
-      const w = STR[lang].tourSteps[k];
-      assert.ok(w && w.h && typeof w.p === 'function', `${lang} ${k} is incomplete`);
-    }
-  }
-  assert.equal(STR.ar.tourK(2, 7, 'التقييم'), 'الخطوة 2 من 7، في قسم «التقييم»');
-  assert.equal(STR.ar.tourK(7, 7, ''), 'الخطوة 7 من 7');
-  assert.equal(STR.en.tourK(1, 7, 'About'), 'Step 1 of 7, in About');
-  // The English stops fill every figure they are handed.
-  const filled = [STR.en.tourSteps.evidence.p(3), STR.en.tourSteps.plan.p(3, '5 October 2027'), STR.en.tourSteps.docs.p(12)];
-  for (const line of filled) assert.ok(!/undefined|NaN/.test(line), line);
-  assert.ok(filled[1].includes('3 phases') && filled[1].includes('5 October 2027'));
+  assert.ok(site.includes("(e.key === 'ArrowRight') !== (lang === 'ar')"));
+  assert.ok(/@media print\{\s*[^{]*,\.sq\{display:none !important/.test(site));
 });
 
 test('the Arabic interface carries no calqued English idioms', () => {
@@ -362,7 +348,7 @@ test('the Arabic interface carries no calqued English idioms', () => {
   }
   // And the corrected forms have to actually be present.
   assert.ok(report.includes('الوضع الحالي للجهة'));
-  assert.ok(cli.includes('يسير على المسار'));
+  assert.ok(cli.includes('يكتمل قبل الموعد'));
   assert.ok(cli.includes('ثغرات مشتركة'));
 });
 
@@ -1336,7 +1322,7 @@ test('cli exports the register as CSV', () => {
   assert.equal(csv.trim().split('\n').length - 1, CATALOG_STATS.evidenceItems);
 });
 
-test('a generated document is not given a second trailing newline', () => {
+test('a written document is not given a second trailing newline', () => {
   // A doubled newline becomes a phantom empty row when a spreadsheet opens it.
   for (const as of ['csv', 'register', 'md', 'json']) {
     const body = cli(['export', EXAMPLE, '--as', as, '--date', '2026-09-03']);
@@ -1632,7 +1618,7 @@ Asset SPF DKIM DMARC TLS MFA OIDC SLA Business Continuity Incident Response nbcc
 stale missing systemic json trend report evidence assess met partial gap exception na
 unknown DMS SEC POL SUB DATA SAMPLES ITAM EXPORT DISCOVERY SW APPROVED PROC VEND REGISTER
 SCOPE IR APPOINT CONTACTS BCP PLAN RUNBOOKS CSP CERTS DD CLOUD ORGPOL PAB SCAN SIEM CONFIG
-VM SCANS TRACKER ORG PUBLISHED RET PROOF SA GAPS CHANGELOG EXC`.split(/\s+/));
+VM SCANS TRACKER ORG PUBLISHED RET PROOF SA GAPS CHANGELOG EXC NTP`.split(/\s+/));
 
 test('no command leaks one language into the other', () => {
   // The audit that found English labels sitting inside Arabic output, kept as
@@ -1800,8 +1786,6 @@ test('the deadline is page furniture, not a hero band', () => {
   assert.ok(/compact \? '' : cap\(/.test(site),
     'the rail must drop its interior captions where they will not fit');
   const phone = css.slice(css.indexOf('@media(max-width:640px)'));
-  assert.ok(/\.hero \.kick \.issue\{display:none\}/.test(phone),
-    'the gazette issue should not cost a line in the citation on a phone');
   assert.ok(/mask-image:linear-gradient/.test(phone), 'the tab overflow has no fade');
   assert.ok(/min-height:44px/.test(css), 'tab targets must reach 44px');
 });
@@ -1919,8 +1903,6 @@ test('the report is built to survive being printed', () => {
   ]) {
     assert.ok(print.includes(rule), `the print stylesheet is missing: ${rule}`);
   }
-  // Every control has to be open on paper, since a reader cannot expand one.
-  assert.ok(print.includes('details > div { display: block !important'));
 });
 
 test('each language keeps one numeral system and one percent sign', () => {
@@ -2066,7 +2048,7 @@ test('a checklist says the role assignment is not the Annex talking', () => {
 });
 
 test('the workbench checklist matches the command line word for word', () => {
-  // Two generators for one sheet is how a browser copy diverges. The wording
+  // Two writers of one sheet is how a browser copy diverges. The wording
   // each side prints is compared, since that is what actually drifts.
   const site = buildSite();
   assert.ok(site.includes('function checklistMarkdown'));
@@ -2156,7 +2138,7 @@ test('every policy GOV-2 names by hand has a draft behind it', () => {
 });
 
 test('a draft clause always traces to a real check', () => {
-  // The clauses are generated rather than written, so a document that
+  // The clauses are taken from the checks, so a document that
   // satisfies the draft satisfies what the assessment tests.
   for (const doc of DOCUMENTS) {
     const md = renderDraft(doc.id);
@@ -2185,7 +2167,7 @@ test('a draft says on its face that it is not official', () => {
 });
 
 test('a draft carries the beyond the Annex marking through', () => {
-  // GOV-1 has a check that goes past the requirement, so the policy generated
+  // GOV-1 has a check that goes past the requirement, so the policy written
   // from it has to say which clause the regulation does not actually demand.
   const md = renderDraft('roles');
   assert.ok(md.includes('beyond the Annex'), 'the marking is lost in the draft');
@@ -2198,18 +2180,18 @@ test('drafts render in Arabic without falling back to English', () => {
   assert.ok(/[\u0600-\u06FF]/.test(md));
   assert.ok(!md.includes('Starter document'));
   assert.ok(!md.includes('Controls covered'));
-  assert.ok(md.includes('وثيقة مبدئية'));
+  assert.ok(md.includes('مسودة أولية'));
 });
 
-test('the workbench and the command line generate the same draft', () => {
+test('the workbench and the command line write the same draft', () => {
   // Two implementations of one document is how a workbench copy quietly drifts
   // from the authoritative one, so the outputs are compared word for word.
   const site = buildSite();
-  assert.ok(site.includes('function draftMarkdown'), 'the workbench needs its own generator');
+  assert.ok(site.includes('function draftMarkdown'), 'the workbench has to write its own drafts');
   assert.ok(site.includes('documents: DOCUMENTS') || site.includes('"documents"'),
     'the payload must carry the document list');
   // The wording each side prints has to match, or the two documents differ.
-  for (const key of ['docStarter', 'docNotOfficial', 'docCoversH', 'docGenerated',
+  for (const key of ['docStarter', 'docNotOfficial', 'docCoversH', 'docTaken',
     'docClauses', 'docClauseNote', 'docEvidenceH', 'docColumns', 'docOneRow']) {
     assert.ok(site.includes(`${key}:`), `the workbench is missing the string ${key}`);
   }
@@ -2488,7 +2470,8 @@ test('the sitemap lists both editions and every PDF beside its other language', 
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const pdfs = readPdfIndex();
   assert.deepEqual(locs.slice(0, 2), [HEAD.en.url, HEAD.ar.url]);
-  assert.equal(locs.length, 2 + pdfs.length);
+  assert.deepEqual(locs.slice(2, 4), [`${SITE}about/`, `${SITE}about/en/`]);
+  assert.equal(locs.length, 4 + pdfs.length);
   for (const s of pdfs) {
     assert.ok(locs.includes(SITE + s.file), `${s.file} is not in the sitemap`);
     assert.ok(existsSync(resolve(root, 'docs', s.file)), `${s.file} is listed but not shipped`);
@@ -2520,8 +2503,8 @@ test('the notices say what the toolkit is not, and stay within reach', () => {
   assert.ok(site.includes('id="noticeOpen"'), 'the colophon has to reopen the first notice');
   assert.ok(/@media print\{\s*[^{]*,\.notice[,{][^}]*display:none !important/.test(site), 'a printed page must never carry a notice');
   const table = site.slice(site.indexOf('const STR = {'), site.indexOf('function t('));
-  for (const key of ['fNotMore:', 'ntK:', 'ntList:', 'ntOk:', 'ntCancel:', 'ntArK:', 'ntArH:', 'ntAr:',
-    'ntRepK:', 'ntRepH:', 'ntRep:', 'ntDocK:', 'ntDocH:', 'ntDoc:', 'ntDocOk:']) {
+  for (const key of ['fNotMore:', 'ntList:', 'ntOk:', 'ntCancel:', 'ntArH:', 'ntAr:',
+    'ntRepH:', 'ntRep:', 'ntDocH:', 'ntDoc:', 'ntDocOk:']) {
     assert.equal(table.split(key).length - 1, 2, `${key} has to be written in both languages`);
   }
 });

@@ -35,7 +35,7 @@ export const PROFILE_FLAGS = [
     label: 'Uses public cloud services',
     labelAr: 'تستخدم خدمات سحابية عامة',
     question: 'Does the entity consume any SaaS, PaaS or IaaS service?',
-    questionAr: 'هل تستهلك الجهة أي خدمة برمجيات أو منصة أو بنية تحتية كخدمة؟',
+    questionAr: 'هل تستخدم الجهة أي خدمة سحابية من نوع البرمجيات أو المنصة أو البنية التحتية كخدمة؟',
     affects: 'Appendix A cloud controls, CLD-1 to CLD-16',
     affectsAr: 'ضوابط الملحق أ للحوسبة السحابية، من CLD-1 إلى CLD-16'
   },

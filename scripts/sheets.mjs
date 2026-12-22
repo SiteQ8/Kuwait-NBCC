@@ -46,7 +46,7 @@ function inline(text) {
   h = h.replace(/_{6,}/g, '<span class="line"></span>');
   h = h.replace(/\[ \]/g, '<span class="line short"></span>');
   h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  h = h.replace(/(^|[\s(\u00b7])_([^_]+?)_(?=$|[\s.,;:)\u060c])/g, '$1<em>$2</em>');
+  h = h.replace(/(^|[\s(])_([^_]+?)_(?=$|[\s.,;:)\u060c])/g, '$1<em>$2</em>');
   return h;
 }
 
@@ -79,7 +79,7 @@ export function markdownToHtml(md) {
     if (line.startsWith('## ')) { out.push(`<h2>${inline(line.slice(3))}</h2>`); i += 1; continue; }
     if (line.startsWith('### ')) {
       const text = line.slice(4);
-      const m = text.match(/^([A-Z]+-\d+) \u00b7 (.*)$/);
+      const m = text.match(/^([A-Z]+-[\d.]+) (.*)$/);
       out.push(m ? `<h3><span class="cid">${m[1]}</span>${inline(m[2])}</h3>` : `<h3>${inline(text)}</h3>`);
       i += 1;
       continue;
@@ -143,7 +143,7 @@ export function sheetHTML(sheet) {
 @page{size:A4;margin:18mm 16mm 20mm;
   @bottom-${ar ? 'right' : 'left'}{content:"knbcc.3li.info";font:400 7.5pt Plex;color:#525C6E}
   @bottom-${ar ? 'left' : 'right'}{content:${w.page};font:400 7.5pt Plex;color:#525C6E}}
-:root{--blue:${COLORS.blue};--gold:${COLORS.gold};--ink:${COLORS.ink};--slate:#525C6E;--rule:#C5CDDA;--tint:#F4F6FA}
+:root{--blue:${COLORS.blue};--ink:${COLORS.ink};--slate:#525C6E;--rule:#C5CDDA;--tint:#F4F6FA}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;font:400 9.5pt/1.55 Plex,sans-serif;color:var(--ink)}
@@ -160,7 +160,7 @@ h2+h3{border-top:0;padding-top:0}
 p{margin:1.5mm 0 2.5mm}
 em{font-style:${ar ? 'normal' : 'italic'};color:var(--slate)}
 strong{font-weight:600}
-blockquote{margin:3mm 0 4mm;padding:2.5mm 4mm;border-inline-start:2pt solid var(--gold);background:var(--tint)}
+blockquote{margin:3mm 0 4mm;padding:2.5mm 4mm;background:var(--tint)}
 ul,ol{margin:1.5mm 0 3mm;padding-inline-start:5.5mm}
 li{margin:.8mm 0;break-inside:avoid}
 ul.ticks{list-style:none;padding:0}

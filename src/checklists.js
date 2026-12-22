@@ -1,16 +1,10 @@
 /*
  * Checklists.
  *
- * The baseline is 329 checks across 44 controls, and an entity cannot hand
- * that to one person. The work belongs to different desks: the person who
- * hardens a server does not run the security screening, and neither of them
- * signs the cloud contract.
- *
- * So every control is assigned to exactly one owning role. The property that
- * makes the split useful is that it partitions: hand each role its sheet and
- * between them the whole baseline is covered, with nothing dropped and nothing
- * done twice. A test asserts that, because a split that quietly loses a
- * control is worse than no split at all.
+ * The 329 checks belong to different desks: the person who hardens a server
+ * does not run the security screening, and neither of them signs the cloud
+ * contract. Every control is therefore assigned to exactly one role, and a
+ * test makes sure that no control is left out or assigned twice.
  *
  * The assignment is this project's own reading of who does the work. The Annex
  * does not name roles beyond GOV-1, which requires a designated manager and
@@ -51,7 +45,7 @@ export const ROLES = [
     name: 'Procurement and contracts',
     nameAr: 'المشتريات والعقود',
     blurb: 'Provider governance, licensing, due diligence and every clause a cloud contract must carry.',
-    blurbAr: 'حوكمة المزودين والترخيص والعناية الواجبة وكل بند يجب أن يحمله العقد السحابي.',
+    blurbAr: 'حوكمة المزودين والترخيص والعناية الواجبة وكل بند يجب أن يتضمنه العقد السحابي.',
     controls: ['GOV-6', 'CLD-1', 'CLD-2', 'CLD-3', 'CLD-4', 'CLD-5', 'CLD-6', 'CLD-7']
   },
   {
@@ -157,6 +151,7 @@ const T = {
   en: {
     title: 'NBCC field checklist',
     forRole: (r) => `for ${r}`,
+    join: ' ', comma: ', ',
     intro: 'One line per check, in the order the work falls. Tick what holds today, note where the evidence sits, and carry the rest into the assessment.',
     assignment: 'Who owns what is this project\'s own reading. The Annex names no roles beyond GOV-1, which requires a designated manager and documented responsibilities.',
     entity: 'Entity', assessor: 'Assessor', date: 'Date',
@@ -164,14 +159,15 @@ const T = {
     phase: 'Phase', evidence: 'Evidence to collect',
     beyond: 'beyond the Annex',
     national: 'national obligation',
-    colCheck: 'Check', colStatus: 'Met', colRef: 'Evidence reference',
+    colCheck: 'Check', colStatus: 'Met', colRef: 'evidence reference',
     notOfficial: 'A readiness aid, not an official instrument. The authoritative text is the Annex as published in Kuwait Al Youm issue 1785.'
   },
   ar: {
     title: 'قائمة تحقق ميدانية للضوابط الوطنية الأساسية',
+    join: '، ', comma: '، ',
     forRole: (r) => (r.startsWith('ال') ? `لل${r.slice(2)}` : `لـ${r}`),
-    intro: 'لكل بند سطر مرتب بحسب تسلسل العمل، فأشر إلى ما هو متحقق اليوم وسجل موضع الدليل ثم انقل الباقي إلى التقييم.',
-    assignment: 'توزيع المسؤوليات اجتهاد هذه الأداة، فالملحق لا يسمي أدوارا عدا ما يوجبه الضابط GOV-1 من تعيين مدير وتوثيق المسؤوليات.',
+    intro: 'لكل بند سطر والبنود مرتبة بحسب تسلسل العمل، فضع علامة أمام ما تحقق اليوم واكتب موضع دليله، ثم انقل الباقي إلى التقييم.',
+    assignment: 'توزيع المسؤوليات اجتهاد هذه الأداة، فالملحق لا يسمي أدوارا إلا ما يوجبه الضابط GOV-1 من تعيين مدير وتوثيق المسؤوليات.',
     entity: 'الجهة', assessor: 'القائم بالتقييم', date: 'التاريخ',
     scope: (c, k) => `${count(c, 'control')} و${count(k, 'check')}`,
     phase: 'المرحلة', evidence: 'الأدلة الواجب جمعها',
@@ -194,7 +190,7 @@ export function renderChecklist(options = {}) {
   const out = [];
 
   const roleName = options.role && getRole(options.role) ? L(getRole(options.role), 'name') : null;
-  out.push(`# ${t.title}${roleName ? ` \u00b7 ${t.forRole(roleName)}` : ''}`);
+  out.push(`# ${t.title}${roleName ? `${t.join}${t.forRole(roleName)}` : ''}`);
   out.push('');
   out.push(`_${t.scope(list.controls, list.checks)}_`);
   out.push('');
@@ -215,11 +211,11 @@ export function renderChecklist(options = {}) {
       out.push('');
     }
     for (const c of s.controls) {
-      out.push(`### ${c.id} \u00b7 ${L(c, 'title')}`);
+      out.push(`### ${c.id} ${L(c, 'title')}`);
       const tags = [`${t.phase} ${c.phase}`];
       if (c.nationalObligation) tags.push(`**${t.national}**`);
       out.push('');
-      out.push(`_${tags.join(' \u00b7 ')}_`);
+      out.push(`_${tags.join(t.comma)}_`);
       out.push('');
       const checks = ar ? c.checksAr : c.checks;
       checks.forEach((text, i) => {
@@ -229,7 +225,7 @@ export function renderChecklist(options = {}) {
       out.push('');
       out.push(`**${t.evidence}**`);
       out.push('');
-      for (const e of (ar ? c.evidenceAr : c.evidence)) out.push(`- [ ] ${e}  \u2014  ${t.colRef}: ______________`.replace('\u2014', '\u00b7'));
+      for (const e of (ar ? c.evidenceAr : c.evidence)) out.push(`- [ ] ${e}${t.comma}${t.colRef}: ______________`);
       out.push('');
     }
   }

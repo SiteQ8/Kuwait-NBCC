@@ -13,6 +13,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://knbcc.3li.info/"/>
   </url>
   <url>
+    <loc>https://knbcc.3li.info/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knbcc.3li.info/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knbcc.3li.info/about/en/"/>
+  </url>
+  <url>
+    <loc>https://knbcc.3li.info/about/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://knbcc.3li.info/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://knbcc.3li.info/about/en/"/>
+  </url>
+  <url>
     <loc>https://knbcc.3li.info/pdf/checklist.ar.pdf</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://knbcc.3li.info/pdf/checklist.ar.pdf"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://knbcc.3li.info/pdf/checklist.en.pdf"/>

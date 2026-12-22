@@ -29,7 +29,7 @@ export const CLOUD = [
     requirement:
       'Entities MUST ensure the Cloud Service Provider (CSP) is authorized to operate in the State of Kuwait in accordance with regulations issued by the relevant national authorities',
         requirementAr:
-      'يجب على الجهات التأكد من أن مزود الخدمة السحابية مرخص له بالعمل في دولة الكويت وفقا للوائح الصادرة عن الجهات الوطنية المختصة',
+      'يجب على الجهات التأكد من أن مزود الخدمة السحابية مرخص له بالعمل في دولة الكويت وفقا للوائح الصادرة عن الجهات الوطنية المختصة.',
 beyondAnnex: [2],
 nationalObligation: {
   en: 'The cloud provider must be licensed to operate in the State of Kuwait under the relevant national authorities.',
@@ -42,7 +42,7 @@ checks: [
     ],
     checksAr: [
       'كل مزود خدمة سحابية مستخدم مرخص له بالعمل في دولة الكويت.',
-      'يتحقق من الترخيص مقابل اللوائح الصادرة عن الجهات الوطنية المختصة.',
+      'يتحقق من الترخيص وفق اللوائح الصادرة عن الجهات الوطنية المختصة.',
       'يوثق التحقق قبل التعاقد مع المزود.'
     ],
     evidence: [
@@ -53,7 +53,7 @@ checks: [
     evidenceAr: [
       'نسخة من ترخيص المزود أو تصريحه',
       'مذكرة التحقق ضمن ملف المشتريات',
-      'مدخل في سجل المزودين يربط بوثيقة الترخيص'
+      'مدخل في سجل المزودين مرتبط بوثيقة الترخيص'
     ],
     cadence: 'per engagement',
     effort: 'low',
@@ -82,7 +82,7 @@ checks: [
     checksAr: [
       'يقيم الوضع الأمني للمزود قبل اختياره.',
       'يراجع التقييم الشهادات الأمنية الدولية المستقلة السارية.',
-      'تواريخ سريان الشهادات تفحص وتوثق.'
+      'تفحص تواريخ سريان الشهادات وتوثق.'
     ],
     evidence: [
       'Certification copies such as ISO 27001, SOC 2 Type II or CSA STAR Level 2',
@@ -104,14 +104,14 @@ checks: [
     id: 'CLD-3',
     fn: 'CLD',
     title: 'Right to Audit (Third-Party Assurance)',
-    titleAr: 'حق التدقيق (تأكيدات الأطراف الخارجية)',
+    titleAr: 'حق التدقيق (تأكيدات الجهات الخارجية)',
     purpose: 'Preserve assurance over a shared environment without physical inspection.',
     purposeAr: 'الحصول على تأكيد بشأن البيئة المشتركة دون الحاجة إلى زيارة ميدانية.',
     purposeSource: 'editorial',
     requirement:
       'Contracts MUST include a "Right to Audit." To protect the security of multi-tenant environments, this right is exercised by the Entity reviewing the CSP\u2019s independent Third-Party Audit Reports (e.g., SOC 2, C5) rather than conducting physical data center visits.',
         requirementAr:
-      'يجب أن تتضمن العقود حق التدقيق، وحماية لأمن البيئات متعددة المستأجرين يمارس هذا الحق بمراجعة الجهة لتقارير التدقيق المستقلة الصادرة عن طرف ثالث لدى المزود مثل SOC 2 وC5 بدلا من إجراء زيارات مادية لمراكز البيانات.',
+      'يجب أن تتضمن العقود حق التدقيق، وحماية لأمن البيئات متعددة المستأجرين تمارس الجهة هذا الحق بمراجعة تقارير التدقيق المستقلة التي أعدتها جهة خارجية عن المزود مثل SOC 2 وC5 بدلا من زيارة مراكز البيانات ميدانيا.',
 checks: [
       'Every cloud contract includes a right to audit clause.',
       'The right is exercised by reviewing independent third party audit reports.',
@@ -119,8 +119,8 @@ checks: [
     ],
     checksAr: [
       'يتضمن كل عقد سحابي بندا بحق التدقيق.',
-      'يمارس الحق عبر مراجعة تقارير تدقيق مستقلة من طرف ثالث.',
-      'تطلب التقارير وتراجع بدلا من السعي لزيارة مراكز البيانات ماديا.'
+      'يمارس الحق بمراجعة تقارير تدقيق مستقلة أعدتها جهة خارجية.',
+      'تطلب التقارير وتراجع بدلا من زيارة مراكز البيانات ميدانيا.'
     ],
     evidence: [
       'Contract clause reference for each cloud agreement',
@@ -129,7 +129,7 @@ checks: [
     ],
     evidenceAr: [
       'مرجع البند التعاقدي لكل اتفاقية سحابية',
-      'أحدث تقرير تدقيق من طرف ثالث محفوظ مثل SOC 2 أو C5',
+      'أحدث تقرير تدقيق محفوظ من جهة خارجية مثل SOC 2 أو C5',
       'مذكرة مراجعة تسجل الملاحظات وكيفية معالجتها'
     ],
     cadence: 'annual',
@@ -149,7 +149,7 @@ checks: [
     requirement:
       'Contracts MUST include a commitment from the CSP to notify the Entity of a confirmed data incident without undue delay to allow for accurate investigation and reporting.',
         requirementAr:
-      'يجب أن تتضمن العقود التزاما من مزود الخدمة السحابية بإخطار الجهة بأي حادث مؤكد يمس البيانات دون تأخير غير مبرر بما يتيح التحقيق والإبلاغ على نحو دقيق.',
+      'يجب أن تتضمن العقود التزاما من مزود الخدمة السحابية بإخطار الجهة بأي حادث مؤكد يمس البيانات دون تأخير غير مبرر حتى يمكن التحقيق فيه والإبلاغ عنه بدقة.',
 beyondAnnex: [2],
 checks: [
       'Every cloud contract commits the provider to notify the entity of a confirmed data incident.',
@@ -159,7 +159,7 @@ checks: [
     checksAr: [
       'يلزم كل عقد سحابي المزود بإخطار الجهة عند تأكد وقوع حادث يمس البيانات.',
       'يشترط الالتزام الإخطار دون تأخير غير مبرر.',
-      'مسار الإخطار يغذي آلية الحوادث لدى الجهة وفق الضابط RS-1.'
+      'يدخل إخطار المزود في آلية الحوادث لدى الجهة وفق الضابط RS-1.'
     ],
     evidence: [
       'Contract clause reference for each cloud agreement',
@@ -183,7 +183,7 @@ checks: [
     title: 'Data Ownership & Exit',
     titleAr: 'ملكية البيانات وإنهاء الخدمة',
     purpose: 'Keep ownership with the entity and keep exit technically possible.',
-    purposeAr: 'إبقاء ملكية البيانات لدى الجهة وإبقاء إنهاء الخدمة ممكنا من الناحية التقنية.',
+    purposeAr: 'بقاء ملكية البيانات للجهة وإمكان إنهاء الخدمة من الناحية التقنية.',
     purposeSource: 'editorial',
     requirement:
       'The contract MUST explicitly state that the Entity retains exclusive ownership of their data. The CSP MUST provide tools or standard APIs to allow the Entity to retrieve their data upon contract termination.',
@@ -197,8 +197,8 @@ checks: [
     ],
     checksAr: [
       'ينص العقد صراحة على احتفاظ الجهة بالملكية الحصرية لبياناتها.',
-      'يوفر المزود أدوات أو واجهات برمجية قياسية لاسترجاع البيانات عند الإنهاء.',
-      'مسار الاسترجاع محدد ومفهوم قبل الحاجة إليه.'
+      'يوفر المزود أدوات أو واجهات برمجية قياسية لاسترجاع البيانات عند إنهاء العقد.',
+      'طريقة الاسترجاع محددة ومعروفة قبل الحاجة إليها.'
     ],
     evidence: [
       'Ownership clause reference for each cloud agreement',
@@ -207,7 +207,7 @@ checks: [
     ],
     evidenceAr: [
       'مرجع بند الملكية لكل اتفاقية سحابية',
-      'مسار تصدير موثق أو واجهة برمجية للبيانات المحفوظة',
+      'طريقة موثقة لتصدير البيانات المحفوظة أو واجهة برمجية لها',
       'مذكرة خطة الخروج ضمن سجل المزودين'
     ],
     cadence: 'per engagement',
@@ -222,7 +222,7 @@ checks: [
     title: 'Service Level Agreements (SLAs)',
     titleAr: 'اتفاقيات مستوى الخدمة (SLA)',
     purpose: 'Fix availability expectations and the remedy for missing them.',
-    purposeAr: 'تثبيت التوقعات بشأن الإتاحة وتحديد التعويض عند الإخلال بها.',
+    purposeAr: 'تحديد الإتاحة المتوقعة والتعويض عند الإخلال بها.',
     purposeSource: 'editorial',
     requirement:
       'Contracts MUST define Service Level Agreements (SLAs) for availability. The agreement SHOULD include financial remedies (service credits) for failure to meet these standards.',
@@ -247,7 +247,7 @@ checks: [
     evidenceAr: [
       'جدول اتفاقية مستوى الخدمة لكل اتفاقية سحابية',
       'شروط أرصدة الخدمة',
-      'تقارير الإتاحة عن فترة التقرير'
+      'تقارير الإتاحة عن الفترة'
     ],
     cadence: 'annual',
     effort: 'low',
@@ -303,12 +303,12 @@ checks: [
     title: 'Cloud Asset Inventory',
     titleAr: 'حصر الأصول السحابية',
     purpose: 'Keep a live view of cloud resources and what they hold.',
-    purposeAr: 'الاحتفاظ برؤية آنية للموارد السحابية ولما تحتويه.',
+    purposeAr: 'معرفة الموارد السحابية وما تحتويه أولا بأول.',
     purposeSource: 'editorial',
     requirement:
       'Maintain a real-time inventory of cloud resources. Use programmatic resource tagging to identify the Data Classification (Public, Restricted, Sensitive) and Business Owner of each resource.',
         requirementAr:
-      'تحفظ الجهة حصرا آنيا لموارد السحابة، وتستخدم الوسم البرمجي للموارد لتحديد تصنيف البيانات لكل مورد بوصفه عاما أو مقيدا أو حساسا وتحديد مالكه من جهة الأعمال.',
+      'تحفظ الجهة حصرا لموارد السحابة يحدث لحظة بلحظة، وتستخدم الوسم البرمجي للموارد لتحديد تصنيف البيانات لكل مورد بوصفه عاما أو مقيدا أو حساسا وتحديد مالكه من جهة الأعمال.',
 checks: [
       'A real time inventory of cloud resources is maintained.',
       'Programmatic resource tagging is in use.',
@@ -316,7 +316,7 @@ checks: [
       'Tags identify the business owner of each resource.'
     ],
     checksAr: [
-      'يحفظ حصر آني لموارد السحابة.',
+      'يحفظ حصر لموارد السحابة يحدث لحظة بلحظة.',
       'تستخدم الوسوم البرمجية للموارد.',
       'تبين الوسوم تصنيف بيانات كل مورد بوصفه عاما أو مقيدا أو حساسا.',
       'تبين الوسوم مالك المورد من جهة الأعمال.'
@@ -327,7 +327,7 @@ checks: [
       'Report of untagged or non compliant resources and their remediation'
     ],
     evidenceAr: [
-      'تصدير الحصر من مزود السحابة أو من أداة لمتابعة الوضع السحابي',
+      'نسخة من الحصر من مزود السحابة أو من أداة تتابع أمن السحابة',
       'وثيقة معيار الوسم',
       'تقرير الموارد غير الموسومة أو غير الممتثلة وما اتخذ لمعالجتها'
     ],
@@ -343,12 +343,12 @@ checks: [
     title: 'MFA for Cloud Consoles',
     titleAr: 'المصادقة متعددة العوامل للوحات التحكم السحابية',
     purpose: 'Protect the highest value credentials in the environment.',
-    purposeAr: 'حماية أثمن بيانات الاعتماد في البيئة.',
+    purposeAr: 'حماية أهم بيانات الدخول في البيئة.',
     purposeSource: 'editorial',
     requirement:
       'Multi-Factor Authentication (MFA) MUST be enforced for all users with administrative access to the Cloud Management Console and root accounts.',
         requirementAr:
-      'يجب فرض المصادقة متعددة العوامل على جميع المستخدمين ذوي الوصول الإداري إلى لوحة الإدارة السحابية وعلى الحسابات الجذرية.',
+      'يجب فرض المصادقة متعددة العوامل على جميع المستخدمين ذوي الوصول الإداري إلى لوحة الإدارة السحابية وعلى حسابات الجذر.',
 beyondAnnex: [2],
 checks: [
       'MFA is enforced for every user with administrative access to the cloud management console.',
@@ -357,7 +357,7 @@ checks: [
     ],
     checksAr: [
       'المصادقة متعددة العوامل مفروضة على كل مستخدم له وصول إداري إلى لوحة الإدارة السحابية.',
-      'المصادقة متعددة العوامل مفروضة على الحسابات الجذرية.',
+      'المصادقة متعددة العوامل مفروضة على حسابات الجذر.',
       'يفرض ذلك بإعدادات تقنية لا بالتعليمات وحدها.'
     ],
     evidence: [
@@ -368,7 +368,7 @@ checks: [
     evidenceAr: [
       'سياسة فرض المصادقة متعددة العوامل من مزود الهوية السحابي',
       'تقرير يعدد كل مدير للوحة الإدارة وحالة المصادقة متعددة العوامل لديه',
-      'ما يثبت حماية الحساب الجذري بما في ذلك أي إجراء للوصول الطارئ'
+      'ما يثبت حماية حساب الجذر ومنه أي إجراء للوصول الطارئ'
     ],
     cadence: 'continuous',
     effort: 'low',
@@ -382,21 +382,21 @@ checks: [
     title: 'Service Account Hygiene',
     titleAr: 'سلامة حسابات الخدمة',
     purpose: 'Prevent credential theft through long lived non human identities.',
-    purposeAr: 'منع سرقة بيانات الاعتماد عبر الهويات غير البشرية طويلة الأمد.',
+    purposeAr: 'منع سرقة بيانات الدخول من الهويات غير البشرية طويلة الأمد.',
     purposeSource: 'editorial',
     requirement:
       'Service Accounts (non-human identities) MUST NOT be used for interactive human login. Keys for service accounts SHOULD be rotated periodically based on risk, or managed via automated identity federation (e.g., OIDC) to prevent credential theft.',
         requirementAr:
-      'لا يجوز استخدام حسابات الخدمة، أي الهويات غير البشرية، في الدخول التفاعلي البشري، وينبغي تدوير مفاتيح حسابات الخدمة دوريا بناء على المخاطر أو إدارتها عبر اتحاد هوية آلي مثل OIDC منعا لسرقة بيانات الاعتماد.',
+      'لا يجوز أن يدخل الأشخاص دخولا تفاعليا بحسابات الخدمة، أي الهويات غير البشرية، وينبغي تجديد مفاتيحها دوريا بناء على المخاطر أو إدارتها باتحاد هويات آلي مثل OIDC منعا لسرقة بيانات الدخول.',
 checks: [
       'Service accounts are not used for interactive human login.',
       'Service account keys are rotated periodically based on risk, or federation removes the need for static keys.',
       'Automated identity federation such as OIDC is used where available.'
     ],
     checksAr: [
-      'لا تستخدم حسابات الخدمة للدخول التفاعلي البشري.',
-      'تجدد مفاتيح حسابات الخدمة دوريا بحسب المخاطر أو يستعاض عنها باتحاد الهوية بدل المفاتيح الثابتة.',
-      'يستخدم اتحاد الهوية الآلي مثل OIDC حيثما توفر.'
+      'لا يدخل الأشخاص دخولا تفاعليا بحسابات الخدمة.',
+      'تجدد مفاتيح حسابات الخدمة دوريا بحسب المخاطر، أو يغني اتحاد الهويات عن المفاتيح الثابتة.',
+      'يستخدم اتحاد الهويات الآلي مثل OIDC حيثما توفر.'
     ],
     evidence: [
       'Service account register with key age or federation status',
@@ -404,9 +404,9 @@ checks: [
       'Key rotation records or federation configuration'
     ],
     evidenceAr: [
-      'سجل حسابات الخدمة مع عمر المفاتيح أو حالة اتحاد الهوية',
-      'نص السياسة الذي يحظر الاستخدام التفاعلي لحسابات الخدمة',
-      'سجلات تجديد المفاتيح أو إعداد اتحاد الهوية'
+      'سجل حسابات الخدمة مع عمر المفاتيح أو حالة اتحاد الهويات',
+      'نص السياسة الذي يمنع الدخول التفاعلي بحسابات الخدمة',
+      'سجلات تجديد المفاتيح أو إعدادات اتحاد الهويات'
     ],
     cadence: 'quarterly',
     effort: 'medium',
@@ -420,12 +420,12 @@ checks: [
     title: 'Encryption by Default',
     titleAr: 'التشفير الافتراضي',
     purpose: 'Ensure stored data is unreadable without the key.',
-    purposeAr: 'ضمان عدم إمكانية قراءة البيانات المخزنة دون المفتاح.',
+    purposeAr: 'ضمان ألا تقرأ البيانات المخزنة دون المفتاح.',
     purposeSource: 'editorial',
     requirement:
       'All data at rest in the cloud MUST be encrypted. Entities SHOULD utilize the CSP\u2019s default encryption (platform-managed keys) as a minimum standard. For Sensitive data, Entities MAY opt for Customer-Managed Encryption Keys (CMEK) on cloud, based on a risk assessment. In accordance with Decision (1) of 2025.',
         requirementAr:
-      'يجب تشفير جميع البيانات المحفوظة في السحابة، وينبغي أن تستخدم الجهات التشفير الافتراضي لدى مزود الخدمة السحابية أي المفاتيح المدارة من المنصة بوصفه حدا أدنى، أما البيانات الحساسة فيجوز أن تختار الجهات لها مفاتيح تشفير يديرها العميل في السحابة بناء على تقييم للمخاطر، وذلك وفقا للقرار رقم 1 لسنة 2025.',
+      'يجب تشفير جميع البيانات المحفوظة في السحابة، وينبغي أن تستخدم الجهات على الأقل التشفير الافتراضي لدى مزود الخدمة السحابية، أي المفاتيح التي تديرها المنصة، أما البيانات الحساسة فيجوز أن تختار الجهات لها مفاتيح تشفير يديرها العميل في السحابة بناء على تقييم للمخاطر، وذلك وفقا للقرار رقم 1 لسنة 2025.',
 nationalObligation: {
   en: 'Key management for sensitive data follows Decision No. 1 of 2025.',
   ar: 'تتبع إدارة مفاتيح البيانات الحساسة القرار رقم 1 لسنة 2025.'
@@ -438,8 +438,8 @@ checks: [
     ],
     checksAr: [
       'كل البيانات المحفوظة في السحابة مشفرة.',
-      'تستخدم المفاتيح التي تديرها المنصة كحد أدنى.',
-      'استخدام مفاتيح تشفير يديرها العميل للبيانات الحساسة يقرر بناء على تقييم للمخاطر.',
+      'تستخدم على الأقل المفاتيح التي تديرها المنصة.',
+      'يقرر استخدام مفاتيح تشفير يديرها العميل للبيانات الحساسة بناء على تقييم للمخاطر.',
       'النهج متوائم مع القرار رقم 1 لسنة 2025.'
     ],
     evidence: [
@@ -448,9 +448,9 @@ checks: [
       'Risk assessment supporting the CMEK decision for Sensitive data'
     ],
     evidenceAr: [
-      'تقرير حالة التشفير عبر خدمات التخزين وقواعد البيانات والنسخ الاحتياطي',
+      'تقرير حالة التشفير في خدمات التخزين وقواعد البيانات والنسخ الاحتياطي',
       'مذكرة نهج إدارة المفاتيح لكل بيئة',
-      'تقييم المخاطر الداعم لقرار المفاتيح المدارة من العميل للبيانات الحساسة'
+      'تقييم المخاطر الذي بني عليه قرار المفاتيح التي يديرها العميل للبيانات الحساسة'
     ],
     cadence: 'continuous',
     effort: 'low',
@@ -494,7 +494,7 @@ checks: [
     evidenceAr: [
       'إعداد المنطقة الجغرافية لكل خدمة تحتفظ بمحتوى العميل',
       'البند التعاقدي الخاص بموقع البيانات',
-      'مواءمة بين مجموعات البيانات والمناطق مع تصنيف كل منها'
+      'جدول يربط مجموعات البيانات بالمناطق مع تصنيف كل منها'
     ],
     cadence: 'annual',
     effort: 'medium',
@@ -513,7 +513,7 @@ checks: [
     requirement:
       'Residency requirements apply to Customer Content. Operational Metadata (e.g., project IDs, billing logs, system status, and IP addresses) can be processed globally to ensure platform security, reliability, and accurate billing. Entities must ensure that metadata identifiers (such as Project IDs, folder names and labels) remain non-sensitive.',
         requirementAr:
-      'تسري متطلبات توطين البيانات على محتوى العميل، أما البيانات الوصفية التشغيلية مثل معرفات المشاريع وسجلات الفوترة وحالة الأنظمة وعناوين بروتوكول الإنترنت فيمكن معالجتها عالميا ضمانا لأمن المنصة وموثوقيتها ودقة الفوترة، وعلى الجهات التأكد من بقاء معرفات البيانات الوصفية مثل معرفات المشاريع وأسماء المجلدات والوسوم غير حساسة.',
+      'تسري متطلبات توطين البيانات على محتوى العميل، أما البيانات الوصفية التشغيلية مثل معرفات المشاريع وسجلات الفوترة وحالة الأنظمة وعناوين بروتوكول الإنترنت فيمكن معالجتها في أي مكان من العالم ضمانا لأمن المنصة وموثوقيتها ودقة الفوترة، وعلى الجهات التأكد من بقاء معرفات البيانات الوصفية مثل معرفات المشاريع وأسماء المجلدات والوسوم غير حساسة.',
 beyondAnnex: [4],
 checks: [
       'The entity distinguishes Customer Content from Operational Metadata in its records.',
@@ -535,7 +535,7 @@ checks: [
       'Remediation record for identifiers that had to be renamed'
     ],
     evidenceAr: [
-      'عرف التسمية والوسم الذي يحظر النصوص الحساسة',
+      'قواعد التسمية والوسم التي تمنع النصوص الحساسة',
       'مراجعة لأسماء المشاريع والمجلدات والوسوم القائمة',
       'محضر معالجة المعرفات التي لزم تغيير أسمائها'
     ],
@@ -556,7 +556,7 @@ checks: [
     requirement:
       'Cloud storage resources (e.g., object storage buckets) MUST be configured to block public access by default. Public exposure MUST be an explicit, documented exception approved by the data owner.',
         requirementAr:
-      'يجب تهيئة موارد التخزين السحابي مثل حاويات تخزين الكائنات لحجب الوصول العام افتراضيا، ويجب أن يكون أي كشف للعموم استثناء صريحا وموثقا ومعتمدا من مالك البيانات.',
+      'يجب تهيئة موارد التخزين السحابي مثل حاويات تخزين الكائنات لحجب الوصول العام افتراضيا، ويجب أن تكون إتاحة أي مورد للعموم استثناء صريحا وموثقا يعتمده مالك البيانات.',
 beyondAnnex: [1],
 checks: [
       'Cloud storage resources block public access by default.',
@@ -577,7 +577,7 @@ checks: [
     ],
     evidenceAr: [
       'سياسة المؤسسة أو إعداد الحساب الذي يفرض حجب الوصول العام',
-      'تقرير فحص يعدد أي تخزين يمكن بلوغه من العموم',
+      'تقرير فحص يبين كل تخزين يصل إليه العموم',
       'سجلات الاستثناءات المعتمدة مع تسمية مالك البيانات'
     ],
     cadence: 'continuous',
@@ -597,7 +597,7 @@ checks: [
     requirement:
       'Enable audit logging for cloud projects. Logs MUST capture "Admin Activity" (configuration changes) and "Data Access" (who accessed data) for sensitive workloads. Retain logs for a minimum of 12 months.',
         requirementAr:
-      'تفعل الجهة تسجيل التدقيق لمشاريع السحابة، ويجب أن تلتقط السجلات النشاط الإداري أي تغييرات التهيئة والوصول إلى البيانات أي من اطلع عليها بالنسبة لأحمال العمل الحساسة، وتحفظ السجلات اثني عشر شهرا كحد أدنى.',
+      'تفعل الجهة سجلات التدقيق لمشاريع السحابة، ويجب أن تبين السجلات النشاط الإداري، أي تغييرات الإعدادات، والوصول إلى البيانات، أي من اطلع عليها، في أحمال العمل الحساسة، وتحفظ السجلات اثني عشر شهرا على الأقل.',
 checks: [
       'Audit logging is enabled for cloud projects.',
       'Logs capture admin activity covering configuration changes.',
@@ -605,10 +605,10 @@ checks: [
       'Cloud logs are retained for a minimum of 12 months.'
     ],
     checksAr: [
-      'تسجيل التدقيق مفعل لمشاريع السحابة.',
-      'تلتقط السجلات النشاط الإداري شاملا تغييرات التهيئة.',
-      'تلتقط السجلات الوصول إلى البيانات في أحمال العمل الحساسة.',
-      'تحفظ سجلات السحابة اثني عشر شهرا كحد أدنى.'
+      'سجلات التدقيق مفعلة لمشاريع السحابة.',
+      'تبين السجلات النشاط الإداري ومنه تغييرات الإعدادات.',
+      'تبين السجلات الوصول إلى البيانات في أحمال العمل الحساسة.',
+      'تحفظ سجلات السحابة اثني عشر شهرا على الأقل.'
     ],
     evidence: [
       'Audit log configuration per project or subscription',
@@ -616,9 +616,9 @@ checks: [
       'Sample query demonstrating admin activity and data access capture'
     ],
     evidenceAr: [
-      'إعداد سجل التدقيق لكل مشروع أو اشتراك',
+      'إعدادات سجل التدقيق لكل مشروع أو اشتراك',
       'ما يثبت إعداد الحفظ لاثني عشر شهرا على الأقل',
-      'استعلام نموذجي يبين التقاط النشاط الإداري والوصول إلى البيانات'
+      'نموذج استعلام يبين تسجيل النشاط الإداري والوصول إلى البيانات'
     ],
     cadence: 'continuous',
     effort: 'medium',
@@ -632,12 +632,12 @@ checks: [
     title: 'Secure Connectivity',
     titleAr: 'الاتصال الآمن',
     purpose: 'Protect traffic in transit and keep management planes off the open internet.',
-    purposeAr: 'حماية البيانات أثناء نقلها وإبعاد واجهات الإدارة عن الإنترنت المفتوح.',
+    purposeAr: 'حماية البيانات أثناء نقلها وإبعاد واجهات الإدارة عن الإنترنت العام.',
     purposeSource: 'editorial',
     requirement:
       'All traffic between the entity and the cloud provider MUST be encrypted in transit using industry-standard protocols (e.g., TLS 1.2 or higher). Management interfaces MUST NOT be exposed directly to the public internet; use secure bastions, VPNs, or Identity-Aware Proxies.',
         requirementAr:
-      'يجب تشفير كل حركة البيانات بين الجهة ومزود الخدمة السحابية أثناء النقل باستخدام بروتوكولات قياسية في الصناعة مثل TLS 1.2 فأعلى، ولا يجوز كشف واجهات الإدارة مباشرة على الإنترنت العام، بل تستخدم مضيفات وسيطة آمنة أو شبكات خاصة افتراضية أو وكلاء واعين بالهوية.',
+      'يجب تشفير كل حركة البيانات بين الجهة ومزود الخدمة السحابية أثناء النقل ببروتوكولات معيارية متعارف عليها مثل TLS 1.2 فأعلى، ولا يجوز كشف واجهات الإدارة مباشرة على الإنترنت العام، بل يوصل إليها بخادم وسيط آمن أو بشبكة خاصة افتراضية أو بوسيط يتحقق من الهوية (Identity-Aware Proxy).',
 checks: [
       'All traffic between the entity and the cloud provider is encrypted in transit.',
       'Encryption uses industry standard protocols such as TLS 1.2 or higher.',
@@ -646,9 +646,9 @@ checks: [
     ],
     checksAr: [
       'كل حركة البيانات بين الجهة ومزود السحابة مشفرة أثناء النقل.',
-      'يستخدم التشفير بروتوكولات قياسية في الصناعة مثل TLS 1.2 فأعلى.',
+      'يستخدم التشفير بروتوكولات معيارية متعارف عليها مثل TLS 1.2 فأعلى.',
       'واجهات الإدارة غير مكشوفة مباشرة على الإنترنت العام.',
-      'يمر الوصول إلى واجهات الإدارة عبر مضيف وسيط أو شبكة خاصة افتراضية أو وكيل واع بالهوية.'
+      'يمر الوصول إلى واجهات الإدارة بخادم وسيط أو شبكة خاصة افتراضية أو وسيط يتحقق من الهوية.'
     ],
     evidence: [
       'TLS configuration and version report for entity to cloud paths',
@@ -657,10 +657,10 @@ checks: [
       'External scan confirming no exposed management endpoints'
     ],
     evidenceAr: [
-      'تقرير إعداد وإصدار TLS لمسارات الاتصال بين الجهة والسحابة',
+      'تقرير إعدادات TLS وإصداره في الاتصال بين الجهة والسحابة',
       'سياسة الشبكة التي تبين تقييد واجهات الإدارة',
-      'إعداد المضيف الوسيط أو الشبكة الخاصة الافتراضية أو الوكيل الواعي بالهوية',
-      'فحص خارجي يؤكد عدم وجود نقاط إدارة مكشوفة'
+      'إعدادات الخادم الوسيط أو الشبكة الخاصة الافتراضية أو الوسيط الذي يتحقق من الهوية',
+      'فحص خارجي يؤكد أنه لا توجد واجهات إدارة مكشوفة'
     ],
     cadence: 'continuous',
     effort: 'medium',

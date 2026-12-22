@@ -102,7 +102,7 @@ const T = {
     thControl: 'Control', thTitle: 'Title', thImpl: 'Implementation',
     thNeeded: 'Artifacts needed', thArtifact: 'Artifact', thCollected: 'Collected',
     thAge: 'Age', thCadence: 'Cadence', days: 'days',
-    footGen: 'generated this report from a local assessment file. No data left the machine that produced it.',
+    footGen: 'made this report from a local assessment file. No data left the machine.',
     footSrc: (d, g, p) => `Source of truth is Annex (1) to ${d}, published in ${g} on ${p}.`,
     footNot: (a) => `This report is a readiness aid and is not a determination of compliance by the ${a}.`,
     severity: { high: 'high', medium: 'medium', low: 'low' },
@@ -119,14 +119,14 @@ const T = {
     dir: 'rtl', locale: 'ar-KW-u-nu-latn',
     reportTitle: (n) => `تقرير جاهزية ${n} للضوابط الوطنية الأساسية`,
     kicker: (d) => `الملحق الأول من ${d}`,
-    subtitle: 'الجاهزية مقابل الحد الأدنى الوطني الصادر عن المركز الوطني للأمن السيبراني.',
-    assessed: 'تاريخ التقييم', assessor: 'جهة التقييم', deadline: 'الموعد النهائي', band: 'المستوى',
+    subtitle: 'جاهزية الجهة للحد الأدنى الوطني الصادر عن المركز الوطني للأمن السيبراني.',
+    assessed: 'تاريخ التقييم', assessor: 'القائم بالتقييم', deadline: 'الموعد النهائي', band: 'المستوى',
     unnamed: 'جهة دون اسم', notRecorded: 'غير مسجل',
     standsH: 'الوضع الحالي للجهة',
-    standsP: 'نسبة التطبيق تحسب ما طبق فعلا وحده، أما الوضع القابل للإثبات فيضيف إليه ما يغطيه استثناء صحيح ساري المفعول وفق الضابط GOV-2.',
-    implementation: 'نسبة التطبيق', posture: 'الوضع القابل للإثبات',
+    standsP: 'تحسب نسبة التطبيق ما طبق فعلا وحده، أما النسبة مع الاستثناءات المعتمدة فتضيف إليه ما يغطيه استثناء صحيح ساري المفعول وفق الضابط GOV-2.',
+    implementation: 'نسبة التطبيق', posture: 'مع الاستثناءات المعتمدة',
     controlsMet: 'ضوابط مستوفاة بالكامل', controlsGap: 'ضوابط دون تغطية',
-    coverage: 'نسبة تغطية التقييم',
+    coverage: 'نسبة ما أجيب عنه',
     windowLead: (n) => `بقي ${count(n, 'day')} من مهلة الامتثال.`,
     windowOver: (n) => `مضى ${count(n, 'day')} على الموعد النهائي.`,
     windowSub: (p, d, e) => `نشر في ${p} ويستحق في ${d}، وقد انقضى ${e}٪ من المدة`,
@@ -134,12 +134,12 @@ const T = {
     functionP: 'يصنف القسم الخامس من الملحق هذه الضوابط في وظائف الإطار الست، ويضاف إليها الملحق أ للحوسبة السحابية.',
     functionMet: (m, t, c) => `استوفي ${m} من ${count(t, 'control')}، واحتسب ${count(c, 'check')}`,
     fixH: 'ما يعالج أولا',
-    fixP: 'مرتبة بحسب ما يفتحه كل ضابط من طريق أمام غيره وقرب مرحلته وحجم ما تبقى منه وقلة كلفة البدء فيه.',
-    unblocks: 'يفتح الطريق أمام', noOpen: 'لا عمل مفتوح، فكل ضابط منطبق مستوفى بالكامل.',
+    fixP: 'مرتبة بحسب عدد الضوابط التي تتوقف على كل منها وقرب مرحلته وحجم ما بقي منه وقلة كلفة البدء فيه.',
+    unblocks: 'يتوقف عليه', noOpen: 'لم يبق عمل، فالضوابط المنطبقة مستوفاة كلها.',
     findingsH: 'الملاحظات',
     findingsP: 'مسائل تتعلق بسجل التقييم نفسه لا بحالة الضوابط، والمدقق يقرأها أولا.',
-    effortLine: (d, w, p) => `يبقى نحو ${count(d, 'workday')} من العمل المفتوح مقابل ${count(w, 'workday')} قبل الموعد النهائي` +
-      (p ? `، وهو ما يحتاج نحو ${p} من مسارات العمل المتوازية` : '') + '.',
+    effortLine: (d, w, p) => `يحتاج المتبقي إلى نحو ${count(d, 'workday')} مقابل ${count(w, 'workday')} قبل الموعد النهائي` +
+      (p ? `، أي إلى نحو ${p} من فرق العمل المتوازية` : '') + '.',
     detailH: 'تفصيل الضوابط',
     detailP: (y) => `كل ضابط منطبق مع الحد الأدنى المطلوب وبنود التحقق التي بني عليها التقييم والأدلة الواجب حفظها ${y} سنوات.`,
     reqL: 'الحد الأدنى المطلوب.', reqWorking: 'ترجمة غير رسمية',
@@ -147,7 +147,7 @@ const T = {
     checksL: 'بنود التحقق', evidenceL: 'الأدلة الواجب حفظها',
     cadence: 'الدورية', effort: 'الجهد', phase: 'المرحلة',
     registerH: 'سجل الأدلة',
-    registerP: (n, c, y) => `يغطي السجل ${count(n, 'evidence')} في الضوابط المنطبقة وعددها ${c}، ويوجب الضابط GOV-5 حفظ السجل ${y} سنوات وتقديمه للمركز عند الطلب، لذا فالنتيجة التي لا يقوم خلفها دليل هي أول ثغرة يجدها التدقيق.`,
+    registerP: (n, c, y) => `يغطي السجل ${count(n, 'evidence')} في الضوابط المنطبقة وعددها ${c}، ويوجب الضابط GOV-5 حفظ السجل ${y} سنوات وتقديمه للمركز عند الطلب، لذلك فالنتيجة التي لا دليل عليها هي أول ما يقف عنده التدقيق.`,
     regProducible: 'مسجل ويمكن تقديمه', regOnFile: 'أدلة محفوظة',
     regStale: 'تجاوزت دوريتها', regClaims: 'ادعي استيفاؤها دون دليل',
     regRange: (a, b) => `جمعت الأدلة المحفوظة بين ${a} و${b}، وتقاس حداثتها بدورية كل ضابط على حدة، فالمراجعة الأسبوعية واعتماد السياسة كل سنتين لا يخضعان لمعيار واحد.`,
@@ -157,7 +157,7 @@ const T = {
     thControl: 'الضابط', thTitle: 'العنوان', thImpl: 'نسبة التطبيق',
     thNeeded: 'الأدلة المطلوبة', thArtifact: 'الدليل', thCollected: 'تاريخ الجمع',
     thAge: 'العمر', thCadence: 'الدورية', days: 'يوما',
-    footGen: 'أنتج هذا التقرير من ملف تقييم محلي، ولم تغادر أي بيانات الجهاز الذي أنتجه.',
+    footGen: 'أعدت هذا التقرير من ملف تقييم محفوظ على الجهاز، ولم تغادر البيانات ذلك الجهاز.',
     footSrc: (d, g, p) => `المرجع هو الملحق الأول من ${d} المنشور في ${g} بتاريخ ${p}.`,
     footNot: (a) => `هذا التقرير أداة للاستعداد وليس حكما بالامتثال من ${a}.`,
     severity: { high: 'مرتفعة', medium: 'متوسطة', low: 'منخفضة' },
@@ -166,10 +166,10 @@ const T = {
       monthly:'شهريا', quarterly:'كل ثلاثة أشهر', continuous:'باستمرار', 'per incident':'عند كل حادث',
       'per engagement':'عند كل تعاقد' },
     noFindings: 'لا ملاحظات، فلكل ضابط منطبق مسؤول وحالة محددة وسجل استثناء صحيح حيثما ادعي استثناء.',
-    waitsOn: 'ينتظر', none: 'لا شيء', thState: 'الحالة', thOpen: 'المفتوح',
+    waitsOn: 'ينتظر', none: 'لا شيء', thState: 'الحالة', thOpen: 'المتبقي',
     owner: 'المسؤول', unassigned: 'غير محدد', target: 'التاريخ المستهدف',
     beyond: 'زائد على الملحق',
-    beyondNote: 'ممارسة سليمة تضيفها الأداة، ولا ينص عليها الملحق.',
+    beyondNote: 'ممارسة جيدة تضيفها الأداة ولا ينص عليها الملحق.',
     edmark: 'تلخيص', edmarkT: 'لا يتضمن الملحق أ عمود الغرض، فهذا التلخيص ليس من نص الملحق.'
   }
 };
@@ -182,6 +182,8 @@ function tr(k, ...a) {
 const isAr = () => L.dir === 'rtl';
 // A figure and its sign belong to the same script.
 const pct = (n) => `${n}${isAr() ? '\u066A' : '%'}`;
+// An identifier in running text never breaks at its hyphen.
+const idText = (id) => `<span class="idt">${esc(id)}</span>`;
 // Control text that exists in both languages.
 const cx = (c, field) => (isAr() && c[`${field}Ar`] ? c[`${field}Ar`] : c[field]);
 
@@ -234,9 +236,9 @@ const REPORT_CSS = `
   table.backlog th, table.backlog td { padding-inline-end: 10px; }
   table.reg { table-layout: fixed; width: 100%; }
 
-  /* Every control is open on paper, since a reader cannot expand one. */
+  /* A control prints as it stands on the screen: open on paper when it was
+     opened before printing, a line in the list when it was not. */
   details { display: block; }
-  details > div { display: block !important; }
 
   footer { break-before: avoid; }
   a { text-decoration: none; color: inherit; }
@@ -244,6 +246,7 @@ const REPORT_CSS = `
 
 
 ${BASE_CSS}
+.idt{white-space:nowrap}
 .masthead{background:var(--blue); color:var(--paper); padding:34px 0 30px}
 .masthead .wrap{display:flex; flex-wrap:wrap; gap:26px; justify-content:space-between; align-items:flex-end}
 .masthead h1{color:var(--paper); max-width:22ch; font-family:var(--display); font-weight:700;
@@ -255,14 +258,15 @@ h2{font-family:var(--display); font-weight:700; letter-spacing:-.012em}
 .masthead dl{margin:0; display:grid; grid-template-columns:auto auto; gap:3px 18px; font-size:.88rem}
 .masthead dt{color:var(--on-blue)}
 .masthead dd{margin:0; font-family:var(--mono); font-variant-numeric:tabular-nums}
+[dir=rtl] .masthead dd,[dir=rtl] .reg .num{font-family:var(--sans)}
 section{padding:34px 0; border-top:1px solid var(--line)}
 section:first-of-type{border-top:none}
 .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px; flex-wrap:wrap}
 .section-head p{margin:0; color:var(--slate); font-size:.92rem; max-width:62ch}
-.headline{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+.headline{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);
   border-top:2px solid var(--ink); border-bottom:1px solid var(--line)}
-.headline > div{background:var(--paper); padding:14px 20px 16px 0; border-inline-start:1px solid var(--line)}
-.headline > div:first-child{border-inline-start:0}
+.headline > div{background:var(--paper); padding-block:14px 16px; padding-inline:18px 14px; border-inline-start:1px solid var(--line)}
+.headline > div:first-child{border-inline-start:0; padding-inline-start:0}
 .headline .v{font-family:var(--mono); font-size:2.05rem; font-variant-numeric:tabular-nums; letter-spacing:-.04em; line-height:1.1}
 .headline .k{font-size:.83rem; color:var(--slate); margin-top:3px}
 .window{background:var(--paper-alt); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px 8px}
@@ -270,7 +274,7 @@ section:first-of-type{border-top:none}
 .fnrow{display:grid; grid-template-columns:118px 1fr 62px; gap:14px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line)}
 .fnrow:last-child{border-bottom:none}
 .fnrow .nm{font-weight:600; font-size:.94rem}
-.fnrow .pc{font-family:var(--mono); font-variant-numeric:tabular-nums; text-align:right; font-size:.95rem}
+.fnrow .pc{font-family:var(--mono); font-variant-numeric:tabular-nums; text-align:end; font-size:.95rem}
 .finding{display:grid; grid-template-columns:64px 74px 1fr; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); font-size:.9rem}
 .finding:last-child{border-bottom:none}
 .finding .fix{color:var(--slate); font-size:.85rem; margin-top:3px}
@@ -291,11 +295,11 @@ details.ctl[open] > summary{padding-bottom:3px}
 .reqlist{margin:7px 0 0 0; padding-inline-start:19px}
 .reqlist li{margin:4px 0}
 .reg{width:100%; border-collapse:collapse; font-size:.88rem; margin-top:4px}
-.reg th{text-align:left; font-weight:600; color:var(--slate); border-bottom:1px solid var(--line-2); padding:7px 10px 7px 0; font-size:.8rem; letter-spacing:.02em; text-transform:uppercase}
-.reg td{padding:7px 10px 7px 0; border-bottom:1px solid var(--line); vertical-align:top}
+.reg th{text-align:start; font-weight:600; color:var(--slate); border-bottom:1px solid var(--line-2); padding-block:7px; padding-inline:0 10px; font-size:.8rem}
+.reg td{padding-block:7px; padding-inline:0 10px; border-bottom:1px solid var(--line); vertical-align:top}
 .reg tr:last-child td{border-bottom:none}
-.reg .num{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
-.reg th.num{text-align:right}
+.reg .num{text-align:end; font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+.reg th.num{text-align:end}
 .official{margin-top:11px; border-top:1px dashed var(--line-2); padding-top:9px}
 .official > b{display:block; font-size:.8rem; color:var(--slate); margin-bottom:5px}
 .official > div{font-size:.86rem; color:var(--slate)}
@@ -304,8 +308,8 @@ details.ctl[open] > summary{padding-bottom:3px}
 [dir=rtl] .masthead h1{ letter-spacing:normal; line-height:1.25 }
 [dir=rtl] .ctl .t{ letter-spacing:normal }
 [dir=rtl] .chk li,[dir=rtl] .req,[dir=rtl] td,[dir=rtl] .finding{ line-height:1.78 }
-.edmark{font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; border:1px solid var(--line-2); border-radius:3px; padding:1px 5px; color:var(--slate); vertical-align:1px}
-.req{background:var(--paper-alt); border-left:3px solid var(--ink); padding:12px 15px; border-radius:0 var(--r) var(--r) 0; font-size:.9rem; margin:0 0 15px}
+.edmark{font-size:.75rem; border:1px solid var(--line-2); border-radius:3px; padding:1px 5px; color:var(--slate); vertical-align:1px}
+.req{background:var(--paper-alt); padding:14px 16px; border-radius:var(--r); font-size:.9rem; margin:0 0 15px}
 .chk{list-style:none; padding:0; margin:0 0 15px}
 .chk li{display:grid; grid-template-columns:26px 1fr 108px; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:.88rem; align-items:start}
 .chk li:last-child{border-bottom:none}
@@ -316,6 +320,8 @@ details.ctl[open] > summary{padding-bottom:3px}
 footer{background:var(--blue); color:var(--on-blue); padding:26px 0; font-size:.85rem}
 footer a{color:var(--paper)}
 @media(max-width:640px){
+  .headline{grid-auto-flow:row; grid-template-columns:repeat(2,minmax(0,1fr))}
+  .headline > div:nth-child(odd){border-inline-start:0; padding-inline-start:0}
   .fnrow{grid-template-columns:96px 1fr 54px; gap:10px}
   .finding{grid-template-columns:1fr; gap:5px}
   .chk li{grid-template-columns:1fr; gap:4px}
@@ -383,12 +389,12 @@ function backlogBlock(plan) {
     .map(
       (b) => `<tr>
       <td><span class="cid">${esc(b.id)}</span></td>
-      <td>${esc(isAr() ? b.titleAr || b.title : b.title)}${b.waitingOn.length ? `<div class="muted" style="font-size:.79rem">${tr('waitsOn')} ${b.waitingOn.map(esc).join(', ')}</div>` : ''}</td>
+      <td>${esc(isAr() ? b.titleAr || b.title : b.title)}${b.waitingOn.length ? `<div class="muted" style="font-size:.79rem">${tr('waitsOn')} ${b.waitingOn.map(idText).join(', ')}</div>` : ''}</td>
       <td>${statusPill(b.state, L.dir === 'rtl' ? 'ar' : 'en')}</td>
       <td class="num">${b.phase}</td>
       <td>${esc(tr('efforts')[b.effort] || b.effort)}</td>
       <td class="num">${b.openChecks}</td>
-      <td>${b.unblocks.length ? b.unblocks.map(esc).join(', ') : `<span class="muted">${tr('none')}</span>`}</td>
+      <td>${b.unblocks.length ? b.unblocks.map(idText).join(', ') : `<span class="muted">${tr('none')}</span>`}</td>
     </tr>`
     )
     .join('');

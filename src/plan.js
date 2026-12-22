@@ -60,7 +60,7 @@ export const PHASES = [
     blurb:
       'Prove the baseline works. Run the tests, complete the self assessment, and assemble the evidence pack that NCSC can ask for.',
     blurbAr:
-      'إثبات فاعلية الضوابط عبر تنفيذ الاختبارات وإتمام التقييم الذاتي وتجهيز حزمة الأدلة التي قد يطلبها المركز.'
+      'إثبات فاعلية الضوابط بتنفيذ الاختبارات وإتمام التقييم الذاتي وتجهيز حزمة الأدلة التي قد يطلبها المركز.'
   }
 ];
 

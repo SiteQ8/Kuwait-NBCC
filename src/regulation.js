@@ -54,7 +54,7 @@ export const FUNCTIONS = [
     name: 'Govern',
     nameAr: 'الحوكمة',
     blurb: 'Establish and monitor the cybersecurity risk management strategy, expectations and policy.',
-    blurbAr: 'وضع استراتيجية إدارة مخاطر الأمن السيبراني والتطلعات والسياسات ومتابعتها.',
+    blurbAr: 'وضع استراتيجية إدارة مخاطر الأمن السيبراني وتوقعاتها وسياساتها ومتابعتها.',
     color: '#009A44'
   },
   {

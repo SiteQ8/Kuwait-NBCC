@@ -24,7 +24,8 @@ export const FRAMEWORKS = {
     unit: 'subcategory',
     unitPlural: 'subcategories',
     official: true,
-    note: 'Named in Section 1 of the Annex as an alignment reference. Section 5 groups the baseline by CSF function.'
+    note: 'Named in Section 1 of the Annex as an alignment reference. Section 5 groups the baseline by CSF function.',
+    noteAr: 'يذكره القسم الأول من الملحق مرجعا للمواءمة، ويصنف القسم الخامس الضوابط بحسب وظائفه.'
   },
   cis: {
     key: 'cis',
@@ -33,7 +34,8 @@ export const FRAMEWORKS = {
     unit: 'safeguard',
     unitPlural: 'safeguards',
     official: true,
-    note: 'Named in Section 1 of the Annex as an alignment reference.'
+    note: 'Named in Section 1 of the Annex as an alignment reference.',
+    noteAr: 'يذكره القسم الأول من الملحق مرجعا للمواءمة.'
   },
   iso: {
     key: 'iso',
@@ -42,7 +44,8 @@ export const FRAMEWORKS = {
     unit: 'control',
     unitPlural: 'controls',
     official: false,
-    note: 'Added by this project as a convenience mapping. Not referenced by the Decision.'
+    note: 'Added by this project as a convenience mapping. Not referenced by the Decision.',
+    noteAr: 'أضيفت هذه المقابلة هنا تيسيرا، ولا يشير إليها القرار.'
   }
 };
 

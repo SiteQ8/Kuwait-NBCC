@@ -44,16 +44,16 @@ export const HEAD = {
     title: 'Kuwait NBCC Toolkit | National Basic Cybersecurity Controls',
     description: 'Read, assess and evidence the National Basic Cybersecurity Controls of Kuwait NCSC '
       + 'Decision No. 2 of 2026. Free and open source, it runs in your browser.',
-    share: `${CONTROLS.length} controls, ${CATALOG_STATS.checks} checks, one browser tab. Assess readiness `
-      + 'against Kuwait NCSC Decision No. 2 of 2026 without sending a byte anywhere.',
+    share: `${CONTROLS.length} controls and ${CATALOG_STATS.checks} checks in one page. Assess readiness against `
+      + 'Kuwait NCSC Decision No. 2 of 2026. Nothing you type is sent anywhere.',
     imageAlt: 'The Kuwait NBCC Toolkit mark beside the title of the National Basic Cybersecurity Controls'
   },
   ar: {
     locale: 'ar_KW',
     url: `${SITE}ar`,
     title: 'أدوات الضوابط الوطنية الأساسية للأمن السيبراني في دولة الكويت',
-    description: 'أداة مجانية ومفتوحة المصدر لقياس جاهزية الجهات لتطبيق الضوابط الوطنية الأساسية للأمن السيبراني '
-      + 'الصادرة عن المركز الوطني للأمن السيبراني بالقرار رقم (2) لسنة 2026.',
+    description: 'أداة مجانية تقيس بها الجهة جاهزيتها للضوابط الوطنية الأساسية للأمن السيبراني في الكويت، '
+      + 'الصادرة بالقرار رقم (2) لسنة 2026، وترتب ما بقي من عمل حتى أكتوبر 2027.',
     share: 'كل ضوابط القرار رقم (2) لسنة 2026 وبنودها في صفحة واحدة لقياس الجاهزية، ولا تغادر بياناتك جهازك.',
     imageAlt: 'شعار أدوات الضوابط الوطنية الأساسية للأمن السيبراني بجانب عنوانها'
   }
@@ -99,7 +99,8 @@ export function structuredData() {
         '@type': 'Person',
         '@id': id('author'),
         name: 'Ali AlEnezi',
-        url: 'https://github.com/SiteQ8'
+        url: 'https://3li.info',
+        sameAs: 'https://github.com/SiteQ8'
       },
       {
         '@type': 'Legislation',
@@ -179,6 +180,17 @@ const MARK = {
 };
 
 /*
+ * The tour and its stylesheet are the same in all the author's tools. A script
+ * of their own writes them into the two pages, so the build takes the block it
+ * finds in docs/index.html and carries it over as it is.
+ */
+export function tourBlock() {
+  const found = readFileSync(resolve(root, 'docs/index.html'), 'utf8').match(/<!-- guide -->[\s\S]*?<!-- \/guide -->\n/);
+  if (!found) throw new Error('docs/index.html has lost the tour between its guide marks.');
+  return found[0];
+}
+
+/*
  * One edition of the page: 'en' for the root and 'ar' for /ar. The two differ
  * only in the head and in the language the interface opens in, which the page
  * reads from its own html tag.
@@ -219,7 +231,10 @@ export function buildSite(edition = 'en') {
     if (html.split(tag).length !== 2) throw new Error('site/app.html no longer opens with one English html tag.');
     html = html.replace(tag, '<html lang="ar" dir="rtl">');
   }
-  return html.replace('__DATA__', () => json);
+  html = html.replace('__DATA__', () => json)
+    .replace('</head>', '<link rel="stylesheet" href="about/guide.css">\n</head>');
+  const end = html.lastIndexOf('</body>');
+  return html.slice(0, end) + tourBlock() + html.slice(end);
 }
 
 /* Everything on the site may be indexed, and the sitemap says where it is. */
@@ -235,14 +250,17 @@ export function buildRobots() {
 }
 
 /*
- * Both editions and every PDF, each listed with its counterpart in the other
- * language, so a search engine can offer an Arabic reader the Arabic file.
+ * Both editions, the About pages and every PDF, each listed with its
+ * counterpart in the other language, so a search engine can offer an Arabic
+ * reader the Arabic file.
  */
 export function buildSitemap() {
   const link = (lang, href) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`;
   const entry = (loc, alternates) => ['  <url>', `    <loc>${loc}</loc>`, ...alternates, '  </url>'].join('\n');
   const editions = [link('en', HEAD.en.url), link('ar', HEAD.ar.url), link('x-default', HEAD.en.url)];
-  const urls = [entry(HEAD.en.url, editions), entry(HEAD.ar.url, editions)];
+  const about = [link('ar', `${SITE}about/`), link('en', `${SITE}about/en/`)];
+  const urls = [entry(HEAD.en.url, editions), entry(HEAD.ar.url, editions),
+    entry(`${SITE}about/`, about), entry(`${SITE}about/en/`, about)];
   const pairs = new Map();
   for (const s of readPdfIndex()) pairs.set(s.id, { ...pairs.get(s.id), [s.lang]: SITE + s.file });
   for (const pair of pairs.values()) {
@@ -293,7 +311,7 @@ export function precacheList() {
   const fonts = readdirSync(resolve(root, 'docs/fonts')).filter((f) => f.endsWith('.woff2')).sort();
   // The film that opens the page is never kept for use offline, only what the
   // workbench needs to open and work.
-  return ['./', 'manifest.webmanifest', ICONS.svg, ICONS.png32, ICONS.png192, ICONS.png512,
+  return ['./', 'manifest.webmanifest', 'about/guide.css', 'about/guide.js', ICONS.svg, ICONS.png32, ICONS.png192, ICONS.png512,
     ICONS.maskable, ICONS.apple, ...fonts.map((f) => `fonts/${f}`)];
 }
 

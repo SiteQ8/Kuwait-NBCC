@@ -2,16 +2,11 @@
  * Starter documents.
  *
  * GOV-2 names seven policies an entity must hold, GOV-5 wants a dated self
- * assessment record, and seventy of the hundred and sixty four evidence items
- * are a written document of some kind. Until now the toolkit could tell an
- * entity that all of them were missing and hand it nothing to begin from.
+ * assessment record, and 70 of the 164 evidence items are a written document
+ * of some kind. Each draft takes its clauses from the checks of the controls
+ * it covers, so what the entity writes is what the assessment will test.
  *
- * The clauses in each draft are generated from the checks of the controls it
- * covers, so what the entity writes is exactly what the assessment will test.
- * A generic template downloaded from anywhere cannot make that promise.
- *
- * Nothing here is official. These are this project's own drafting, and every
- * document says so on its face.
+ * Nothing here is official, and every document says so at its head.
  */
 
 import { CONTROLS, getControl } from './catalog.js';
@@ -26,7 +21,7 @@ export const DOCUMENTS = [
     kind: 'policy',
     controls: ['GOV-1'],
     intro: 'Establishes who is accountable for cybersecurity in the entity and what each role owns.',
-    introAr: 'تحدد هذه الوثيقة من يتحمل المساءلة عن الأمن السيبراني في الجهة وما يملكه كل دور.'
+    introAr: 'تحدد هذه الوثيقة من يساءل عن الأمن السيبراني في الجهة وما يتولاه كل دور.'
   },
   {
     id: 'acceptable-use',
@@ -40,11 +35,11 @@ export const DOCUMENTS = [
   {
     id: 'secure-configuration',
     title: 'Secure Configuration and Hardening Policy',
-    titleAr: 'سياسة الإعدادات الآمنة والتحصين',
+    titleAr: 'سياسة التهيئة الآمنة والتحصين',
     kind: 'policy',
     controls: ['PR-1', 'PR-1.1', 'PR-1.2'],
     intro: 'Sets the hardened baseline every platform is built from and how it is kept current.',
-    introAr: 'تضع الإعداد المرجعي المحصن الذي تبنى عليه كل منصة وكيفية إبقائه محدثا.'
+    introAr: 'تضع الإعدادات المرجعية المحصنة التي تبنى عليها كل منصة وتبين كيف تبقى محدثة.'
   },
   {
     id: 'data-classification',
@@ -53,7 +48,7 @@ export const DOCUMENTS = [
     kind: 'policy',
     controls: ['GOV-3', 'CLD-12', 'CLD-13'],
     intro: 'Defines the classification tiers, how data is labelled, and where each tier may be held.',
-    introAr: 'تحدد فئات التصنيف وكيفية وسم البيانات والمواضع التي يجوز أن تحفظ فيها كل فئة.',
+    introAr: 'تحدد فئات التصنيف وطريقة وسم البيانات والمواضع التي يجوز أن تحفظ فيها كل فئة.',
     note: 'GOV-3 requires this document to be approved by senior management and submitted to NCSC under Decision No. 1 of 2025.',
     noteAr: 'يوجب الضابط GOV-3 اعتماد هذه الوثيقة من الإدارة العليا ورفعها إلى المركز وفق القرار رقم 1 لسنة 2025.'
   },
@@ -64,7 +59,7 @@ export const DOCUMENTS = [
     kind: 'policy',
     controls: ['PR-2', 'PR-2.2', 'ID-3', 'PR-3.1'],
     intro: 'Governs identity, authentication, privilege and the review of both accounts and access.',
-    introAr: 'تحكم الهوية والمصادقة والصلاحيات ومراجعة الحسابات والوصول.'
+    introAr: 'تنظم الهوية والمصادقة والصلاحيات ومراجعة الحسابات والوصول.'
   },
   {
     id: 'backup-recovery',
@@ -89,11 +84,11 @@ export const DOCUMENTS = [
   {
     id: 'third-party',
     title: 'Third Party and Cloud Security Policy',
-    titleAr: 'سياسة أمن الأطراف الخارجية والحوسبة السحابية',
+    titleAr: 'سياسة أمن الجهات الخارجية والحوسبة السحابية',
     kind: 'policy',
     controls: ['GOV-6', 'CLD-1', 'CLD-2', 'CLD-3', 'CLD-4', 'CLD-5', 'CLD-6', 'CLD-7'],
     intro: 'Governs how service providers are selected, contracted, monitored and exited.',
-    introAr: 'تحكم كيفية اختيار مزودي الخدمة والتعاقد معهم ومتابعتهم وإنهاء التعاقد.'
+    introAr: 'تنظم اختيار مزودي الخدمة والتعاقد معهم ومتابعتهم وإنهاء التعاقد.'
   },
   {
     id: 'physical-security',
@@ -102,7 +97,7 @@ export const DOCUMENTS = [
     kind: 'policy',
     controls: ['PR-6'],
     intro: 'Sets how critical IT areas and portable equipment are physically protected.',
-    introAr: 'تحدد كيفية حماية المناطق التقنية الحرجة والمعدات المحمولة ماديا.'
+    introAr: 'تحدد طريقة حماية المناطق التقنية الحرجة والمعدات المحمولة حماية مادية.'
   },
   {
     id: 'exception-register',
@@ -113,7 +108,7 @@ export const DOCUMENTS = [
     intro: 'Records every deviation from policy with its risk acceptance and expiry, as Article 4 requires.',
     introAr: 'يسجل كل خروج عن السياسة مع قبول المخاطر وتاريخ الانتهاء، وفق ما توجبه المادة الرابعة.',
     columns: ['Reference', 'Control', 'Scope', 'Reason', 'Compensating control', 'Risk accepted by', 'Date accepted', 'Expiry', 'Status'],
-    columnsAr: ['المرجع', 'الضابط', 'النطاق', 'السبب', 'الضابط التعويضي', 'قابل المخاطر', 'تاريخ القبول', 'تاريخ الانتهاء', 'الحالة']
+    columnsAr: ['المرجع', 'الضابط', 'النطاق', 'السبب', 'الضابط التعويضي', 'من قبل المخاطر', 'تاريخ القبول', 'تاريخ الانتهاء', 'الحالة']
   },
   {
     id: 'provider-register',
@@ -124,7 +119,7 @@ export const DOCUMENTS = [
     intro: 'The inventory of service providers GOV-6 and ID-2 both require.',
     introAr: 'حصر مزودي الخدمة الذي يوجبه الضابطان GOV-6 وID-2.',
     columns: ['Provider', 'Service', 'Classification', 'Data classification handled', 'Criticality', 'Entity contact', 'Provider incident contact', 'Reporting timeframe', 'Last review'],
-    columnsAr: ['المزود', 'الخدمة', 'التصنيف', 'تصنيف البيانات المعالجة', 'درجة الحرجية', 'جهة الاتصال في الجهة', 'جهة اتصال الحوادث لدى المزود', 'مهلة الإبلاغ', 'آخر مراجعة']
+    columnsAr: ['المزود', 'الخدمة', 'التصنيف', 'تصنيف البيانات المعالجة', 'درجة الأهمية', 'مسؤول الاتصال في الجهة', 'مسؤول الحوادث لدى المزود', 'مهلة الإبلاغ', 'آخر مراجعة']
   },
   {
     id: 'self-assessment',
@@ -175,7 +170,7 @@ const T = {
     starter: 'Starter document',
     notOfficial: 'This is a drafting aid produced by the Kuwait NBCC Toolkit. It is not an official instrument and carries no standing with NCSC. Read it, cut what does not apply to the entity, and replace every bracketed placeholder before it is approved.',
     covers: 'Controls covered',
-    generatedFrom: 'Every clause below is generated from the checks of those controls, so a document that satisfies this draft satisfies what the assessment tests.',
+    takenFrom: 'Every clause below is taken from the checks of those controls, so a document that satisfies this draft satisfies what the assessment tests.',
     entity: 'Entity',
     owner: 'Document owner',
     approved: 'Approved by',
@@ -194,10 +189,10 @@ const T = {
     source: (d, g) => `Derived from Annex (1) to ${d}, published in ${g}.`
   },
   ar: {
-    starter: 'وثيقة مبدئية',
-    notOfficial: 'هذه مسودة أعدتها أدوات الضوابط الوطنية الأساسية للأمن السيبراني، وليست وثيقة رسمية ولا صفة لها لدى المركز، لذا اقرأها واحذف ما لا ينطبق على الجهة ثم استبدل كل ما بين المعقوفين قبل اعتمادها.',
+    starter: 'مسودة أولية',
+    notOfficial: 'هذه مسودة تعين على الكتابة، وليست وثيقة رسمية ولا صفة لها لدى المركز، فاقرأها واحذف ما لا ينطبق على الجهة واملأ كل ما بين المعقوفين قبل اعتمادها.',
     covers: 'الضوابط المغطاة',
-    generatedFrom: 'كل بند أدناه مولد من بنود التحقق الخاصة بتلك الضوابط، فالوثيقة التي تستوفي هذه المسودة تستوفي ما يختبره التقييم.',
+    takenFrom: 'كل بند أدناه مأخوذ من بنود التحقق في تلك الضوابط، فإذا استوفت الوثيقة هذه المسودة استوفت ما يسأل عنه التقييم.',
     entity: 'الجهة',
     owner: 'مالك الوثيقة',
     approved: 'اعتمدها',
@@ -207,11 +202,11 @@ const T = {
     version: 'الإصدار',
     placeholder: 'اسم الجهة',
     clauses: 'البنود',
-    clauseNote: 'كل بند يعيد صياغة بند تحقق واحد، وحيثما لا ينطبق بند فسجل استثناء في سجل الاستثناءات بدل حذفه.',
+    clauseNote: 'كل بند هنا يقابل بند تحقق واحدا، وإذا لم ينطبق أحدها فسجل له استثناء في سجل الاستثناءات ولا تحذفه.',
     evidence: 'الأدلة التي تدعمها هذه الوثيقة',
     columnsHead: 'الأعمدة',
     oneRow: 'صف واحد لكل مدخل.',
-    beyondNote: 'البنود الموسومة زائدة على ما ينص عليه الملحق، وهي ممارسة سليمة تضيفها الأداة.',
+    beyondNote: 'البنود الموسومة زائدة على ما ينص عليه الملحق، وهي ممارسات جيدة تضيفها الأداة.',
     beyond: 'زائد على الملحق',
     source: (d, g) => `مستمدة من الملحق الأول من ${d} المنشور في ${g}.`
   }
@@ -232,7 +227,7 @@ export function renderDraft(id, options = {}) {
   const out = [];
   out.push(`# ${L(doc, 'title')}`);
   out.push('');
-  out.push(`**${t.starter}** \u00b7 ${entity}`);
+  out.push(`**${t.starter}**: ${entity}`);
   out.push('');
   out.push(`> ${t.notOfficial}`);
   out.push('');
@@ -261,7 +256,7 @@ export function renderDraft(id, options = {}) {
     out.push(`- **${cid}** ${L(c, 'title')}`);
   }
   out.push('');
-  out.push(t.generatedFrom);
+  out.push(t.takenFrom);
   out.push('');
 
   if (doc.kind === 'register') {
@@ -284,7 +279,7 @@ export function renderDraft(id, options = {}) {
   let anyBeyond = false;
   for (const cid of doc.controls) {
     const c = getControl(cid);
-    out.push(`### ${cid} \u2014 ${L(c, 'title')}`.replace('\u2014', '\u00b7'));
+    out.push(`### ${cid} ${L(c, 'title')}`);
     out.push('');
     const checks = ar ? c.checksAr : c.checks;
     checks.forEach((text, i) => {
@@ -304,7 +299,7 @@ export function renderDraft(id, options = {}) {
   out.push('');
   for (const cid of doc.controls) {
     const c = getControl(cid);
-    for (const e of (ar ? c.evidenceAr : c.evidence)) out.push(`- ${e} \u00b7 ${cid}`);
+    for (const e of (ar ? c.evidenceAr : c.evidence)) out.push(`- ${e} (${cid})`);
   }
   out.push('');
   out.push('---');

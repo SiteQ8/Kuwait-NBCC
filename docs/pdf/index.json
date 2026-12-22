@@ -6,8 +6,8 @@
    "kind": "checklist",
    "lang": "en",
    "pages": 19,
-   "bytes": 435504,
-   "source": "c4d9800d4cf4ef21"
+   "bytes": 433834,
+   "source": "0b1c1673695ccdc3"
   },
   {
    "file": "pdf/checklist-leadership.en.pdf",
@@ -15,8 +15,8 @@
    "kind": "role",
    "lang": "en",
    "pages": 2,
-   "bytes": 76210,
-   "source": "962b727751912942"
+   "bytes": 75119,
+   "source": "61c988d02c825818"
   },
   {
    "file": "pdf/checklist-data-office.en.pdf",
@@ -24,8 +24,8 @@
    "kind": "role",
    "lang": "en",
    "pages": 3,
-   "bytes": 79069,
-   "source": "2e4322d4ee882bb2"
+   "bytes": 77986,
+   "source": "b455943faa512556"
   },
   {
    "file": "pdf/checklist-hr.en.pdf",
@@ -33,8 +33,8 @@
    "kind": "role",
    "lang": "en",
    "pages": 2,
-   "bytes": 65018,
-   "source": "d2e9e647dae9ea29"
+   "bytes": 63967,
+   "source": "9dda2ab69264b59d"
   },
   {
    "file": "pdf/checklist-procurement.en.pdf",
@@ -42,8 +42,8 @@
    "kind": "role",
    "lang": "en",
    "pages": 3,
-   "bytes": 96844,
-   "source": "13c04b6b853c2533"
+   "bytes": 95807,
+   "source": "9e45ef8c026843c9"
   },
   {
    "file": "pdf/checklist-it-operations.en.pdf",
@@ -51,8 +51,8 @@
    "kind": "role",
    "lang": "en",
    "pages": 6,
-   "bytes": 157374,
-   "source": "6cbf218ce5201643"
+   "bytes": 155699,
+   "source": "96b2a684b994f351"
   },
   {
    "file": "pdf/checklist-security.en.pdf",
@@ -60,8 +60,8 @@
    "kind": "role",
    "lang": "en",
    "pages": 4,
-   "bytes": 117625,
-   "source": "0082f0288d43d080"
+   "bytes": 115989,
+   "source": "97500036733781bc"
   },
   {
    "file": "pdf/checklist-cloud.en.pdf",
@@ -69,8 +69,8 @@
    "kind": "role",
    "lang": "en",
    "pages": 3,
-   "bytes": 85298,
-   "source": "047cd6b57f47c347"
+   "bytes": 84206,
+   "source": "9d036bf12bb0f1b0"
   },
   {
    "file": "pdf/checklist-facilities.en.pdf",
@@ -78,8 +78,8 @@
    "kind": "role",
    "lang": "en",
    "pages": 1,
-   "bytes": 49916,
-   "source": "ecf16f1ac07f5766"
+   "bytes": 48938,
+   "source": "9f8d5c968790fd76"
   },
   {
    "file": "pdf/roles.en.pdf",
@@ -87,8 +87,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 2,
-   "bytes": 71690,
-   "source": "c58141a8eff3fef7"
+   "bytes": 71694,
+   "source": "2a730588024bd534"
   },
   {
    "file": "pdf/acceptable-use.en.pdf",
@@ -96,8 +96,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 3,
-   "bytes": 91593,
-   "source": "2694f07d7471d1fb"
+   "bytes": 91736,
+   "source": "6d186424235c496a"
   },
   {
    "file": "pdf/secure-configuration.en.pdf",
@@ -105,8 +105,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 3,
-   "bytes": 95230,
-   "source": "039c2e3d504b0701"
+   "bytes": 95349,
+   "source": "f51ce066f5d9167d"
   },
   {
    "file": "pdf/data-classification.en.pdf",
@@ -114,8 +114,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 2,
-   "bytes": 90048,
-   "source": "4f54f787e046fdad"
+   "bytes": 90051,
+   "source": "6432450230df816b"
   },
   {
    "file": "pdf/access-control.en.pdf",
@@ -123,8 +123,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 3,
-   "bytes": 94194,
-   "source": "00f454b556379df1"
+   "bytes": 94078,
+   "source": "c7eab42522c46350"
   },
   {
    "file": "pdf/backup-recovery.en.pdf",
@@ -132,8 +132,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 3,
-   "bytes": 91658,
-   "source": "2ece4e440c94912f"
+   "bytes": 91657,
+   "source": "72a0bfaf903d991e"
   },
   {
    "file": "pdf/incident-response.en.pdf",
@@ -141,8 +141,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 3,
-   "bytes": 95017,
-   "source": "7763116fd69604a4"
+   "bytes": 95021,
+   "source": "f371bdc977e7b1f7"
   },
   {
    "file": "pdf/third-party.en.pdf",
@@ -150,8 +150,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 4,
-   "bytes": 112607,
-   "source": "73d0aad64f7d05d3"
+   "bytes": 112628,
+   "source": "45b92754da98fb62"
   },
   {
    "file": "pdf/physical-security.en.pdf",
@@ -159,8 +159,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 2,
-   "bytes": 68721,
-   "source": "d51bff68b792e2f1"
+   "bytes": 68712,
+   "source": "a19d83a5b37ef217"
   },
   {
    "file": "pdf/exception-register.en.pdf",
@@ -168,8 +168,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 2,
-   "bytes": 75974,
-   "source": "9e0618e0ff7c96cf"
+   "bytes": 75956,
+   "source": "93937ffe9d9c2069"
   },
   {
    "file": "pdf/provider-register.en.pdf",
@@ -177,8 +177,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 3,
-   "bytes": 84590,
-   "source": "ed1d12ae3028bc2a"
+   "bytes": 84571,
+   "source": "849946273da293a5"
   },
   {
    "file": "pdf/self-assessment.en.pdf",
@@ -186,8 +186,8 @@
    "kind": "draft",
    "lang": "en",
    "pages": 2,
-   "bytes": 75317,
-   "source": "341b151f4ba4a327"
+   "bytes": 75324,
+   "source": "642391b0f1abe3e8"
   },
   {
    "file": "pdf/checklist.ar.pdf",
@@ -195,8 +195,8 @@
    "kind": "checklist",
    "lang": "ar",
    "pages": 19,
-   "bytes": 555678,
-   "source": "e385a0651c9e745a"
+   "bytes": 555399,
+   "source": "da2d8cab8e1acc85"
   },
   {
    "file": "pdf/checklist-leadership.ar.pdf",
@@ -204,8 +204,8 @@
    "kind": "role",
    "lang": "ar",
    "pages": 2,
-   "bytes": 89862,
-   "source": "afbb97929fe74b21"
+   "bytes": 89309,
+   "source": "efdb37ac21ee1f55"
   },
   {
    "file": "pdf/checklist-data-office.ar.pdf",
@@ -213,8 +213,8 @@
    "kind": "role",
    "lang": "ar",
    "pages": 3,
-   "bytes": 98162,
-   "source": "5803a7269b4a22cd"
+   "bytes": 98355,
+   "source": "f4f96568828e9d90"
   },
   {
    "file": "pdf/checklist-hr.ar.pdf",
@@ -222,8 +222,8 @@
    "kind": "role",
    "lang": "ar",
    "pages": 2,
-   "bytes": 76766,
-   "source": "ca7cad386c4034b4"
+   "bytes": 76448,
+   "source": "2938c29b0c001460"
   },
   {
    "file": "pdf/checklist-procurement.ar.pdf",
@@ -231,8 +231,8 @@
    "kind": "role",
    "lang": "ar",
    "pages": 3,
-   "bytes": 122012,
-   "source": "fe0310bb21ba9392"
+   "bytes": 121533,
+   "source": "6bd24bafd79e8844"
   },
   {
    "file": "pdf/checklist-it-operations.ar.pdf",
@@ -240,8 +240,8 @@
    "kind": "role",
    "lang": "ar",
    "pages": 6,
-   "bytes": 203998,
-   "source": "acf7fa81266a51e8"
+   "bytes": 203490,
+   "source": "a54940b1afb104b0"
   },
   {
    "file": "pdf/checklist-security.ar.pdf",
@@ -249,8 +249,8 @@
    "kind": "role",
    "lang": "ar",
    "pages": 4,
-   "bytes": 151135,
-   "source": "a23c35953eeff0eb"
+   "bytes": 150811,
+   "source": "d21b112e9029e65f"
   },
   {
    "file": "pdf/checklist-cloud.ar.pdf",
@@ -258,8 +258,8 @@
    "kind": "role",
    "lang": "ar",
    "pages": 3,
-   "bytes": 109161,
-   "source": "005716ae3c2e2c5f"
+   "bytes": 109260,
+   "source": "b47e7fa6c0f7a6e5"
   },
   {
    "file": "pdf/checklist-facilities.ar.pdf",
@@ -267,8 +267,8 @@
    "kind": "role",
    "lang": "ar",
    "pages": 1,
-   "bytes": 60998,
-   "source": "9fc2e3be6b523ecb"
+   "bytes": 60803,
+   "source": "f0dd07d42425a5b2"
   },
   {
    "file": "pdf/roles.ar.pdf",
@@ -276,8 +276,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 2,
-   "bytes": 71921,
-   "source": "4012f04fa3a847e8"
+   "bytes": 71131,
+   "source": "196fe60fa2292095"
   },
   {
    "file": "pdf/acceptable-use.ar.pdf",
@@ -285,8 +285,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 3,
-   "bytes": 104750,
-   "source": "a6b946dc4e6c4ca1"
+   "bytes": 105090,
+   "source": "fb100df05a3d11c5"
   },
   {
    "file": "pdf/secure-configuration.ar.pdf",
@@ -294,8 +294,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 3,
-   "bytes": 101687,
-   "source": "855c77c676ae4fa3"
+   "bytes": 101622,
+   "source": "7cf8388497e31899"
   },
   {
    "file": "pdf/data-classification.ar.pdf",
@@ -303,8 +303,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 2,
-   "bytes": 95427,
-   "source": "2f27e0af2b7db5bd"
+   "bytes": 95114,
+   "source": "e449117ee489eed9"
   },
   {
    "file": "pdf/access-control.ar.pdf",
@@ -312,8 +312,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 3,
-   "bytes": 111152,
-   "source": "6433eb50dc3297d6"
+   "bytes": 111774,
+   "source": "92d3ae7322d81b71"
   },
   {
    "file": "pdf/backup-recovery.ar.pdf",
@@ -321,8 +321,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 2,
-   "bytes": 95145,
-   "source": "e025187a68c14b93"
+   "bytes": 94481,
+   "source": "9a817140b70b1f05"
   },
   {
    "file": "pdf/incident-response.ar.pdf",
@@ -330,8 +330,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 3,
-   "bytes": 108303,
-   "source": "315b85abf08fb406"
+   "bytes": 108241,
+   "source": "1820054df2e1c53d"
   },
   {
    "file": "pdf/third-party.ar.pdf",
@@ -339,8 +339,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 3,
-   "bytes": 129906,
-   "source": "c0adc69e7c80c91b"
+   "bytes": 129370,
+   "source": "a56f4c69d651a4e5"
   },
   {
    "file": "pdf/physical-security.ar.pdf",
@@ -348,8 +348,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 2,
-   "bytes": 70883,
-   "source": "d31fef8823b3f9c5"
+   "bytes": 70661,
+   "source": "b34537e54de1aecc"
   },
   {
    "file": "pdf/exception-register.ar.pdf",
@@ -357,8 +357,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 2,
-   "bytes": 78369,
-   "source": "9258729f95e23a22"
+   "bytes": 78049,
+   "source": "dc6915e48cf4ca7a"
   },
   {
    "file": "pdf/provider-register.ar.pdf",
@@ -366,8 +366,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 2,
-   "bytes": 92365,
-   "source": "9850c6e3bbc5a601"
+   "bytes": 92547,
+   "source": "2d85a9adf86fc3c8"
   },
   {
    "file": "pdf/self-assessment.ar.pdf",
@@ -375,8 +375,8 @@
    "kind": "draft",
    "lang": "ar",
    "pages": 2,
-   "bytes": 77861,
-   "source": "610eb40b86bec481"
+   "bytes": 77587,
+   "source": "6cbd5f11eab616a9"
   }
  ]
 }

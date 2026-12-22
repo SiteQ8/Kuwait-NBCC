@@ -1,5 +1,5 @@
 /*
- * Design tokens shared by the generated report and the web workbench.
+ * Design tokens shared by the report and the web workbench.
  *
  * The palette is the official colours of the State of Kuwait, as its visual
  * identity of November 2024 sets them: Kuwait Blue, the national colour, for
@@ -76,7 +76,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
   white-space:nowrap; letter-spacing:-.01em; min-width:5.2rem; display:inline-block;
 }
 table{border-collapse:collapse; width:100%; font-size:.92rem}
-th{text-align:left; font-weight:600; color:var(--slate); padding:9px 12px; border-bottom:1.5px solid var(--line)}
+th{text-align:start; font-weight:600; color:var(--slate); padding:9px 12px; border-bottom:1.5px solid var(--line)}
 td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
 tbody tr:last-child td{border-bottom:none}
 .pill{
@@ -101,10 +101,8 @@ tbody tr:last-child td{border-bottom:none}
 `;
 
 /*
- * The scale mark used for the compliance window. It is the one piece of
- * ornament in the design and it earns its place, because the eighteen month
- * window of Article 7 is the fact that governs every other decision an entity
- * makes about this baseline.
+ * The scale of the compliance window: the eighteen months of Article 7, the
+ * milestones inside them and where today sits.
  */
 export function windowScaleSVG(status, opts = {}) {
   const w = opts.width || 900;

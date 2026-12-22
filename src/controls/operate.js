@@ -7,16 +7,16 @@ export const DETECT = [
     title: 'Audit Logging & Monitoring',
     titleAr: 'تسجيل الأحداث والمراقبة',
     purpose: 'Provide visibility into suspicious activity and support investigations.',
-    purposeAr: 'إتاحة رؤية للأنشطة المشبوهة ودعم التحقيقات.',
+    purposeAr: 'كشف النشاط المشبوه ودعم التحقيقات.',
     purposeSource: 'annex',
     requirement:
       'Enable audit logging on critical systems, network devices, security tools, and key applications. At minimum, log authentication events, administrative actions, and important security events. Where feasible, centralize logs into a basic logging solution for easier review.\n' +
       '• Restrict access to logs to authorized personnel only and protect logs from unauthorized modification or deletion (including logging configuration changes), prioritizing Critical Systems and the central logging solution where used.\n' +
       '• Retain logs for at least 90 days live and 12 months in total (live or archived). Review logs for suspicious activity at a frequency appropriate to the Entity’s risk (for example, weekly for smaller Entities, daily for higher-risk environments).',
         requirementAr:
-      'تفعل الجهة تسجيل التدقيق على الأنظمة الحرجة وأجهزة الشبكة وأدوات الأمن والتطبيقات الرئيسية، وتسجل كحد أدنى أحداث المصادقة والإجراءات الإدارية والأحداث الأمنية المهمة، وتجمع السجلات مركزيا في نظام تسجيل مركزي متى كان ذلك ممكنا تيسيرا للمراجعة.\n' +
-      '• ويقصر الوصول إلى السجلات على المخولين وحدهم، وتحمى السجلات من التعديل أو الحذف غير المصرح به بما في ذلك تغييرات إعدادات التسجيل، مع إعطاء الأولوية للأنظمة الحرجة ولحل التسجيل المركزي حيثما استخدم.\n' +
-      '• وتحفظ السجلات تسعين يوما على الأقل بصورة حية واثني عشر شهرا إجمالا حية كانت أو مؤرشفة، وتراجع بحثا عن نشاط مشبوه بوتيرة تناسب مخاطر الجهة، فأسبوعيا مثلا للجهات الأصغر ويوميا للبيئات الأعلى خطورة.',
+      'تفعل الجهة سجلات التدقيق على الأنظمة الحرجة وأجهزة الشبكة وأدوات الأمن والتطبيقات الرئيسية، وتسجل على الأقل أحداث المصادقة والإجراءات الإدارية والأحداث الأمنية المهمة، وتجمع السجلات متى أمكن في نظام تسجيل مركزي أساسي تيسيرا للمراجعة.\n' +
+      '• ويقصر الوصول إلى السجلات على المخولين وحدهم، وتحمى من التعديل أو الحذف غير المصرح به ومن ذلك تغيير إعدادات التسجيل، مع إعطاء الأولوية للأنظمة الحرجة ولنظام التسجيل المركزي حيثما استخدم.\n' +
+      '• وتحفظ السجلات متاحة مباشرة تسعين يوما على الأقل، واثني عشر شهرا في المجموع متاحة كانت أو مؤرشفة، وتراجع بحثا عن نشاط مشبوه بوتيرة تناسب مخاطر الجهة، كأن تراجع أسبوعيا في الجهات الأصغر ويوميا في البيئات الأعلى خطورة.',
 checks: [
       'Audit logging is enabled on critical systems.',
       'Audit logging is enabled on network devices.',
@@ -34,19 +34,19 @@ checks: [
       'Logs are reviewed for suspicious activity at a frequency matched to entity risk.'
     ],
     checksAr: [
-      'تسجيل التدقيق مفعل على الأنظمة الحرجة.',
-      'تسجيل التدقيق مفعل على أجهزة الشبكة.',
-      'تسجيل التدقيق مفعل على أدوات الأمن.',
-      'تسجيل التدقيق مفعل على التطبيقات الرئيسية.',
+      'سجلات التدقيق مفعلة على الأنظمة الحرجة.',
+      'سجلات التدقيق مفعلة على أجهزة الشبكة.',
+      'سجلات التدقيق مفعلة على أدوات الأمن.',
+      'سجلات التدقيق مفعلة على التطبيقات الرئيسية.',
       'أحداث المصادقة مسجلة.',
       'الإجراءات الإدارية مسجلة.',
       'الأحداث الأمنية المهمة مسجلة.',
-      'تجمع السجلات مركزيا في نظام تسجيل مركزي متى أمكن.',
-      'الوصول إلى السجلات مقصور على المخولين فقط.',
+      'تجمع السجلات في نظام تسجيل مركزي متى أمكن.',
+      'الوصول إلى السجلات مقصور على المخولين.',
       'السجلات محمية من التعديل أو الحذف غير المصرح به.',
       'تسجل التغييرات التي تطرأ على إعدادات التسجيل أيضا.',
-      'تحفظ السجلات تسعين يوما على الأقل بصورة حية.',
-      'تحفظ السجلات اثني عشر شهرا على الأقل إجمالا حية كانت أو مؤرشفة.',
+      'تحفظ السجلات متاحة مباشرة تسعين يوما على الأقل.',
+      'تحفظ السجلات اثني عشر شهرا على الأقل في المجموع، متاحة مباشرة كانت أو مؤرشفة.',
       'تراجع السجلات بحثا عن نشاط مشبوه بوتيرة تناسب مخاطر الجهة.'
     ],
     evidence: [
@@ -56,9 +56,9 @@ checks: [
       'Log review records with reviewer, date and findings'
     ],
     evidenceAr: [
-      'تصدير إعدادات التسجيل من عينة من الأنظمة الحرجة',
+      'نسخة من إعدادات التسجيل في عينة من الأنظمة الحرجة',
       'قائمة الأنظمة المرتبطة بمنصة السجلات المركزية مقارنة بحصر الأصول',
-      'إعداد سياسة الحفظ يثبت تسعين يوما حية واثني عشر شهرا إجمالا',
+      'إعدادات سياسة الحفظ تثبت تسعين يوما متاحة مباشرة واثني عشر شهرا في المجموع',
       'محاضر مراجعة السجلات مع اسم المراجع والتاريخ والنتائج'
     ],
     cadence: 'weekly',
@@ -78,7 +78,7 @@ checks: [
     requirement:
       'Ensure all information systems (servers, workstations, network devices) synchronize their system clocks to a reliable, authoritative time source (e.g., NTP). Timestamps in logs MUST be consistent across the infrastructure. Periodically verify that system clocks remain in sync (for example, by comparing log timestamps from different systems).',
         requirementAr:
-      'تضمن الجهة أن تزامن جميع أنظمة المعلومات، من خوادم ومحطات عمل وأجهزة شبكة، ساعاتها مع مصدر زمني موثوق ومعتمد مثل بروتوكول توقيت الشبكة، ويجب أن تكون الطوابع الزمنية في السجلات متسقة عبر البنية التحتية، مع التحقق دوريا من بقاء ساعات الأنظمة متزامنة وذلك مثلا بمقارنة الطوابع الزمنية الواردة من أنظمة مختلفة.',
+      'تضمن الجهة أن تزامن أنظمة المعلومات كلها، من خوادم ومحطات عمل وأجهزة شبكة، ساعاتها مع مصدر زمني موثوق ومعتمد مثل بروتوكول NTP، ويجب أن تكون الطوابع الزمنية في السجلات متسقة في البنية التحتية كلها، مع التحقق دوريا من بقاء ساعات الأنظمة متزامنة، كأن تقارن الطوابع الزمنية الواردة من أنظمة مختلفة.',
 checks: [
       'Servers synchronize their clocks to a reliable authoritative time source.',
       'Workstations synchronize their clocks to a reliable authoritative time source.',
@@ -90,8 +90,8 @@ checks: [
       'تزامن الخوادم ساعاتها مع مصدر زمني موثوق ومعتمد.',
       'تزامن محطات العمل ساعاتها مع مصدر زمني موثوق ومعتمد.',
       'تزامن أجهزة الشبكة ساعاتها مع مصدر زمني موثوق ومعتمد.',
-      'الطوابع الزمنية في السجلات متسقة عبر البنية التحتية.',
-      'تزامن ساعات الأنظمة يتحقق منه دوريا.'
+      'الطوابع الزمنية في السجلات متسقة في البنية التحتية كلها.',
+      'يتحقق دوريا من تزامن ساعات الأنظمة.'
     ],
     evidence: [
       'NTP configuration standard and the authoritative source in use',
@@ -99,9 +99,9 @@ checks: [
       'Group policy or configuration management proof of enforcement'
     ],
     evidenceAr: [
-      'معيار إعداد بروتوكول توقيت الشبكة والمصدر المعتمد المستخدم',
-      'تقرير انحراف التوقيت أو مقارنة الطوابع الزمنية عبر الأنظمة',
-      'ما يثبت الإلزام عبر سياسة المجموعة أو إدارة الإعدادات'
+      'معيار إعداد بروتوكول NTP والمصدر المعتمد المستخدم',
+      'تقرير انحراف التوقيت أو مقارنة الطوابع الزمنية بين الأنظمة',
+      'ما يثبت فرض ذلك بسياسة المجموعة أو بإدارة الإعدادات'
     ],
     cadence: 'quarterly',
     effort: 'low',
@@ -123,7 +123,7 @@ export const RESPOND = [
     requirement:
       'Establish and communicate a simple incident reporting process so that staff know how to report suspected incidents (for example, phishing, data loss, or system compromise). Appoint one person as the incident response lead and at least one backup to coordinate incident handling, even if external service providers are used. Maintain up-to-date contact details for the incident lead, backup, relevant service providers, and NCSC. Where an actual or suspected cybersecurity incident or threat may be reportable under NCSC-issued incident management or reporting guidance, the Entity MUST notify NCSC promptly through the official channels and within the applicable timelines set by NCSC. Where appropriate, the Entity MUST use out-of-band communication channels during active incidents or where normal channels may be affected. The Entity MUST provide follow-up updates and information as required by applicable NCSC reporting guidance.',
         requirementAr:
-      'تنشئ الجهة آلية مبسطة للإبلاغ عن الحوادث وتعممها بحيث يعرف الموظفون كيف يبلغون عن الحوادث المشتبه بها، ومنها مثلا التصيد أو فقد البيانات أو اختراق الأنظمة، وتعين شخصا واحدا مسؤولا عن الاستجابة للحوادث وبديلا واحدا على الأقل لتنسيق التعامل معها حتى مع الاستعانة بمزودي خدمة خارجيين، وتحفظ بيانات اتصال محدثة للمسؤول وبديله ولمزودي الخدمة المعنيين وللمركز، وحيثما كان الحادث أو التهديد السيبراني القائم أو المشتبه به مما يجب الإبلاغ عنه بموجب إرشادات المركز في إدارة الحوادث أو الإبلاغ عنها، وجب على الجهة إخطار المركز فورا عبر القنوات الرسمية وضمن المهل التي يحددها، وعند الاقتضاء يجب على الجهة استخدام قنوات اتصال بديلة أثناء الحوادث النشطة أو حين تتأثر القنوات المعتادة، كما يجب عليها تقديم التحديثات والمعلومات اللاحقة وفق إرشادات الإبلاغ المعمول بها لدى المركز.',
+      'تنشئ الجهة آلية مبسطة للإبلاغ عن الحوادث وتعممها حتى يعرف الموظفون كيف يبلغون عن الحوادث المشتبه بها، كالتصيد وفقد البيانات واختراق الأنظمة، وتعين شخصا واحدا مسؤولا عن الاستجابة للحوادث وبديلا واحدا على الأقل لتنسيق التعامل معها حتى مع الاستعانة بمزودي خدمة خارجيين، وتحفظ بيانات اتصال محدثة للمسؤول وبديله ولمزودي الخدمة المعنيين وللمركز، وحيثما كان الحادث أو التهديد السيبراني القائم أو المشتبه به مما يجب الإبلاغ عنه بموجب إرشادات المركز في إدارة الحوادث أو الإبلاغ عنها، وجب على الجهة إخطار المركز فورا عبر القنوات الرسمية وضمن المهل التي يحددها، وعند الاقتضاء يجب على الجهة استخدام قنوات اتصال بديلة أثناء الحوادث الجارية أو حين تتأثر القنوات المعتادة، كما يجب عليها تقديم التحديثات والمعلومات اللاحقة وفق إرشادات الإبلاغ المعمول بها لدى المركز.',
 nationalObligation: {
   en: 'Reportable incidents must be notified to NCSC through official channels and within the timeframes it sets.',
   ar: 'يجب إخطار المركز بالحوادث الواجب الإبلاغ عنها عبر القنوات الرسمية وضمن المهل التي يحددها.'
@@ -144,16 +144,16 @@ checks: [
     ],
     checksAr: [
       'توجد آلية مبسطة للإبلاغ عن الحوادث.',
-      'آلية الإبلاغ معممة بحيث يعرف الموظفون كيف يبلغون عن الحوادث المشتبه بها.',
+      'آلية الإبلاغ معممة حتى يعرف الموظفون كيف يبلغون عن الحوادث المشتبه بها.',
       'يعين شخص واحد مسؤولا عن الاستجابة للحوادث.',
       'يعين بديل واحد على الأقل لمسؤول الاستجابة للحوادث.',
       'التعيين قائم حتى مع الاستعانة بمزودي خدمة خارجيين.',
       'بيانات الاتصال محدثة لمسؤول الحوادث وبديله.',
       'بيانات الاتصال محدثة لمزودي الخدمة المعنيين.',
       'بيانات الاتصال محدثة للمركز.',
-      'تبلغ الحوادث الواجب الإبلاغ عنها للمركز فورا عبر القنوات الرسمية.',
+      'يخطر المركز فورا بالحوادث الواجب الإبلاغ عنها عبر القنوات الرسمية.',
       'يلتزم الإبلاغ بالمهل التي يحددها المركز.',
-      'تتوافر قنوات اتصال بديلة للاستخدام أثناء الحوادث النشطة.',
+      'توجد قنوات اتصال بديلة للاستخدام أثناء الحوادث الجارية.',
       'تقدم التحديثات اللاحقة للمركز وفق إرشادات الإبلاغ.'
     ],
     evidence: [
@@ -187,10 +187,10 @@ checks: [
     requirement:
       'Maintain a short written incident response procedure that covers: initial triage, containment, communication, evidence preservation, recovery, and reporting/escalation (including when and how to notify NCSC and other regulators or law enforcement). When NCSC or another competent authority notifies the entity of a potential incident, promptly triage and investigate, take reasonable remedial actions, and provide feedback where requested. After significant incidents, perform a brief lessons-learned review and record key improvements to be implemented, and share relevant lessons learned with NCSC or sector authorities where appropriate.',
         requirementAr:
-      'تحفظ الجهة إجراء مكتوبا موجزا للاستجابة للحوادث يغطي الفرز الأولي والاحتواء والتواصل وحفظ الأدلة والتعافي والإبلاغ والتصعيد بما في ذلك متى وكيف يخطر المركز وسائر الجهات الرقابية أو جهات إنفاذ القانون، وحين يخطر المركز أو جهة مختصة أخرى الجهة بحادث محتمل، تفرزه وتحقق فيه فورا وتتخذ إجراءات معالجة معقولة وتقدم تغذية راجعة عند طلبها، وبعد الحوادث الجوهرية تجري مراجعة موجزة للدروس المستفادة وتسجل التحسينات الرئيسية الواجب تنفيذها وتشارك الدروس ذات الصلة مع المركز أو جهات القطاع عند الاقتضاء.',
+      'تحفظ الجهة إجراء مكتوبا موجزا للاستجابة للحوادث يغطي الفرز الأولي والاحتواء والتواصل وحفظ الأدلة والتعافي والإبلاغ والتصعيد، ومنه متى وكيف يخطر المركز وسائر الجهات الرقابية أو جهات إنفاذ القانون، وحين يرد من المركز أو من جهة مختصة أخرى إخطار بحادث محتمل تفرزه الجهة وتحقق فيه فورا وتتخذ إجراءات معالجة معقولة وتقدم إفادة عند طلبها، وبعد الحوادث الجوهرية تجري مراجعة موجزة للدروس المستفادة وتسجل التحسينات الرئيسية الواجب تنفيذها وتطلع المركز أو جهات القطاع على الدروس ذات الصلة عند الاقتضاء.',
 nationalObligation: {
   en: 'Notifications from NCSC must be triaged and investigated, with feedback provided when requested.',
-  ar: 'يجب فرز إخطارات المركز والتحقيق فيها وتقديم تغذية راجعة عند طلبها.'
+  ar: 'يجب فرز إخطارات المركز والتحقيق فيها وتقديم إفادة عند طلبها.'
 },
 checks: [
       'A written incident response procedure exists.',
@@ -217,10 +217,10 @@ checks: [
       'يغطي الإجراء الإبلاغ والتصعيد شاملا المركز والجهات الرقابية وجهات إنفاذ القانون.',
       'تفرز الإخطارات الواردة من المركز أو من جهة مختصة أخرى ويحقق فيها فورا.',
       'تتخذ إجراءات معالجة معقولة استجابة لتلك الإخطارات.',
-      'تقدم تغذية راجعة للجهة المخطرة عند طلبها.',
-      'تجرى مراجعة للدروس المستفادة عقب كل حادث جوهري.',
+      'تقدم إفادة إلى الجهة صاحبة الإخطار عند طلبها.',
+      'تجرى مراجعة للدروس المستفادة بعد كل حادث جوهري.',
       'التحسينات الرئيسية المستخلصة من الدروس المستفادة مسجلة.',
-      'تشارك الدروس المستفادة ذات الصلة مع المركز أو جهات القطاع عند الاقتضاء.'
+      'يطلع المركز أو جهات القطاع على الدروس المستفادة ذات الصلة عند الاقتضاء.'
     ],
     evidence: [
       'Incident response procedure covering the six required stages',
@@ -249,12 +249,12 @@ export const RECOVER = [
     title: 'Recovery Planning',
     titleAr: 'التخطيط للتعافي',
     purpose: 'Support structured recovery after incidents and disruptions.',
-    purposeAr: 'دعم التعافي المنظم بعد الحوادث والاضطرابات.',
+    purposeAr: 'دعم التعافي المنظم بعد الحوادث وحالات التعطل.',
     purposeSource: 'annex',
     requirement:
       'Maintain a simple recovery plan or documented procedures for restoring critical systems and services after incidents or other disruptions. The plan SHOULD reference backup locations, key contacts, and any sequencing needed for restoration, especially for Sensitive and Restricted data. Review and update the plan at least annually and after major changes.',
         requirementAr:
-      'تحفظ الجهة خطة تعاف مبسطة أو إجراءات موثقة لاستعادة الأنظمة والخدمات الحرجة بعد الحوادث أو غيرها من حالات التعطل، وينبغي أن تشير الخطة إلى مواقع النسخ الاحتياطية وجهات الاتصال الرئيسية وأي ترتيب لازم لعمليات الاستعادة ولا سيما بالنسبة للبيانات الحساسة والمقيدة، وتراجع الخطة وتحدث سنويا على الأقل وبعد التغييرات الجوهرية.',
+      'تحفظ الجهة خطة تعاف مبسطة أو إجراءات موثقة لاستعادة الأنظمة والخدمات الحرجة بعد الحوادث أو غيرها من حالات التعطل، وينبغي أن تشير الخطة إلى مواقع النسخ الاحتياطية وجهات الاتصال الرئيسية وأي ترتيب لازم لعمليات الاستعادة، ولا سيما للبيانات الحساسة والمقيدة، وتراجع الخطة وتحدث سنويا على الأقل وبعد التغييرات الجوهرية.',
 checks: [
       'A recovery plan or documented restoration procedures exist for critical systems and services.',
       'The plan references backup locations.',
@@ -271,7 +271,7 @@ checks: [
       'تبين الخطة أي ترتيب لازم لعمليات الاستعادة.',
       'يولي الترتيب عناية خاصة للبيانات الحساسة والمقيدة.',
       'تراجع الخطة وتحدث سنويا على الأقل.',
-      'تراجع الخطة وتحدث عقب التغييرات الجوهرية.'
+      'تراجع الخطة وتحدث بعد التغييرات الجوهرية.'
     ],
     evidence: [
       'Recovery plan document with version and review date',
@@ -281,9 +281,9 @@ checks: [
     ],
     evidenceAr: [
       'وثيقة خطة التعافي مع رقم الإصدار وتاريخ المراجعة',
-      'دليل تشغيل الاستعادة لكل نظام حرج',
+      'دليل إجراءات الاستعادة لكل نظام حرج',
       'قائمة جهات الاتصال مدرجة في الخطة أو مرفقة بها',
-      'محضر تغيير يبين التحديث عقب تغيير جوهري'
+      'محضر تغيير يبين التحديث بعد تغيير جوهري'
     ],
     cadence: 'annual',
     effort: 'medium',
@@ -297,7 +297,7 @@ checks: [
     title: 'Testing & Continuous Improvement',
     titleAr: 'الاختبار والتحسين المستمر',
     purpose: 'Ensure recovery works in practice and improvements are implemented.',
-    purposeAr: 'التأكد من نجاعة التعافي عمليا وتنفيذ التحسينات.',
+    purposeAr: 'التأكد من نجاح التعافي عمليا وتنفيذ التحسينات.',
     purposeSource: 'annex',
     requirement:
       'Conduct basic recovery or continuity tests (for example, tabletop exercises or partial restoration tests) for critical systems at least annually. After tests or real incidents, capture lessons learned, update procedures and controls where practical, and track completion of agreed improvements.',
@@ -314,8 +314,8 @@ checks: [
     checksAr: [
       'تجرى اختبارات التعافي أو الاستمرارية للأنظمة الحرجة سنويا على الأقل.',
       'تتخذ الاختبارات صورة معروفة كتمرين مكتبي أو اختبار استعادة جزئي.',
-      'توثق الدروس المستفادة عقب الاختبارات.',
-      'توثق الدروس المستفادة عقب الحوادث الفعلية.',
+      'توثق الدروس المستفادة بعد الاختبارات.',
+      'توثق الدروس المستفادة بعد الحوادث الفعلية.',
       'تحدث الإجراءات والضوابط حيثما كان ذلك عمليا.',
       'يتابع إنجاز التحسينات المتفق عليها.'
     ],

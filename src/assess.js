@@ -24,8 +24,8 @@ const POSTURE_WEIGHT = { met: 1, partial: 0.5, gap: 0, exception: 1, na: 0, unkn
 
 export const BANDS = [
   { min: 0, max: 24.999, key: 'initial', label: 'Initial', labelAr: 'مبدئي', color: '#dc2626' },
-  { min: 25, max: 49.999, key: 'developing', label: 'Developing', labelAr: 'قيد التطوير', color: '#ea580c' },
-  { min: 50, max: 74.999, key: 'progressing', label: 'Progressing', labelAr: 'متقدم', color: '#d97706' },
+  { min: 25, max: 49.999, key: 'developing', label: 'Developing', labelAr: 'قيد البناء', color: '#ea580c' },
+  { min: 50, max: 74.999, key: 'progressing', label: 'Progressing', labelAr: 'في تقدم', color: '#d97706' },
   { min: 75, max: 94.999, key: 'substantial', label: 'Substantial', labelAr: 'شبه مكتمل', color: '#2563eb' },
   { min: 95, max: 100, key: 'baseline', label: 'Baseline met', labelAr: 'الحد الأدنى مستوفى', color: '#059669' }
 ];
@@ -163,7 +163,7 @@ export function assess(assessment = {}, options = {}) {
           severity: 'high',
           control: control.id,
           issue: `${naCount} check(s) marked not applicable without a written justification.`,
-          issueAr: `${naCount} من البنود موسومة بأنها لا تنطبق دون تبرير مكتوب.`,
+          issueAr: `بنود قيل إنها لا تنطبق دون تبرير مكتوب، وعددها ${naCount}.`,
           fix: 'Add a na.justification field recording why the requirement does not apply to this entity.',
           fixAr: 'أضف حقل na.justification يسجل سبب عدم انطباق المتطلب على هذه الجهة.'
         });
@@ -189,7 +189,7 @@ export function assess(assessment = {}, options = {}) {
             issue: `Exception expires in ${days} day(s) on ${ex.expiry}.`,
             issueAr: `ينتهي الاستثناء خلال ${days} يوما بتاريخ ${ex.expiry}.`,
             fix: 'Close the underlying gap or renew the exception with a fresh risk acceptance before expiry.',
-            fixAr: 'أغلق الفجوة الأساسية أو جدد الاستثناء بقبول جديد للمخاطر قبل انتهائه.'
+            fixAr: 'عالج الفجوة نفسها أو جدد الاستثناء بقبول جديد للمخاطر قبل انتهائه.'
           });
         }
       }
@@ -198,7 +198,7 @@ export function assess(assessment = {}, options = {}) {
           severity: 'low',
           control: control.id,
           issue: `${claimedChecks} check(s) scored from a control level status of "${claimed}" rather than an individual answer.`,
-          issueAr: `${claimedChecks} من البنود قيمت من حالة عامة على مستوى الضابط هي "${claimed}" لا من إجابة مستقلة لكل بند.`,
+          issueAr: `بنود عددها ${claimedChecks} أخذت حالة الضابط كله وهي "${claimed}" ولم يجب عن كل بند وحده.`,
           fix: 'Answer each check separately so the self assessment required by GOV-5 shows its working.',
           fixAr: 'أجب عن كل بند على حدة ليظهر التقييم الذاتي الذي يوجبه الضابط GOV-5 أساس نتيجته.'
         });
@@ -363,7 +363,7 @@ export function validateAssessment(assessment) {
   }
   if (!assessment.controls || typeof assessment.controls !== 'object') {
     problems.push({ en: 'Assessment has no controls object.',
-      ar: 'لا يتضمن ملف التقييم كائن الضوابط.' });
+      ar: 'ليس في ملف التقييم قسم الضوابط (controls).' });
     return problems;
   }
   if (assessment.assessmentDate && !isoDate(assessment.assessmentDate)) {
@@ -377,13 +377,13 @@ export function validateAssessment(assessment) {
       continue;
     }
     if (!entry || typeof entry !== 'object') {
-      problems.push({ en: `${id} entry is not an object.`, ar: `مدخل ${id} ليس كائنا.` });
+      problems.push({ en: `${id} entry is not an object.`, ar: `مدخل ${id} ليس بالصيغة المطلوبة.` });
       continue;
     }
     if (Array.isArray(entry.checks) && entry.checks.length !== control.checks.length) {
       problems.push({
         en: `${id} has ${entry.checks.length} check statuses but the catalog defines ${control.checks.length}.`,
-        ar: `في ${id} عدد حالات البنود ${entry.checks.length} والكتالوج يعرف ${control.checks.length}.`
+        ar: `في ${id} عدد حالات البنود ${entry.checks.length}، وعدد بنوده في الفهرس ${control.checks.length}.`
       });
     }
     const values = Array.isArray(entry.checks)
