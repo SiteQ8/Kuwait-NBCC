@@ -1,29 +1,16 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Kuwait NBCC">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Kuwait NBCC Toolkit
 
-# Kuwait NBCC Toolkit
+<!-- film -->
+![Ten seconds of Kuwait NBCC: an invented entity meets one control, its score reaches 77.4%, and the plan shows what is left and in which order](docs/about/flow-en.gif)
+
+See which of Kuwait’s National Basic Cybersecurity Controls you still lack, and plan the work before 5 October 2027.
+
+**[Open it](https://knbcc.3li.info/)** | [How it works](https://knbcc.3li.info/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 The National Basic Cybersecurity Controls that Kuwait made mandatory in 2026, in Arabic and English, with a way to measure an entity against them. The toolkit keeps the 44 controls of Annex (1) to NCSC Decision No. 2 of 2026 as structured data, scores an entity on each one, puts the remaining work in order up to the legal deadline and writes the report and the documents a regulator can ask for.
 
-Open it at [knbcc.3li.info](https://knbcc.3li.info/), or [in Arabic](https://knbcc.3li.info/ar). The whole field checklist is also a PDF, [in English](docs/pdf/checklist.en.pdf) and [in Arabic](docs/pdf/checklist.ar.pdf).
-
-<div dir="rtl">
-
-أصدر المركز الوطني للأمن السيبراني القرار رقم 2 لسنة 2026 ونشرته جريدة الكويت اليوم في الخامس من أبريل 2026، وعلى الجهات المشمولة به أن تستكمل تطبيق الضوابط الوطنية الأساسية للأمن السيبراني في موعد أقصاه الخامس من أكتوبر 2027.
-
-تجمع هذه الأداة الضوابط الأربعة والأربعين بنصها الرسمي، وتحت كل ضابط البنود التي يسأل عنها المدقق، فتقيس بها الجهة جاهزيتها وترتب ما بقي عليها من عمل، ثم تطبع التقرير وقوائم التحقق ومسودات الوثائق بالعربية والإنجليزية، ولا يغادر شيء من بياناتها المتصفح.
-
-</div>
-
-<img src="assets/readme/workbench-assess.jpg" width="100%" alt="The assessment screen with the shipped example loaded: 58.4 percent implementation, 60 percent defensible posture, and the checks of GOV-1 answered">
-
-*The assessment, with the worked example from `templates/example-assessment.json` loaded.*
+The Arabic edition has [an address of its own](https://knbcc.3li.info/ar). The whole field checklist is also a PDF, [in English](docs/pdf/checklist.en.pdf) and [in Arabic](docs/pdf/checklist.ar.pdf).
 
 | Item | Position |
 |---|---|
@@ -278,44 +265,44 @@ node scripts/build-site.mjs    # rebuild both editions, the worker and the sitem
 
 `icons.mjs` needs `npm install --no-save sharp` first, and `pdf.mjs` needs Playwright. The page and the command line read the same catalog, and a test fails when a built file falls behind its source.
 
+<div dir="rtl">
+
+## بالعربية
+
+<!-- film-ar -->
+![عشر ثوان من أدوات الضوابط الوطنية الأساسية، جهة مختلقة تستوفي ضابطا فترتفع نسبتها إلى 77.4% ثم تفتح الخطة فترى ما بقي وترتيبه](docs/about/flow.gif)
+
+اعرف ما ينقص جهتك من الضوابط الوطنية الأساسية، ورتب العمل قبل 5 أكتوبر 2027.
+
+**[افتحها](https://knbcc.3li.info/)** | [شرحها](https://knbcc.3li.info/about/)
+<!-- /film-ar -->
+
+أصدر المركز الوطني للأمن السيبراني القرار رقم 2 لسنة 2026 ونشرته جريدة الكويت اليوم في الخامس من أبريل 2026، وعلى الجهات المشمولة به أن تستكمل تطبيق الضوابط الوطنية الأساسية للأمن السيبراني في موعد أقصاه الخامس من أكتوبر 2027.
+
+تجمع هذه الأداة الضوابط الأربعة والأربعين بنصها الرسمي، وتحت كل ضابط البنود التي يسأل عنها المدقق، فتقيس بها الجهة جاهزيتها وترتب ما بقي عليها من عمل، ثم تطبع التقرير وقوائم التحقق ومسودات الوثائق بالعربية والإنجليزية، ولا يغادر شيء من بياناتها المتصفح.
+
+</div>
+
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Kuwait NBCC is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Chapters 3 and 4 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), cover the decision. When the gazette carries an amendment, I compare the controls here with it word for word. Then I correct every passage of the book that cites what changed.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When the gazette carries an amendment, the text of the controls here is compared with it word for word, and every passage of the book that cites what changed is corrected. It adds:
-
-- The nine controls no international certificate covers, such as reporting incidents to the national center (chapter 3, National Cybersecurity Governance)
-- What an assessor asks about each of the 44 controls, and the evidence to show for it (chapter 4, Laws, Regulations, and Standards)
-- The order of work inside the deadline, with data classification first because seven other controls wait on it (chapter 5, Principles of Security Engineering and Risk)
-- What a cloud contract has to say on audit, incident notice and data ownership (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-
-The [About page](https://knbcc.3li.info/about/en/) shows where each of these lands in the book.
+Kuwait NBCC is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-أداة بالعربية والإنجليزية تقيس بها الجهة جاهزيتها للضوابط الوطنية الأساسية للأمن السيبراني في الكويت، ثم ترتب ما بقي عليها من عمل قبل الخامس من أكتوبر 2027.
+القرار رقم 2 لسنة 2026 في الفصل الرابع من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، وإذا صدر تعديل في الجريدة الرسمية قارنت به نص الضوابط هنا حرفا بحرف، ثم صححت في الكتاب كل موضع يستشهد بما تغير.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-إذا صدر تعديل في الجريدة الرسمية قورن به نص الضوابط هنا حرفا بحرف، ثم صحح في الكتاب كل موضع يستشهد بما تغير.
-
-- ترتيب العمل داخل مهلة القرار، وأوله تصنيف البيانات لأن سبعة ضوابط أخرى تنتظره (الفصل 3، إدارة المخاطر)
-- ما يسأل عنه المدقق في كل ضابط من الضوابط الأربعة والأربعين، والدليل الذي يطلبه (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- الضوابط التسعة التي لا تكفي فيها شهادة دولية، كإبلاغ المركز الوطني بالحوادث (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- ما ينص عليه العقد مع مزود السحابة في التدقيق والإخطار بالحوادث وملكية البيانات (الفصل 10، أمن الحوسبة السحابية)
-
-في [صفحة عن الأداة](https://knbcc.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+أدوات الضوابط الوطنية الأساسية من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

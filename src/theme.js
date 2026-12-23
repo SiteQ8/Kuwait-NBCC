@@ -27,7 +27,7 @@ export const TOKENS = {
   ochre: '#7A5C12',
   ochreSoft: '#FAF3E5',
   crimson: '#C8102E',
-  crimsonSoft: '#FAE7EA',
+  crimsonSoft: '#F4F1EE',
   slate: '#525C6E',
   slateSoft: '#5B6577'
 };
@@ -85,7 +85,7 @@ tbody tr:last-child td{border-bottom:none}
 }
 .pill-met{background:var(--green-soft); color:var(--green); border-color:#B3E1C6}
 .pill-partial{background:var(--ochre-soft); color:var(--ochre); border-color:#E9D6AE}
-.pill-gap{background:var(--crimson-soft); color:var(--crimson); border-color:#EFB7C0}
+.pill-gap{background:var(--crimson-soft); color:var(--crimson); border-color:#C6BBB4}
 .pill-exception{background:#E6EFFA; color:#0762C8; border-color:#B5CDEE}
 .pill-na,.pill-unassessed,.pill-unknown{background:var(--paper-alt); color:var(--slate); border-color:var(--line)}
 .bar{height:7px; background:var(--paper-alt); border-radius:100px; overflow:hidden}

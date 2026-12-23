@@ -57,7 +57,7 @@
   --kblue:#0033A0; --kblue-deep:#00287D; --kblue-2:#E6EBF6; --kblue-line:#B3C2E3;
   --green:#009A44; --green-ink:#007A3D; --green-2:#E5F5EC; --green-line:#B3E1C6;
   --gold:#CBA052; --gold-deep:#9C7832; --gold-ink:#7A5C12; --gold-2:#FAF3E5; --gold-line:#E9D6AE;
-  --red:#C8102E; --red-2:#FAE7EA; --red-line:#EFB7C0;
+  --red:#C8102E; --red-2:#F4F1EE; --red-line:#C6BBB4;
   --blue:#0762C8; --blue-2:#E6EFFA; --blue-line:#B5CDEE;
   --focus:#0033A0;
   /* The colophon is the one coloured surface, the national blue, and it
@@ -1311,7 +1311,7 @@ const STR = {
     jDocs:(d,r)=>`${d} drafts and ${r} field checklists`,
     tourTop:'Tour', tourStart:'Take the tour', tourSkip:'Skip the tour',
     skip:'Skip to content', sections:'Sections', switchLang:'Switch language',
-    fOffH:'Use it offline', fSrc:'Source on GitHub', fAbout:'The tool and the book', aboutPage:'about/en/',
+    fOffH:'Use it offline', fSrc:'Source on GitHub', fAbout:'How it works', aboutPage:'about/en/',
     installApp:'Install the app',
     installIos:'On iPhone, choose Share, then Add to Home Screen.'
   },
@@ -1460,7 +1460,7 @@ const STR = {
     jDocs:(d,r)=>`${arCount(d,'draft')} و${arCount(r,'checklist')}`,
     tourTop:'جولة', tourStart:'ابدأ الجولة', tourSkip:'تخطي الجولة',
     skip:'انتقل إلى المحتوى', sections:'الأقسام', switchLang:'تغيير اللغة',
-    fOffH:'تعمل دون اتصال', fSrc:'الشيفرة على GitHub', fAbout:'الأداة والكتاب', aboutPage:'about/',
+    fOffH:'تعمل دون اتصال', fSrc:'الشيفرة على GitHub', fAbout:'كيف تعمل', aboutPage:'about/',
     installApp:'ثبت التطبيق',
     installIos:'في جهاز iPhone اختر «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».'
   }
@@ -2457,8 +2457,8 @@ function renderAbout(){
     <pre class="cli">npx github:SiteQ8/Kuwait-NBCC init
 npx github:SiteQ8/Kuwait-NBCC assess nbcc-assessment.json
 npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre>
-    <h3>The tool and the book</h3>
-    <p>The toolkit is used to keep Ali AlEnezi's textbook, Cybersecurity in the Gulf, up to date. <a href="about/en/">See what it adds to each chapter</a>.</p>`;
+    <h3>How it works</h3>
+    <p><a href="about/en/">A page with a film of the tool</a> lays the 44 controls on a calendar up to the deadline, and shows when one person, two or more would finish them.</p>`;
   const ar = `
     <div class="phead"><h2>عن هذه الأداة</h2></div>
     <p>أصدر المركز الوطني للأمن السيبراني القرار رقم (2) لسنة 2026، ونشر في جريدة الكويت اليوم بالعدد 1785 في الخامس من أبريل 2026، ويضع ملحقه الأول، وهو الضوابط الوطنية الأساسية للأمن السيبراني، حدا أدنى وطنيا يجب على الجهات الخاضعة لاختصاص المركز تطبيقه، وقد منحت المادة السابعة من القرار مهلة ثمانية عشر شهرا من تاريخ النشر، لذلك يحل موعد الامتثال الكامل في الخامس من أكتوبر 2027.</p>
@@ -2472,8 +2472,8 @@ npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre
     <pre class="cli">npx github:SiteQ8/Kuwait-NBCC init
 npx github:SiteQ8/Kuwait-NBCC assess nbcc-assessment.json
 npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre>
-    <h3>الأداة والكتاب</h3>
-    <p>تستخدم معلومات هذه الأداة في تحديث كتاب «المرجع الخليجي الشامل في الأمن السيبراني» لعلي العنزي، وتبين <a href="about/">صفحة الأداة والكتاب</a> ما تضيفه إلى كل فصل.</p>`;
+    <h3>كيف تعمل</h3>
+    <p>في <a href="about/">صفحة الشرح</a> تصوير للأداة وهي تعمل، وتقويم يضع الضوابط الأربعة والأربعين على الأيام الباقية حتى الموعد، فترى متى ينتهي منها شخص واحد ومتى ينتهي منها فريق.</p>`;
   document.getElementById('aboutBody').innerHTML = `<div class="about">
     <div class="about-prose">${lang === 'ar' ? ar : en}</div>
     <aside class="about-side" aria-labelledby="scopeH">
