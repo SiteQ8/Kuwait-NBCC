@@ -1,6 +1,6 @@
 /* Written by scripts/build-site.mjs. Do not edit; rebuild instead. */
-const VERSION = 'nbcc-a1c730c3348c';
-const FILES = ["./","manifest.webmanifest","about/guide.css","about/guide.js","icons/mark-948a685d.svg","icons/mark-948a685d-32.png","icons/mark-948a685d-192.png","icons/mark-948a685d-512.png","icons/mark-948a685d-maskable.png","icons/mark-948a685d-180.png","fonts/amiri-700-arabic.woff2","fonts/amiri-700-latin.woff2","fonts/plex-mono-400-latin.woff2","fonts/plex-mono-500-latin.woff2","fonts/plex-sans-arabic-400-arabic.woff2","fonts/plex-sans-arabic-400-latin.woff2","fonts/plex-sans-arabic-500-arabic.woff2","fonts/plex-sans-arabic-500-latin.woff2","fonts/plex-sans-arabic-600-arabic.woff2","fonts/plex-sans-arabic-600-latin.woff2","fonts/source-serif-4-600-latin.woff2"];
+const VERSION = 'nbcc-b37dee563c04';
+const FILES = ["./","manifest.webmanifest","about/guide.css","about/guide.js","icons/mark-7b12f417.svg","icons/mark-7b12f417-32.png","icons/mark-7b12f417-192.png","icons/mark-7b12f417-512.png","icons/mark-7b12f417-maskable.png","icons/mark-7b12f417-180.png","fonts/amiri-700-arabic.woff2","fonts/amiri-700-latin.woff2","fonts/plex-mono-400-latin.woff2","fonts/plex-mono-500-latin.woff2","fonts/plex-sans-arabic-400-arabic.woff2","fonts/plex-sans-arabic-400-latin.woff2","fonts/plex-sans-arabic-500-arabic.woff2","fonts/plex-sans-arabic-500-latin.woff2","fonts/plex-sans-arabic-600-arabic.woff2","fonts/plex-sans-arabic-600-latin.woff2","fonts/source-serif-4-600-latin.woff2"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));

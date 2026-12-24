@@ -17,17 +17,17 @@
   ],
   "icons": [
     {
-      "src": "icons/mark-948a685d-192.png",
+      "src": "icons/mark-7b12f417-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icons/mark-948a685d-512.png",
+      "src": "icons/mark-7b12f417-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icons/mark-948a685d-maskable.png",
+      "src": "icons/mark-7b12f417-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

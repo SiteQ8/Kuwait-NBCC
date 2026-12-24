@@ -10,7 +10,7 @@
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-:root{--ground:#ffffff;--ink:#10161c;--soft:#47535f;--line:#d7dde3;--fill:#f2f5f7;--panel:#10161d;--on:#e6ecf2;--dim:#98a5b2;--accent:#0033a0;--bad:#a8241b;--warn:#80580d;--ok:#1b6847;--gut:clamp(18px,4.4vw,64px);--w:1180px;--hw:600;
+:root{--ground:#ffffff;--ink:#10161c;--soft:#47535f;--line:#d7dde3;--fill:#f2f5f7;--panel:#10161d;--on:#e6ecf2;--dim:#98a5b2;--accent:#1e4560;--bad:#a8241b;--warn:#80580d;--ok:#1b6847;--gut:clamp(18px,4.4vw,64px);--w:1180px;--hw:600;
   --head:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;--text:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;--mono:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
 /* what every page starts from */
 *{box-sizing:border-box}
@@ -266,7 +266,7 @@ dialog.note button{margin-top:20px;min-height:46px;padding:0 22px;border:0;backg
 .block>div{padding:14px clamp(16px,2vw,28px) 15px;border-inline-start:1px solid rgb(255 255 255/.28);flex:1}
 .block>div:first-child{border:0}
 .block{display:flex}
-.block dt{font-size:15px;color:#d5e0f6;line-height:1.5}
+.block dt{font-size:15px;color:#cfdbe4;line-height:1.5}
 .block dd{font-size:clamp(20px,1.75vw,26px);font-weight:600;line-height:1.4}
 .block [hidden]{display:none}
 .f-report .film{margin-top:0}

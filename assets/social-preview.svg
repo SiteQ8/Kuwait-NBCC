@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
 <rect width="1280" height="640" fill="#FFFFFF"/>
-<g transform="translate(568 166) scale(1.2)"><path fill="#0033A0" d="M0 80L8 14H10.5A7 7 0 0 1 24.5 14H27V27H33V24A2 2 0 0 1 37 24V27H43V24A2 2 0 0 1 47 24V27H53V24A2 2 0 0 1 57 24V27H63V24A2 2 0 0 1 67 24V27H73V24A2 2 0 0 1 77 24V27H83V24A2 2 0 0 1 87 24V27H93V14H95.5A7 7 0 0 1 109.5 14H112L120 80H72V46H48V80Z"/><path fill="#CBA052" d="M48 46H59V80H48ZM61 46H72V80H61Z"/></g>
+<g transform="translate(568 166) scale(1.2)"><path fill="#1E4560" d="M0 80L8 14H10.5A7 7 0 0 1 24.5 14H27V27H33V24A2 2 0 0 1 37 24V27H43V24A2 2 0 0 1 47 24V27H53V24A2 2 0 0 1 57 24V27H63V24A2 2 0 0 1 67 24V27H73V24A2 2 0 0 1 77 24V27H83V24A2 2 0 0 1 87 24V27H93V14H95.5A7 7 0 0 1 109.5 14H112L120 80H72V46H48V80Z"/><path fill="#BFA56E" d="M48 46H59V80H48ZM61 46H72V80H61Z"/></g>
 <text x="640" y="330" text-anchor="middle" font-family="Amiri,serif" font-size="54" font-weight="700" fill="#000000" direction="rtl">الضوابط الوطنية الأساسية للأمن السيبراني</text>
 <text x="640" y="384" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="28" font-weight="600" fill="#2C3445">Kuwait National Basic Cybersecurity Controls</text>
 <text x="640" y="428" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-size="18" fill="#525C6E">Annex (1) to Decision No. 2 of 2026 of the National Cyber Security Center</text>
 <line x1="90" y1="468" x2="1190" y2="468" stroke="#000000" stroke-width="1"/>
 <line x1="90" y1="473" x2="1190" y2="473" stroke="#000000" stroke-width="1"/>
 <text x="90" y="510" font-family="IBM Plex Sans Arabic,sans-serif" font-size="19" fill="#525C6E">Scope <tspan font-weight="600" fill="#000000">44 controls, 329 checks</tspan></text>
-<text x="640" y="510" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-size="19" fill="#525C6E">Due <tspan font-weight="600" fill="#C8102E">5 October 2027</tspan></text>
+<text x="640" y="510" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-size="19" fill="#525C6E">Due <tspan font-weight="600" fill="#9E2B25">5 October 2027</tspan></text>
 <text x="1190" y="510" text-anchor="end" font-family="IBM Plex Sans Arabic,sans-serif" font-size="19" font-weight="600" fill="#000000">knbcc.3li.info</text>
-<rect y="626" width="1280" height="14" fill="#0033A0"/>
+<rect y="626" width="1280" height="14" fill="#1E4560"/>
 </svg>

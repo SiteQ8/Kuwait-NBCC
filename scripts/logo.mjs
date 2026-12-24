@@ -1,6 +1,6 @@
 /*
- * The mark: a gate of the old town wall of Kuwait, in the national blue, with
- * its double door in the gold of the State emblem.
+ * The mark: a gate of the old town wall of Kuwait, in steel blue, with its
+ * double door in the colour of sand.
  *
  * It is drawn after the gates of the wall Kuwait built in 1920, which were kept
  * when the wall itself came down in 1957: battered mud walls, a corner tower
@@ -9,10 +9,8 @@
  * controls are grouped under, and the door is closed with a line of light
  * between its leaves. A gate is what the basic controls are: the way in, kept.
  *
- * The colours are the official colours of the State of Kuwait as its visual
- * identity of November 2024 sets them: Kuwait Blue (Pantone 286 C) and the
- * emblem gold (Pantone 7407 C), with white. It borrows no emblem of the State,
- * because this is a readiness aid and not an instrument of the State.
+ * It borrows no emblem and no colour of the State's visual identity, because
+ * this is a readiness aid and not an instrument of the State.
  *
  * Every drawing of the mark comes from the geometry below, so the favicon, the
  * app icons, the page header, the masthead and the colophon cannot drift apart.
@@ -28,7 +26,7 @@ import { createHash } from 'node:crypto';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 
-export const COLORS = { blue: '#0033A0', gold: '#CBA052', white: '#FFFFFF', ink: '#000000' };
+export const COLORS = { blue: '#1E4560', gold: '#BFA56E', white: '#FFFFFF', ink: '#000000' };
 
 // Drawn on a box 120 units wide and 80 high, with the ground line at the
 // bottom. The walls lean in by eight units from the ground to the tower tops,
@@ -80,7 +78,7 @@ export function gateSVG({ title = true, ...colors } = {}) {
     + (title ? '<title>Kuwait NBCC</title>' : '') + gate(colors) + '</svg>\n';
 }
 
-/* The gate on a square of Kuwait Blue, for icons. `scale` is the share of the
+/* The gate on a square of the steel blue, for icons. `scale` is the share of the
    side the gate's width takes, `radius` rounds the square and is zero where the
    platform masks the icon itself, and `lift` raises the gate a little above
    the centre, where a building looks seated rather than sinking. */

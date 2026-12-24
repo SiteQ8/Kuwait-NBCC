@@ -860,8 +860,8 @@ test('the skip link is reachable rather than parked off screen', () => {
 test('text colours meet the contrast the interface promises', () => {
   // These were measured against the paper background in a browser. The
   // secondary slate and the ochre both had to darken to clear 4.5 to 1. The
-  // official green and gold of the State emblem are fills: their text takes
-  // the deeper shades named -ink, and those are what is held to 4.5 to 1.
+  // green and the sand are fills: their text takes the deeper shades named
+  // -ink, and those are what is held to 4.5 to 1.
   const html = buildSite();
   const tok = (name) => (html.match(new RegExp(`--${name}\\s*:\\s*(#[0-9A-Fa-f]{6})`)) || [])[1];
   const lum = (hex) => {
@@ -874,7 +874,7 @@ test('text colours meet the contrast the interface promises', () => {
     return (x + 0.05) / (y + 0.05);
   };
   const paper = tok('paper');
-  for (const name of ['slate', 'slate-2', 'gold-ink', 'red', 'green-ink', 'blue', 'kblue', 'ink']) {
+  for (const name of ['slate', 'slate-2', 'gold-ink', 'red', 'green-ink', 'blue', 'main', 'ink']) {
     const c = tok(name);
     assert.ok(c, `token --${name} is missing`);
     assert.ok(ratio(c, paper) >= 4.5,
@@ -2778,20 +2778,24 @@ test('the gate keeps its six merlons, its door and its symmetry', () => {
   }
 });
 
-test('the mark and the page carry the official colours of the State of Kuwait', () => {
-  // Kuwait Blue is the national colour of the State's visual identity of
-  // November 2024; the gold, green and red are the colours of the State
-  // emblem; black and white are the ink and the paper.
-  assert.equal(MARK_COLORS.blue, '#0033A0');
-  assert.equal(MARK_COLORS.gold, '#CBA052');
+test('the mark and the page carry one palette, and no flag or colour of the State', () => {
+  // The toolkit is independent work, so it does not dress as a publication of
+  // the State: the flag, Kuwait Blue and the colours of the emblem stay out.
+  assert.equal(MARK_COLORS.blue, '#1E4560');
+  assert.equal(MARK_COLORS.gold, '#BFA56E');
   const css = buildSite().match(/<style>([\s\S]*?)<\/style>/)[1];
-  for (const [token, hex] of [['kblue', '#0033A0'], ['gold', '#CBA052'], ['green', '#009A44'],
-    ['red', '#C8102E'], ['ink', '#000000'], ['paper', '#FFFFFF']]) {
+  for (const [token, hex] of [['main', '#1E4560'], ['gold', '#BFA56E'], ['green', '#3E7F62'],
+    ['red', '#9E2B25'], ['ink', '#000000'], ['paper', '#FFFFFF']]) {
     assert.ok(new RegExp(`--${token}:${hex}[;\\s]`).test(css), `--${token} should be ${hex}`);
   }
-  // The arc of functions runs from the emblem green to Kuwait Blue.
-  assert.equal(FUNCTIONS.find((f) => f.id === 'GOV').color, '#009A44');
-  assert.equal(FUNCTIONS.find((f) => f.id === 'RC').color, '#0033A0');
+  // The arc of functions runs from the green to the steel blue.
+  assert.equal(FUNCTIONS.find((f) => f.id === 'GOV').color, '#3E7F62');
+  assert.equal(FUNCTIONS.find((f) => f.id === 'RC').color, '#1E4560');
+  const state = /#(0033A0|009A44|C8102E|CBA052)\b/i;
+  for (const [name, text] of [['the page', buildSite()], ['the report', renderReport(JSON.parse(readFileSync(EXAMPLE, 'utf8')))], ...Object.entries(markFiles())]) {
+    assert.ok(!state.test(text), `${name} carries a colour of the State's visual identity`);
+  }
+  assert.ok(!/class="flag"|flagLabel/.test(buildSite()), 'the page draws the flag');
 });
 
 test('colours and faces live in the token block, not in the rules', () => {

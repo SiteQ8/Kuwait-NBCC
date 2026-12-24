@@ -42,11 +42,10 @@ export const REGULATION = {
 
 /*
  * The colour of a function is not decoration. The six defensive functions are a
- * sequence, so they share one arc and the step records the position. The arc
- * runs between two official colours of the State of Kuwait, from the green of
- * the State emblem to Kuwait Blue, the national colour. Appendix A applies only
- * to an entity that consumes public cloud, so it sits outside the arc in the
- * emblem gold rather than reading as a seventh peer.
+ * sequence, so they share one arc, from green to steel blue, and the step
+ * records the position. Appendix A applies only to an entity that consumes
+ * public cloud, so it sits outside the arc in the sand rather than reading as a
+ * seventh peer.
  */
 export const FUNCTIONS = [
   {
@@ -55,7 +54,7 @@ export const FUNCTIONS = [
     nameAr: 'الحوكمة',
     blurb: 'Establish and monitor the cybersecurity risk management strategy, expectations and policy.',
     blurbAr: 'وضع استراتيجية إدارة مخاطر الأمن السيبراني وتوقعاتها وسياساتها ومتابعتها.',
-    color: '#009A44'
+    color: '#3E7F62'
   },
   {
     id: 'ID',
@@ -63,7 +62,7 @@ export const FUNCTIONS = [
     nameAr: 'التحديد',
     blurb: 'Determine the current cybersecurity risk to the entity.',
     blurbAr: 'تحديد مخاطر الأمن السيبراني الحالية على الجهة.',
-    color: '#008961'
+    color: '#387362'
   },
   {
     id: 'PR',
@@ -71,7 +70,7 @@ export const FUNCTIONS = [
     nameAr: 'الحماية',
     blurb: 'Prevent or reduce cybersecurity risks.',
     blurbAr: 'منع مخاطر الأمن السيبراني أو الحد منها.',
-    color: '#007775'
+    color: '#316861'
   },
   {
     id: 'DE',
@@ -79,7 +78,7 @@ export const FUNCTIONS = [
     nameAr: 'الكشف',
     blurb: 'Find and analyze possible cybersecurity attacks and compromise.',
     blurbAr: 'اكتشاف الهجمات السيبرانية المحتملة وحالات الاختراق وتحليلها.',
-    color: '#006486'
+    color: '#2B5C61'
   },
   {
     id: 'RS',
@@ -87,7 +86,7 @@ export const FUNCTIONS = [
     nameAr: 'الاستجابة',
     blurb: 'Take action regarding a detected cybersecurity incident.',
     blurbAr: 'اتخاذ الإجراءات اللازمة حيال أي حادث سيبراني مكتشف.',
-    color: '#004F94'
+    color: '#245160'
   },
   {
     id: 'RC',
@@ -95,7 +94,7 @@ export const FUNCTIONS = [
     nameAr: 'التعافي',
     blurb: 'Restore assets and operations impacted by a cybersecurity incident.',
     blurbAr: 'استعادة الأصول والعمليات المتأثرة بالحادث السيبراني.',
-    color: '#0033A0'
+    color: '#1E4560'
   },
   {
     id: 'CLD',
@@ -103,7 +102,7 @@ export const FUNCTIONS = [
     nameAr: 'الحوسبة السحابية',
     blurb: 'Appendix A minimum controls for entities consuming public cloud services.',
     blurbAr: 'الحد الأدنى من ضوابط الملحق أ للجهات التي تستخدم خدمات الحوسبة السحابية العامة.',
-    color: '#9C7832'
+    color: '#85703C'
   }
 ];
 

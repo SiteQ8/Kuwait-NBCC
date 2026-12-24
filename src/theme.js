@@ -1,12 +1,12 @@
 /*
  * Design tokens shared by the report and the web workbench.
  *
- * The palette is the official colours of the State of Kuwait, as its visual
- * identity of November 2024 sets them: Kuwait Blue, the national colour, for
- * the masthead, links and the elapsed window; the green, red and gold of the
- * State emblem for what is met, what is missing and what is partial; black
- * and white for the ink and the paper. Where an official colour is too light
- * to carry small text on white, the text takes a deeper shade of it. Type
+ * A steel blue is for the masthead, links and the elapsed window; green,
+ * brick red and sand for what is met, what is missing and what is partial;
+ * black and white for the ink and the paper. The colours of the State are
+ * left to the State, because a report from this toolkit is not one of its
+ * papers. Where a colour is too light to carry small text on white, the text
+ * takes a deeper shade of it. Type
  * is IBM Plex Sans Arabic, which carries Latin and Arabic in one family so a
  * bilingual instrument does not change voice when it changes script, with IBM
  * Plex Mono reserved for control identifiers and figures, which genuinely are
@@ -19,14 +19,14 @@ export const TOKENS = {
   paper: '#FFFFFF',
   paperAlt: '#F4F6FA',
   line: '#DDE2EB',
-  blue: '#0033A0',
-  blueSoft: '#E6EBF6',
-  onBlue: '#D5DEF0',
-  green: '#007A3D',
-  greenSoft: '#E5F5EC',
-  ochre: '#7A5C12',
-  ochreSoft: '#FAF3E5',
-  crimson: '#C8102E',
+  blue: '#1E4560',
+  blueSoft: '#E9EFF3',
+  onBlue: '#CFDBE4',
+  green: '#2B6149',
+  greenSoft: '#E9F2ED',
+  ochre: '#6A5722',
+  ochreSoft: '#F7F3E9',
+  crimson: '#9E2B25',
   crimsonSoft: '#F4F1EE',
   slate: '#525C6E',
   slateSoft: '#5B6577'
@@ -83,10 +83,10 @@ tbody tr:last-child td{border-bottom:none}
   display:inline-block; padding:2px 9px; border-radius:100px;
   font-size:.76rem; font-weight:600; border:1px solid transparent; white-space:nowrap;
 }
-.pill-met{background:var(--green-soft); color:var(--green); border-color:#B3E1C6}
-.pill-partial{background:var(--ochre-soft); color:var(--ochre); border-color:#E9D6AE}
+.pill-met{background:var(--green-soft); color:var(--green); border-color:#BFD6CA}
+.pill-partial{background:var(--ochre-soft); color:var(--ochre); border-color:#E1D6BB}
 .pill-gap{background:var(--crimson-soft); color:var(--crimson); border-color:#C6BBB4}
-.pill-exception{background:#E6EFFA; color:#0762C8; border-color:#B5CDEE}
+.pill-exception{background:#EAF0F7; color:#3A6EA5; border-color:#BDD0E5}
 .pill-na,.pill-unassessed,.pill-unknown{background:var(--paper-alt); color:var(--slate); border-color:var(--line)}
 .bar{height:7px; background:var(--paper-alt); border-radius:100px; overflow:hidden}
 .bar > i{display:block; height:100%; border-radius:100px}
@@ -179,14 +179,14 @@ export function statusPill(state, lang = 'en') {
 }
 
 /*
- * A score runs from a gap to met, so the ramp runs from the flag red through
- * the emblem gold to the green, and each step between is the even mix of the
- * two official colours either side of it. Every step clears 4.5:1 on the paper.
+ * A score runs from a gap to met, so the ramp runs from the red through the
+ * sand to the green, and each step between is the even mix of the two colours
+ * either side of it. Every step clears 4.5:1 on the paper.
  */
 export function scoreColor(percent) {
   if (percent >= 95) return TOKENS.green;
-  if (percent >= 75) return '#3D6B28';
+  if (percent >= 75) return '#4A5C36';
   if (percent >= 50) return TOKENS.ochre;
-  if (percent >= 25) return '#A13620';
+  if (percent >= 25) return '#844124';
   return TOKENS.crimson;
 }
