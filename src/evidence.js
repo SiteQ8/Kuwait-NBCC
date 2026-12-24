@@ -14,7 +14,7 @@
 
 import { CONTROLS, getControl, appliesTo, normalizeProfile } from './catalog.js';
 import { REGULATION } from './regulation.js';
-import { count } from './messages.js';
+import { count } from './counting.js';
 
 /*
  * Days after collection at which an artifact stops being good enough to show.

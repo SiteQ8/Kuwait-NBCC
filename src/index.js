@@ -21,6 +21,7 @@ export {
 export { assess, scaffold, validateAssessment, bandFor, BANDS, STATUSES } from './assess.js';
 export { buildPlan, deadlineStatus, evidencePack, milestones, prioritize, PHASES, DEPENDENCIES } from './plan.js';
 export { crosswalkTable, reverseIndex, mappingsFor, coverageSummary, validateCrosswalk, FRAMEWORKS, ISO_MAP } from './crosswalk.js';
-export { renderReport, renderMarkdown, renderCSV } from './report.js';
+export { renderReport, reportParts, renderMarkdown, renderCSV } from './report.js';
 export { diffAssessments } from './diff.js';
+export { exampleAssessment } from './example.js';
 export { TOKENS, BASE_CSS, windowScaleSVG } from './theme.js';

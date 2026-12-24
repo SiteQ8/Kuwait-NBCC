@@ -13,7 +13,7 @@
 
 import { CONTROLS, getControl, appliesTo, normalizeProfile } from './catalog.js';
 import { REGULATION } from './regulation.js';
-import { count } from './messages.js';
+import { count } from './counting.js';
 
 export const ROLES = [
   {

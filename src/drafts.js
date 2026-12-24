@@ -11,7 +11,7 @@
 
 import { CONTROLS, getControl } from './catalog.js';
 import { REGULATION } from './regulation.js';
-import { count } from './messages.js';
+import { count } from './counting.js';
 
 export const DOCUMENTS = [
   {
@@ -108,7 +108,7 @@ export const DOCUMENTS = [
     intro: 'Records every deviation from policy with its risk acceptance and expiry, as Article 4 requires.',
     introAr: 'يسجل كل خروج عن السياسة مع قبول المخاطر وتاريخ الانتهاء، وفق ما توجبه المادة الرابعة.',
     columns: ['Reference', 'Control', 'Scope', 'Reason', 'Compensating control', 'Risk accepted by', 'Date accepted', 'Expiry', 'Status'],
-    columnsAr: ['المرجع', 'الضابط', 'النطاق', 'السبب', 'الضابط التعويضي', 'من قبل المخاطر', 'تاريخ القبول', 'تاريخ الانتهاء', 'الحالة']
+    columnsAr: ['المرجع', 'الضابط', 'النطاق', 'السبب', 'الضابط التعويضي', 'المسؤول عن قبول المخاطر', 'تاريخ القبول', 'تاريخ الانتهاء', 'الحالة']
   },
   {
     id: 'provider-register',

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { runInNewContext } from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
@@ -12,7 +13,8 @@ import {
 import { assess, scaffold, validateAssessment, bandFor, STATUSES } from '../src/assess.js';
 import { buildPlan, deadlineStatus, evidencePack, milestones, prioritize, DEPENDENCIES } from '../src/plan.js';
 import { crosswalkTable, reverseIndex, mappingsFor, coverageSummary, validateCrosswalk, ISO_MAP } from '../src/crosswalk.js';
-import { renderReport, renderMarkdown, renderCSV } from '../src/report.js';
+import { renderReport, renderMarkdown, renderCSV, reportParts } from '../src/report.js';
+import { exampleAssessment, EXAMPLE_NAMES } from '../src/example.js';
 import { diffAssessments } from '../src/diff.js';
 import { evidenceRegister, unevidencedClaims, renderRegisterCSV, readEvidenceRecords, REFRESH_DAYS } from '../src/evidence.js';
 import { forecast, buildSeries } from '../src/trend.js';
@@ -21,7 +23,7 @@ import { MESSAGES, count, countAfter } from '../src/messages.js';
 import { DOCUMENTS, getDocument, renderDraft, validateDocuments, DRAFT_STATS } from '../src/drafts.js';
 import { ROLES, buildChecklist, renderChecklist, validateRoles, CHECKLIST_STATS } from '../src/checklists.js';
 import {
-  buildSite, buildPayload, buildManifest, buildServiceWorker, precacheList,
+  buildSite, buildPayload, buildModules, buildManifest, buildServiceWorker, precacheList,
   buildRobots, buildSitemap, structuredData, readPdfIndex, tourBlock, HEAD, SITE
 } from '../scripts/build-site.mjs';
 import { markFiles, COLORS as MARK_COLORS, GATE, DOOR, GRID, ICONS, ICO_SIZES } from '../scripts/logo.mjs';
@@ -327,7 +329,7 @@ test('the Arabic interface carries no calqued English idioms', () => {
   const site = buildSite();
   const report = renderReport(JSON.parse(readFileSync(EXAMPLE, 'utf8')), { today: SEP, lang: 'ar' });
   const cli = readFileSync(resolve(root, 'src/messages.js'), 'utf8');
-  const reportSource = readFileSync(resolve(root, 'src/report.js'), 'utf8');
+  const reportSource = readFileSync(resolve(root, 'src/sheet.js'), 'utf8');
   const surfaces = [site, report, cli, reportSource].join('\n');
   const calques = {
     'أين تقف الجهة': 'Where the entity stands, translated literally',
@@ -836,7 +838,8 @@ test('the shipped page carries the landmarks and links its tabs to its panels', 
     assert.ok(html.includes(`id="panel-${controls}" role="tabpanel" aria-labelledby="tab-${controls}"`),
       `panel ${controls} does not point back at its tab`);
   }
-  assert.equal((html.match(/<h1/g) || []).length, 1, 'exactly one h1');
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/g, '');
+  assert.equal((markup.match(/<h1/g) || []).length, 1, 'exactly one h1');
   assert.ok(html.includes('aria-live="polite"'), 'score changes need to be announced');
 });
 
@@ -904,7 +907,11 @@ test('the marker reaches every surface that shows a check', () => {
   assert.ok(site.includes('beyondAnnex'), 'the payload must carry the flag');
   assert.ok(site.includes('beyondMark'), 'the workbench must render it');
   const report = renderReport(JSON.parse(readFileSync(EXAMPLE, 'utf8')), { today: SEP });
-  assert.equal((report.match(/beyond the Annex/g) || []).length, 9);
+  // Once for each of the nine in the list that opens on a screen, and again on
+  // paper beside every one of them that is still open.
+  const list = report.slice(report.indexOf('<section class="detail">'), report.indexOf('<section class="on-paper">'));
+  assert.equal((list.match(/beyond the Annex/g) || []).length, 9);
+  assert.ok((report.match(/beyond the Annex/g) || []).length > 9, 'the printed record must mark them too');
   const shown = execFileSync(process.execPath, [CLI, 'show', 'CLD-6'], { encoding: 'utf8' });
   assert.ok(shown.includes('beyond the Annex'));
   assert.ok(shown.includes('The Annex does not state them'));
@@ -2280,6 +2287,132 @@ test('the HTML report is self contained and complete', () => {
   assert.ok(html.includes('Example Holding Group'));
   assert.ok(html.includes('Decision No. 2 of 2026'));
   for (const c of CONTROLS) assert.ok(html.includes(`>${c.id}<`), `${c.id} missing from the report`);
+});
+
+test('the printed record carries what GOV-5 asks to be kept', () => {
+  // Results, key gaps, actions and target dates, with an owner for each and the
+  // evidence behind it. A sheet that shows a score alone is not that record.
+  const doc = exampleAssessment({ lang: 'en', today: SEP });
+  const html = renderReport(doc, { today: SEP });
+  const record = html.slice(html.indexOf('<section class="on-paper">'));
+  const entries = record.split('<article class="entry">').slice(1);
+  assert.equal(entries.length, CONTROLS.length, 'every applicable control has its entry');
+  const result = assess(doc);
+  entries.forEach((text, i) => {
+    const row = result.controls[i];
+    assert.ok(text.includes(`>${row.id}<`), `${row.id} is out of its place`);
+    assert.ok(text.includes(row.owner), `${row.id} does not say who answers for it`);
+    if (row.targetDate) assert.ok(/Target date <b>/.test(text), `${row.id} has open work and no date`);
+    if (row.state === 'unassessed') return;
+    for (const { index } of row.openChecks) {
+      const text1 = CONTROLS[i].checks[index].replace(/&/g, '&amp;');
+      assert.ok(text.includes(text1), `${row.id} leaves out an open check: ${text1}`);
+    }
+  });
+  assert.ok(record.includes(doc.controls['GOV-1'].evidence[0].reference), 'the record names where evidence is kept');
+  // The exceptions table names what the Decision defines an exception by.
+  const ex = doc.controls['PR-2'].exception;
+  const table = html.slice(html.indexOf('<table class="reg exc">'), html.indexOf('</table>', html.indexOf('<table class="reg exc">')));
+  for (const part of [ex.reason, ex.scope, ex.compensating, ex.acceptedBy]) assert.ok(table.includes(part), `the exceptions leave out ${part}`);
+  assert.ok(table.includes('In force'));
+  // An exception nobody leans on any more is not listed.
+  doc.controls['PR-2'].checks[11] = 'met';
+  assert.ok(!renderReport(doc, { today: SEP }).includes('<table class="reg exc">'));
+});
+
+test('the page prints the report the command line writes', () => {
+  // One document for both, so the page carries the code of src/sheet.js and
+  // the numbers on the two can never drift apart.
+  const context = { DATA: JSON.parse(JSON.stringify(buildPayload())), out: null };
+  runInNewContext(`${buildModules()}\nout = TOOL;`, context);
+  const flat = (r) => (r.css + r.body + r.page).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
+  for (const lang of ['en', 'ar']) {
+    const doc = exampleAssessment({ lang, today: SEP });
+    assert.equal(JSON.stringify(context.out.example.exampleAssessment({ lang, today: SEP })), JSON.stringify(doc));
+    for (const paper of [true, false]) {
+      assert.equal(flat(context.out.sheet.reportParts(doc, { lang, today: SEP, paper })), flat(reportParts(doc, { lang, today: SEP, paper })));
+    }
+  }
+  const site = buildSite();
+  assert.ok(site.includes("TOOL.sheet.reportParts(state, { lang, paper:true })"));
+  // While it prints, the page behind the sheet is left out.
+  assert.ok(site.includes('.reporting body > *:not(#paper){display:none !important}'));
+  assert.ok(site.includes("document.documentElement.classList.add('reporting');"));
+});
+
+test('the invented example is whole, half way and plainly invented', () => {
+  for (const lang of ['en', 'ar']) {
+    const doc = exampleAssessment({ lang, today: SEP });
+    assert.deepEqual(validateAssessment(doc), []);
+    assert.equal(Object.keys(doc.controls).length, CONTROLS.length);
+    for (const c of CONTROLS) {
+      const e = doc.controls[c.id];
+      assert.equal(e.checks.length, c.checks.length, `${c.id} answers the wrong number of checks`);
+      assert.ok(e.checks.every(Boolean), `${c.id} has an answer the example does not know`);
+      for (const rec of e.evidence) assert.ok(rec.item < c.evidence.length, `${c.id} has no artifact ${rec.item}`);
+      // Work that is open has a date, and work that is done has none.
+      const open = e.checks.some((v) => v !== 'met' && v !== 'na');
+      assert.equal(Boolean(e.targetDate), open, `${c.id} and its target date disagree`);
+    }
+    const r = assess(doc);
+    assert.ok(r.scores.implementation > 50 && r.scores.implementation < 75, `half way reads ${r.scores.implementation}`);
+    assert.ok(r.scores.posture > r.scores.implementation, 'the exception should count in the posture alone');
+    // The name says it, the report says it at its head and foot, and so does
+    // every sheet of it.
+    assert.ok(EXAMPLE_NAMES.includes(doc.entity.name) && /invented|مختلقة/i.test(doc.entity.name));
+    const parts = reportParts(doc, { lang, today: SEP, paper: true });
+    const tag = lang === 'ar' ? 'مثال لجهة مختلقة' : 'Example of an invented entity';
+    assert.ok(parts.body.includes(tag) && parts.page.includes(`@top-center{content:"${tag}"`));
+    if (lang === 'en') assert.ok(!ARABIC.test(JSON.stringify(doc)), 'the English example leaked Arabic');
+  }
+  assert.ok(!reportParts(scaffold(), { today: SEP }).page.includes('@top-center'), 'a real report carries no such mark');
+  // It is as fresh and as far from its dates whenever it is opened.
+  for (const day of ['2026-04-06', '2027-08-01', '2027-10-04', '2028-03-01']) {
+    const today = new Date(`${day}T09:00:00Z`);
+    const doc = exampleAssessment({ today });
+    for (const [id, e] of Object.entries(doc.controls)) {
+      if (!e.targetDate) continue;
+      assert.ok(e.targetDate >= day, `${id} is late the day the example opens on ${day}`);
+      if (day < REGULATION.deadline) assert.ok(e.targetDate <= REGULATION.deadline, `${id} is due after the deadline`);
+    }
+  }
+});
+
+test('cli init writes the example in either language', () => {
+  for (const [args, name] of [[['init', '--example', '--stdout'], EXAMPLE_NAMES[0]], [['init', '--example', '--stdout', '--ar'], EXAMPLE_NAMES[1]]]) {
+    const doc = JSON.parse(cli(args));
+    assert.equal(doc.entity.name, name);
+    assert.equal(doc.example, true);
+    assert.deepEqual(validateAssessment(doc), []);
+  }
+});
+
+test('the example never touches the answers of the reader', () => {
+  const site = buildSite();
+  assert.ok(/function save\(\) \{\s*if \(own\) return;/.test(site), 'saving must stop while the example is open');
+  assert.ok(site.includes('if (!own) own = state;'), 'the answers have to be set aside once, before the example replaces them');
+  assert.ok(site.includes('state = own;\n  own = null;'));
+  assert.ok(site.includes("if (start === 'example') openExample();"));
+  assert.ok(site.includes("else if (h === 'example') openExample();"));
+  // Its strip is part of the chrome that stays in view on every section.
+  assert.ok(site.indexOf('id="exBar"') < site.indexOf('</header>'));
+  // Starting over is not offered on it, since there is nothing of the reader's to clear.
+  assert.ok(site.includes("${own ? '' : `<button type=\"button\" class=\"btn btn-quiet\" id=\"rst\">"));
+});
+
+test('an exception is recorded where it is chosen', () => {
+  // The page offered the answer and had nowhere to write the reason, the
+  // acceptance or the date, so every exception silently counted as a gap.
+  const site = buildSite();
+  for (const id of ['x-reason', 'x-scope', 'x-comp', 'x-by', 'x-expiry', 'x-accept', 'n-why']) {
+    assert.ok(site.includes(`id="${id}"`), `the record has no field ${id}`);
+  }
+  assert.ok(site.includes('aria-pressed="${chosen[i]===v}"'), 'the button pressed must be the one the reader chose');
+  const table = site.slice(site.indexOf('const STR = {'), site.indexOf('function t('));
+  for (const key of ['exOpen', 'exLine', 'exClose', 'xH', 'xP', 'xReason', 'xScope', 'xScopeP', 'xComp', 'xBy', 'xExpiry',
+    'xAccept', 'xValid', 'xOver', 'xShort', 'naH', 'naWhy', 'naP']) {
+    assert.equal(table.match(new RegExp(`[\\s,]${key}:`, 'g')).length, 2, `${key} has to be written in both languages`);
+  }
 });
 
 test('report output escapes anything an entity types', () => {

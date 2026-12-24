@@ -173,6 +173,40 @@ export function buildPayload() {
   };
 }
 
+/*
+ * The report and the invented example, for the page. The page prints the same
+ * report as `nbcc report` because it runs the same code. Each module goes into
+ * a scope of its own in the page's script, without the comments that take
+ * whole lines, and the controls it reads are the ones the page already holds.
+ */
+const PAGE_MODULES = ['catalog', 'counting', 'theme', 'crosswalk', 'assess', 'plan', 'evidence', 'sheet', 'example'];
+const FROM_PAGE = {
+  regulation: '{ REGULATION: DATA.regulation, FUNCTIONS: DATA.functions }',
+  govern: "{ GOVERN: of('GOV') }",
+  identify: "{ IDENTIFY: of('ID') }",
+  protect: "{ PROTECT: of('PR') }",
+  operate: "{ DETECT: of('DE'), RESPOND: of('RS'), RECOVER: of('RC') }",
+  cloud: "{ CLOUD: of('CLD') }"
+};
+export function buildModules() {
+  const parts = PAGE_MODULES.map((name) => {
+    const names = new Set();
+    const code = readFileSync(resolve(root, `src/${name}.js`), 'utf8')
+      .replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n/gm, '')
+      .replace(/^[ \t]*\/\/.*\n/gm, '')
+      .replace(/^import \{([^}]+)\} from '\.\/(?:controls\/)?(\w+)\.js';\n/gm, (_, list, from) => `const {${list}} = TOOL.${from};\n`)
+      .replace(/^export \{([^}]+)\};\n/gm, (_, list) => { for (const n of list.split(',')) names.add(n.trim()); return ''; })
+      .replace(/^export (const|function) (\w+)/gm, (_, kind, id) => { names.add(id); return `${kind} ${id}`; })
+      .replace(/\n{2,}/g, '\n');
+    if (/^(import|export)\b/m.test(code)) throw new Error(`src/${name}.js has an import or export the page cannot take.`);
+    return `TOOL.${name} = (() => {\n${code.trim()}\nreturn { ${[...names].join(', ')} };\n})();`;
+  });
+  const out = ["const of = (fn) => DATA.controls.filter((c) => c.fn === fn);",
+    `const TOOL = { ${Object.entries(FROM_PAGE).map(([k, v]) => `${k}: ${v}`).join(', ')} };`, ...parts].join('\n');
+  if (/<\/script/i.test(out)) throw new Error('A closing script tag in the modules would end the script of the page.');
+  return out;
+}
+
 // The mark is drawn from scripts/logo.mjs wherever the page shows it.
 const MARK = {
   __GATE__: GATE, __DOOR__: DOOR, __VIEWBOX__: VIEWBOX,
@@ -213,7 +247,7 @@ export function buildSite(edition = 'en') {
     __MAST_AR__: REGULATION.titleAr,
     __MAST_EN__: REGULATION.title
   };
-  for (const key of ['__DATA__', '__LD__', ...Object.keys(MARK), ...Object.keys(fill)]) {
+  for (const key of ['__DATA__', '__LD__', '__MODULES__', ...Object.keys(MARK), ...Object.keys(fill)]) {
     if (!template.includes(key)) {
       throw new Error(`site/app.html no longer contains the ${key} placeholder.`);
     }
@@ -231,7 +265,7 @@ export function buildSite(edition = 'en') {
     if (html.split(tag).length !== 2) throw new Error('site/app.html no longer opens with one English html tag.');
     html = html.replace(tag, '<html lang="ar" dir="rtl">');
   }
-  html = html.replace('__DATA__', () => json)
+  html = html.replace('__DATA__', () => json).replace('__MODULES__', () => buildModules())
     .replace('</head>', '<link rel="stylesheet" href="about/guide.css">\n</head>');
   const end = html.lastIndexOf('</body>');
   return html.slice(0, end) + tourBlock() + html.slice(end);

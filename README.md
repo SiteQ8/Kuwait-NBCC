@@ -76,6 +76,8 @@ Cloud controls leave the scope of an entity that runs no cloud. Nine of the chec
 - **Implementation** is what has been built, with a partial answer worth half. An exception never raises it.
 - **Defensible posture** adds what is not built but properly excepted, with a written reason, a recorded risk acceptance and an expiry date that has not passed.
 
+Choosing `exception` in the workbench opens its record: the reason, the scope, the compensating control, who accepted the risk and when it expires, which is what the Decision and GOV-2 ask of one. `N/A` asks for its reason in the same way.
+
 The gap between the two is the part of a position that rests on paper, and it is the part that expires. An expired exception falls back to a gap, an exception without a risk acceptance shelters nothing, a check marked not applicable without a written reason raises a high-severity finding, and an exception within 90 days of its expiry is shown before it lapses.
 
 ### Evidence
@@ -151,7 +153,13 @@ Every sheet is printed from the text the command line writes, and a test fails w
 | Service Provider Register | [PDF](docs/pdf/provider-register.en.pdf) | [PDF](docs/pdf/provider-register.ar.pdf) |
 | Annual Self Assessment Record | [PDF](docs/pdf/self-assessment.en.pdf) | [PDF](docs/pdf/self-assessment.ar.pdf) |
 
-**The report.** `nbcc report entity.json --out report.html` writes one HTML file for the board and the regulator, and `--ar` writes the same report in Arabic, right to left, with the authoritative English under each requirement. Both carry the same numbers. Printed on A4 it runs to about eleven pages, and a control opened on the screen prints open.
+**The report.** `nbcc report entity.json --out report.html` writes one HTML file for the board and the regulator, and `--ar` writes the same report in Arabic, right to left, with the authoritative English under each requirement. Both carry the same numbers.
+
+On paper it is the annual record GOV-5 asks for. The first page says where the entity stands. After it come the work to do first with its owners and dates, the exceptions, an entry for every control with the checks still open in it and the evidence on file, and a place for the two signatures. **Print report** in the workbench prints the same document from the browser, with no connection needed.
+
+<img src="assets/readme/report.jpg" width="100%" alt="Two sheets of the printed report made from the invented example: the first page in Arabic with the scores, the deadline and the seven functions, and a page of the record in English with the open checks, owners, dates and evidence of each control">
+
+*Two sheets of the report, in Arabic and in English, printed from the invented example.*
 
 **The CIS Controls in Arabic.** For the CIS Controls themselves, CIS publishes the [CIS Controls v8.1.2 Worksheet in Arabic](https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic), prepared by Ali AlEnezi with the support of the Center for Internet Security. The workbench lists it under **Documents**.
 
@@ -160,6 +168,8 @@ Every sheet is printed from the text the command line writes, and a test fails w
 ### In a browser
 
 The [workbench](https://knbcc.3li.info/) is one page with its fonts and icons beside it, and nothing it loads comes from another site. Browse the baseline, answer the checks, read the plan and download the work as JSON. Everything stays in local storage on the device. It installs from the browser, or on an iPhone with Share and then Add to Home Screen, and opens with no connection.
+
+To see it filled in before typing anything, open the [invented example](https://knbcc.3li.info/#example), an entity that does not exist half way through its work. Everything can be tried on it, nothing is saved, and it never touches the answers already on the device.
 
 The first page carries a [guide in six steps](https://knbcc.3li.info/#start): confirm what applies, answer the checks, record the evidence, plan the work that is left, draft the paperwork and keep the dated record. It reads its progress from the saved assessment and marks the next step. A first visit is also offered a tour, which opens each section as it reaches it. The **Tour** button starts it again.
 
@@ -188,6 +198,7 @@ Understand the baseline
 
 Measure an entity
   init [--out file]             Create a starter assessment file
+  init --example                Write an invented entity half way through its work
   assess <file>                 Score an assessment and list gaps
   plan <file>                   Sequenced readiness plan to the deadline
   evidence <file>               Evidence register: what is held, where, how old

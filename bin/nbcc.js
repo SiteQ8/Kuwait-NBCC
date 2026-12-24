@@ -18,6 +18,7 @@ import {
   validateCatalog
 } from '../src/catalog.js';
 import { assess, scaffold, validateAssessment } from '../src/assess.js';
+import { exampleAssessment } from '../src/example.js';
 import { buildPlan, deadlineStatus, evidencePack, milestones } from '../src/plan.js';
 import { crosswalkTable, reverseIndex, mappingsFor, coverageSummary, FRAMEWORKS } from '../src/crosswalk.js';
 import { renderReport, renderMarkdown, renderCSV } from '../src/report.js';
@@ -215,6 +216,7 @@ ${C.bold}Understand the baseline${C.reset}
 
 ${C.bold}Measure an entity${C.reset}
   init [--out file]           Create a starter assessment file
+  init --example              Write an invented entity half way through its work
   assess <file>               Score an assessment and list gaps
   plan <file>                 Sequenced readiness plan to the deadline
   evidence <file>             Evidence register: what is held, where, how old
@@ -392,6 +394,19 @@ function cmdInit(flags) {
   for (const f of PROFILE_FLAGS) profile[f.key] = true;
   if (flags['no-cloud']) profile.usesCloud = false;
   if (flags['no-social']) profile.hasPublicAccounts = false;
+
+  // The invented example, for trying the commands and for teaching with them.
+  if (flags.example) {
+    const made = exampleAssessment({ lang: arabic() ? 'ar' : 'en', today: flags.date ? new Date(flags.date) : new Date() });
+    const text = JSON.stringify(made, null, 2);
+    if (flags.stdout) return out(text);
+    const to = typeof flags.out === 'string' ? flags.out : 'nbcc-example.json';
+    writeFileSync(resolve(process.cwd(), to), text + '\n', 'utf8');
+    out(`${C.green}${m('initWrote', to)}${C.reset}`);
+    out(`  ${m('initExample')}`);
+    out(`\n${C.dim}${m('initExampleNext', to)}${C.reset}`);
+    return;
+  }
 
   const doc = scaffold({
     profile,

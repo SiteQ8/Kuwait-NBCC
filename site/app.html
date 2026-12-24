@@ -191,6 +191,13 @@ footer .gate-walls{fill:var(--paper)}
 .ax-capl{fill:var(--slate); font-family:var(--sans); font-size:11px}
 .ax-today{fill:var(--ink); font-family:var(--sans); font-size:11px; font-weight:600}
 
+/* While the invented example is open the chrome says so on every section, and
+   the way back to the reader's own answers stays beside it. */
+.exbar{border-top:1px solid var(--gold-line); background:var(--gold-2)}
+.exbar .wrap{display:flex; align-items:center; gap:var(--s-3) var(--s-6); padding-top:var(--s-3); padding-bottom:var(--s-3)}
+.exbar p{margin:0; flex:1; font-size:var(--t-md); line-height:1.5; color:var(--gold-ink)}
+.exbar .btn{flex:none}
+
 /* ---------- masthead ---------- */
 body.working .hero{display:none}
 .hero{background:var(--paper); color:var(--ink); padding:0 0 var(--s-9); position:relative;
@@ -489,7 +496,8 @@ body.working .hero{display:none}
 .fld input{height:44px}
 .fld textarea{min-height:72px; resize:vertical}
 .grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 var(--s-6)}
-.evreg{margin-top:var(--s-7); padding-top:var(--s-6); border-top:1px solid var(--line)}
+.evreg,.exrec{margin-top:var(--s-7); padding-top:var(--s-6); border-top:1px solid var(--line)}
+.exrec .scope{margin:0 0 var(--s-2)}
 .evhead{display:flex; align-items:baseline; justify-content:space-between; gap:var(--s-5); margin-bottom:var(--s-2)}
 .evhead h3{margin:0; font-size:var(--t-ms)}
 .evhead .muted{font-size:var(--t-sm); font-family:var(--mono)}
@@ -626,7 +634,7 @@ footer :focus-visible{outline-color:var(--gold)}
    out, so it can measure them, and only the one it has come to is seen. */
 .touring .panel{display:block}
 .touring .panel:not(.on){height:0; padding:0; overflow:hidden; visibility:hidden}
-.journey-head .linkbtn{margin-top:var(--s-4)}
+.journey-head .jways{display:flex; flex-wrap:wrap; gap:0 var(--s-8)}
 
 @media(max-width:980px){
   .jsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -707,14 +715,22 @@ footer :focus-visible{outline-color:var(--gold)}
   *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
   .notice[open]::backdrop{animation:none}
 }
+/* A section prints as it stands, without the parts that only work on a screen.
+   The report is laid on a sheet of its own, and while it is being printed the
+   page behind it is left out. */
+#paper{display:none}
 @media print{
   .top,.tabs,.led-acts,.filters,footer,.wb-side,.toast,.install,.film,.notice,.journey,.sq{display:none !important}
-  .panel{display:block !important; padding:var(--s-6) 0}
+  .panel.on{padding:var(--s-6) 0}
   .hero{border-bottom:none}
   body{background:var(--paper)}
-  .ledger,.fit{break-inside:avoid}
+  .wb{grid-template-columns:minmax(0,1fr)}
+  .ledger,.fit,.check{break-inside:avoid}
   .phase .h{break-after:avoid}
   .prow{break-inside:avoid}
+  .reporting body > *:not(#paper){display:none !important}
+  .reporting #paper{display:block}
+  .reporting{font-size:14px}
   *{print-color-adjust:exact; -webkit-print-color-adjust:exact}
 }
 </style>
@@ -744,6 +760,12 @@ footer :focus-visible{outline-color:var(--gold)}
       <div class="measure" id="scaleSvg"></div>
     </div>
   </div>
+  <div class="exbar" id="exBar" role="status" hidden>
+    <div class="wrap">
+      <p id="exLine"></p>
+      <button type="button" class="btn" id="exClose"></button>
+    </div>
+  </div>
 </header>
 
 <section class="hero">
@@ -767,7 +789,10 @@ footer :focus-visible{outline-color:var(--gold)}
       <div class="journey-head">
         <h2 id="startH">Start here</h2>
         <p id="startP"></p>
-        <button type="button" class="linkbtn" id="tourOpen" data-tour></button>
+        <p class="jways">
+          <button type="button" class="linkbtn" id="tourOpen" data-tour></button>
+          <button type="button" class="linkbtn" id="exOpen"></button>
+        </p>
       </div>
       <ol class="jsteps" id="journeySteps"></ol>
     </section>
@@ -874,6 +899,8 @@ footer :focus-visible{outline-color:var(--gold)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div id="paper"></div>
+
 <dialog class="notice" id="notice" aria-labelledby="noticeH" aria-describedby="noticeBody">
   <form method="dialog">
     <div class="notice-top">
@@ -904,8 +931,17 @@ const OK = ['met','partial','gap','exception','na','unknown'];
 function norm(v){ const s = String(v||'').toLowerCase().trim(); return OK.includes(s) ? s : 'unknown'; }
 
 const LANG_STORE = 'nbcc.lang';
+/*
+ * The report and the invented example come from the command line's own source,
+ * which scripts/build-site.mjs writes in here, so the page and `nbcc report`
+ * print one document and not two that resemble each other.
+ */
+__MODULES__
+
 let lang = initialLang();
 let state = load();
+// The reader's own answers, set aside while the invented example is open.
+let own = null;
 
 // The Arabic edition at /ar opens in Arabic, because following that address is
 // the reader's choice. At the root the reader's last choice wins, and a first
@@ -944,6 +980,8 @@ function load() {
     const d = JSON.parse(raw);
     const base = blank();
     base.entity = Object.assign(base.entity, d.entity || {});
+    // A file saved from the example keeps its mark until it is given a name of its own.
+    if (d.example === true && TOOL.example.EXAMPLE_NAMES.includes(base.entity.name)) base.example = true;
     base.assessor = d.assessor || '';
     base.assessmentDate = d.assessmentDate || base.assessmentDate;
     base.profile = Object.assign(base.profile, d.profile || {});
@@ -980,9 +1018,52 @@ function load() {
     return base;
   } catch (e) { return blank(); }
 }
+// The example is never written over the reader's own answers.
 function save() {
+  if (own) return;
   try { localStorage.setItem(STORE, JSON.stringify(state)); }
   catch (e) { toast(t('saveFail')); }
+}
+
+/* ---------- the invented example ---------- */
+/*
+ * An empty tool shows nothing of what it is for, so the guide and a link to
+ * #example open an invented entity half way through its work. The reader's own
+ * answers are set aside and put back untouched, whatever is tried on it.
+ */
+function openExample(){
+  if (!own) own = state;
+  state = TOOL.example.exampleAssessment({ lang });
+  current = CONTROLS[0].id;
+  renderAll();
+  switchTab('assess');
+}
+function closeExample(){
+  if (!own) return;
+  state = own;
+  own = null;
+  current = CONTROLS[0].id;
+  renderAll();
+}
+// Another language gives the example its other words, and what was tried on it
+// in the meantime is kept: only words that are still the example's own change.
+function retellExample(from){
+  const [was, now] = [from, lang].map(l => TOOL.example.exampleAssessment({ lang: l }));
+  const turn = (into, a, b) => {
+    for (const k of Object.keys(b)) {
+      if (b[k] && typeof b[k] === 'object') { if (into[k] && a[k]) turn(into[k], a[k], b[k]); }
+      else if (into[k] === a[k]) into[k] = b[k];
+    }
+  };
+  turn(state, was, now);
+}
+function renderExample(){
+  document.getElementById('exBar').hidden = !own;
+  document.getElementById('exLine').textContent = t('exLine');
+  document.getElementById('exClose').textContent = t('exClose');
+  const open = document.getElementById('exOpen');
+  open.textContent = t('exOpen');
+  open.hidden = Boolean(own);
 }
 
 /* ---------- scoring, mirrors src/assess.js ---------- */
@@ -1225,6 +1306,16 @@ const STR = {
     confirmReset:'Clear the whole assessment and start over? This cannot be undone.',
     entityName:'Entity name', sector:'Sector', assessor:'Assessor', date:'Assessment date',
     notes:'Notes', targetDate:'Target date', evidenceRef:'Evidence reference',
+    exOpen:'Open a worked example',
+    exLine:'This is an example of an invented entity. Try anything on it, nothing is saved, and your own assessment is as you left it.',
+    exClose:'Close the example',
+    xH:'Exception record',
+    xP:'Article 4 allows a departure from a mandatory requirement only under an exception that is documented, time bound and justified by risk. The check stays a gap until the reason, the risk acceptance and the expiry date are all here.',
+    xReason:'Reason', xScope:'Scope', xScopeP:'What it covers, for example one system', xComp:'Compensating control',
+    xBy:'Risk accepted by', xExpiry:'Expires', xAccept:'The risk has been accepted in writing',
+    xValid:d=>`In force until ${d}`, xOver:d=>`Expired on ${d}`, xShort:'Incomplete, counted as a gap',
+    naH:'Checks that do not apply', naWhy:'Why they do not apply',
+    naP:'An auditor asks for the reason first, and the report raises a finding when it is missing.',
     evRecorded:'recorded', evWhere:'Where it is held, for example DMS/SEC/2026/014',
     evWhen:'Date collected', evUndated:'no date', evNoRef:'no location',
     evStale:n=>`${n} days old`, evFuture:'future date',
@@ -1373,6 +1464,16 @@ const STR = {
     confirmReset:'هل تريد مسح التقييم كله والبدء من جديد؟ لا يمكن التراجع عن ذلك.',
     entityName:'اسم الجهة', sector:'القطاع', assessor:'القائم بالتقييم', date:'تاريخ التقييم',
     notes:'ملاحظات', targetDate:'التاريخ المستهدف', evidenceRef:'مرجع الدليل',
+    exOpen:'افتح مثالا جاهزا',
+    exLine:'هذا مثال لجهة مختلقة، جرب فيه ما شئت فلن يحفظ، وتقييمك باق كما تركته.',
+    exClose:'أغلق المثال',
+    xH:'سجل الاستثناء',
+    xP:'لا تجيز المادة الرابعة الخروج عن متطلب إلزامي إلا باستثناء موثق ومحدد المدة ومبرر بالمخاطر، فيبقى البند فجوة حتى يكتب السبب وتقبل المخاطر ويحدد تاريخ الانتهاء.',
+    xReason:'السبب', xScope:'النطاق', xScopeP:'ما يشمله الاستثناء، مثلا نظام واحد', xComp:'الضابط التعويضي',
+    xBy:'المسؤول عن قبول المخاطر', xExpiry:'تاريخ الانتهاء', xAccept:'قبلت المخاطر كتابة',
+    xValid:d=>`ساري المفعول حتى ${d}`, xOver:d=>`انتهى في ${d}`, xShort:'ناقص ويحسب فجوة',
+    naH:'بنود لا تنطبق', naWhy:'سبب عدم الانطباق',
+    naP:'السبب أول ما يسأل عنه المدقق، والتقرير يسجل ملاحظة إذا لم يكتب.',
     evRecorded:'مسجل', evWhere:'موضع حفظه، مثلا DMS/SEC/2026/014',
     evWhen:'تاريخ الجمع', evUndated:'دون تاريخ', evNoRef:'دون موضع',
     evStale:n=>`مضى عليه ${arCount(n,'day')}`, evFuture:'تاريخ لم يأت بعد',
@@ -1708,11 +1809,52 @@ async function openWelcome(){
   return afterNotice('welcome', how);
 }
 
+/*
+ * The report is the document the command line writes, laid on a sheet of this
+ * page and printed from it. The sheet has a root of its own, so the styles of
+ * the report and those of the workbench never meet, and it uses the fonts the
+ * page already carries, so it prints the same with no connection.
+ */
+function layPaper(){
+  const r = TOOL.sheet.reportParts(state, { lang, paper:true });
+  const host = document.getElementById('paper');
+  const root = host.shadowRoot || host.attachShadow({ mode:'open' });
+  const css = r.css.replace(/:root\b/g, ':host').replace(/\bhtml, body\b/g, '.sheet')
+    .replace(/(^|[\s}])body(?=\s*\{)/gm, '$1.sheet').replace(/(^|[\s}])html(?=\s*\{)/gm, '$1:host');
+  root.innerHTML = `<style>${css}</style><div lang="${r.lang}" dir="${r.dir}"><div class="sheet">${r.body}</div></div>`;
+  let page = document.getElementById('paperPage');
+  if (!page) { page = document.createElement('style'); page.id = 'paperPage'; document.head.append(page); }
+  page.textContent = r.page;
+  return r.title;
+}
+const PAPER_FONTS = ['700 20px Amiri', '600 20px "Source Serif 4"', '400 16px "IBM Plex Sans Arabic"',
+  '500 16px "IBM Plex Sans Arabic"', '600 16px "IBM Plex Sans Arabic"', '400 16px "IBM Plex Mono"', '500 16px "IBM Plex Mono"'];
+function paperFonts(){
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  const sample = lang === 'ar' ? '\u0636\u0627\u0628\u0637 12' : 'Control 12';
+  return Promise.race([
+    Promise.all(PAPER_FONTS.map(f => document.fonts.load(f, sample))).catch(() => {}),
+    new Promise(done => setTimeout(done, 1500))
+  ]);
+}
 // A printed score travels further than the screen it came from, so the first
-// one is preceded by what it is and what it is not.
+// one is preceded by what it is and what it is not. The title of the page
+// becomes the title of the report while it prints, which is the name a browser
+// gives the file when the report is saved as a PDF.
 async function printReport(){
   if (!(await noticeOnce('report'))) return;
-  switchTab('plan'); setTimeout(() => window.print(), 250);
+  const title = layPaper();
+  await paperFonts();
+  document.title = title;
+  document.documentElement.classList.add('reporting');
+  window.addEventListener('afterprint', () => setTimeout(endReport, 1500), { once:true });
+  window.print();
+}
+function endReport(){
+  if (!document.documentElement.classList.contains('reporting')) return;
+  document.documentElement.classList.remove('reporting');
+  document.title = DATA.head[lang].title;
+  document.getElementById('paperPage').textContent = '';
 }
 
 /* ---------- start here ---------- */
@@ -1999,12 +2141,13 @@ function renderScore(){
       <button type="button" class="btn" id="exp">${t('exportJson')}</button>
       <button type="button" class="btn" id="imp">${t('importJson')}</button>
       <button type="button" class="btn" id="prt">${t('reportBtn')}</button>
-      <button type="button" class="btn btn-quiet" id="rst">${t('resetAll')}</button>
+      ${own ? '' : `<button type="button" class="btn btn-quiet" id="rst">${t('resetAll')}</button>`}
     </div>`;
   document.getElementById('exp').onclick = exportJSON;
   document.getElementById('imp').onclick = importJSON;
   document.getElementById('prt').onclick = printReport;
-  document.getElementById('rst').onclick = () => {
+  const rst = document.getElementById('rst');
+  if (rst) rst.onclick = () => {
     if (confirm(t('confirmReset'))) { state = blank(); save(); renderAll(); toast(t('saved')); }
   };
   return s;
@@ -2025,15 +2168,52 @@ function renderSide(s){
   side.innerHTML = html;
   side.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { current = b.dataset.go; renderWB(); });
 }
+/*
+ * An exception is a record and not an answer. The Decision defines it by its
+ * reason, its scope, how long it lasts and what compensates for it, and GOV-2
+ * adds the acceptance of the risk, so the form asks for those and says whether
+ * the check is sheltered yet or still counts as a gap.
+ */
+function exNote(r){
+  const x = r.ex;
+  if (x.valid) return `<span class="pill p-exception">${esc(t('xValid', fmtDate(x.expiry)))}</span>`;
+  if (x.expired) return `<span class="pill p-gap">${esc(t('xOver', fmtDate(x.expiry)))}</span>`;
+  return `<span class="pill p-gap">${esc(t('xShort'))}</span>`;
+}
+function exceptionHTML(e, r){
+  const x = e.exception || {};
+  return `<div class="exrec">
+    <div class="evhead"><h3>${t('xH')}</h3><span id="x-state">${exNote(r)}</span></div>
+    <p class="evnote">${prose(t('xP'))}</p>
+    <label class="fld"><span>${t('xReason')}</span><textarea id="x-reason" name="reason">${esc(x.reason||'')}</textarea></label>
+    <label class="fld"><span>${t('xComp')}</span><textarea id="x-comp" name="compensating">${esc(x.compensating||'')}</textarea></label>
+    <label class="fld"><span>${t('xScope')}</span><input id="x-scope" name="scope" autocomplete="off" value="${esc(x.scope||'')}" placeholder="${esc(t('xScopeP'))}"></label>
+    <div class="grid2">
+      <label class="fld"><span>${t('xBy')}</span><input id="x-by" name="acceptedBy" autocomplete="off" value="${esc(x.acceptedBy||'')}"></label>
+      <label class="fld"><span>${t('xExpiry')}</span><input id="x-expiry" name="expiry" type="date" value="${esc(x.expiry||'')}"></label>
+    </div>
+    <label class="scope"><input type="checkbox" id="x-accept" ${x.riskAccepted === true ? 'checked' : ''}><span>${t('xAccept')}</span></label>
+  </div>`;
+}
+function naHTML(e){
+  return `<div class="exrec">
+    <div class="evhead"><h3>${t('naH')}</h3></div>
+    <p class="evnote">${t('naP')}</p>
+    <label class="fld"><span>${t('naWhy')}</span><textarea id="n-why" name="justification">${esc((e.na && e.na.justification) || '')}</textarea></label>
+  </div>`;
+}
 function renderMain(s){
   const r = s.rows.find(x => x.c.id === current) || s.rows[0];
   const c = r.c, e = state.controls[c.id];
   const segs = ['met', 'partial', 'gap', 'exception', 'na'].map(v => [v, t('segs')[v]]);
-  const checks = kchecks(c).map((k,i) => `<div class="check${r.statuses[i] && r.statuses[i] !== 'unknown' ? ' answered' : ''}">
+  // What the reader chose, which is not always what it counts as: an exception
+  // without its record is still an exception here and a gap in the score.
+  const chosen = c.checks.map((_, i) => norm((e.checks || [])[i]));
+  const checks = kchecks(c).map((k,i) => `<div class="check${chosen[i] !== 'unknown' ? ' answered' : ''}">
     <span class="n">${i + 1}</span>
     <div class="txt${ltx()}">${esc(k)}${beyondMark(c,i)}</div>
     <div class="seg" role="group" aria-label="${esc(k)}">
-      ${segs.map(([v,label]) => `<button type="button" data-set="${i}" data-v="${v}" aria-pressed="${r.statuses[i]===v}">${esc(label)}</button>`).join('')}
+      ${segs.map(([v,label]) => `<button type="button" data-set="${i}" data-v="${v}" aria-pressed="${chosen[i]===v}">${esc(label)}</button>`).join('')}
     </div>
   </div>`).join('');
 
@@ -2043,8 +2223,8 @@ function renderMain(s){
         <span class="fnbar fn-${c.fn}" aria-hidden="true"></span>
         <span class="cid">${c.id}</span>
         <h3>${esc(L(c,'title'))}</h3>
-        ${pill(r.state)}
-        <span class="wb-pct">${r.iP===null?'':pctSign(r.iP)}</span>
+        <span id="wbState">${pill(r.state)}</span>
+        <span class="wb-pct" id="wbPct">${r.iP===null?'':pctSign(r.iP)}</span>
       </div>
       <p class="purpose">${purposeHTML(c)}</p>
     </div>
@@ -2055,6 +2235,8 @@ function renderMain(s){
         ${segs.map(([v,label]) => `<button type="button" class="btn" data-all="${v}">${esc(label)}</button>`).join('')}
       </div>
       ${checks}
+      ${chosen.includes('exception') ? exceptionHTML(e, r) : ''}
+      ${chosen.includes('na') ? naHTML(e) : ''}
       <div class="fields">
         <div class="grid2">
           <label class="fld"><span>${t('owner')}</span><input id="f-owner" name="owner" autocomplete="off" value="${esc(e.owner||'')}" placeholder="${t('unassigned')}"></label>
@@ -2107,6 +2289,31 @@ function renderMain(s){
   bind('f-owner', v => state.controls[c.id].owner = v);
   bind('f-target', v => state.controls[c.id].targetDate = v);
   bind('f-notes', v => state.controls[c.id].notes = v);
+  bind('n-why', v => state.controls[c.id].na = { justification: v.trim() });
+  // Each part of the record is kept as it is written, and the score, the state
+  // of the control and the line above the form follow it at once.
+  const bindEx = (id, key, read) => {
+    const el = document.getElementById(id);
+    if (el) el.onchange = () => {
+      const entry = state.controls[c.id];
+      entry.exception = Object.assign({ reason:'', scope:'', compensating:'', acceptedBy:'', riskAccepted:false, expiry:'' },
+        entry.exception, { [key]: read(el) });
+      save();
+      const now = renderScore();
+      renderSide(now);
+      const row = now.rows.find(x => x.c.id === c.id);
+      document.getElementById('x-state').innerHTML = exNote(row);
+      document.getElementById('wbState').innerHTML = pill(row.state);
+      document.getElementById('wbPct').textContent = row.iP === null ? '' : pctSign(row.iP);
+    };
+  };
+  const words = el => el.value.trim();
+  bindEx('x-reason', 'reason', words);
+  bindEx('x-scope', 'scope', words);
+  bindEx('x-comp', 'compensating', words);
+  bindEx('x-by', 'acceptedBy', words);
+  bindEx('x-expiry', 'expiry', el => el.value);
+  bindEx('x-accept', 'riskAccepted', el => el.checked);
   main.querySelectorAll('[data-ev]').forEach(b => b.onchange = () => {
     evSet(c.id, Number(b.dataset.ev), { held: b.checked });
     save(); renderWB();
@@ -2496,7 +2703,7 @@ npx github:SiteQ8/Kuwait-NBCC report nbcc-assessment.json --out report.html</pre
       <span>${esc(L(f,'label'))} <span class="muted">(${esc(L(f,'affects'))})</span></span>
     </label>`).join('');
   box.querySelectorAll('[data-flag]').forEach(cb => cb.onchange = () => {
-    state.profile[cb.dataset.flag] = cb.checked; save(); renderWB(); renderPlan(); renderJourney(); toast(t('saved'));
+    state.profile[cb.dataset.flag] = cb.checked; save(); renderWB(); renderPlan(); renderJourney(); if (!own) toast(t('saved'));
   });
 
   const b2 = (id, fn2) => { const el = document.getElementById(id); el.onchange = () => { fn2(el.value); save(); renderHero(); }; };
@@ -2528,6 +2735,7 @@ function importJSON(){
       try {
         const d = JSON.parse(fr.result);
         localStorage.setItem(STORE, JSON.stringify(d));
+        own = null;
         state = load(); renderAll(); toast(t('imported'));
       } catch (e) { toast(t('importFail')); }
     };
@@ -2632,7 +2840,7 @@ function renderAll(){
   document.getElementById('brandSub').textContent = t('brandSub');
   const tabNames = STR[lang].tabs;
   document.querySelectorAll('.tabs button').forEach(b => { b.textContent = tabNames[b.dataset.tab]; });
-  renderHero(); renderFooter(); renderBaseline();
+  renderExample(); renderHero(); renderFooter(); renderBaseline();
   const on = document.querySelector('.tabs button[aria-selected="true"]');
   if (on) switchTab(on.dataset.tab);
 }
@@ -2653,7 +2861,9 @@ document.querySelector('.tabs').addEventListener('keydown', e => {
 });
 document.querySelector('.brand').onclick = e => { e.preventDefault(); switchTab('baseline'); };
 function switchLang(){
+  const from = lang;
   lang = lang === 'en' ? 'ar' : 'en';
+  if (own) retellExample(from);
   try { localStorage.setItem(LANG_STORE, lang); } catch (e) { /* storage blocked */ }
   renderAll();
 }
@@ -2664,6 +2874,9 @@ document.getElementById('lang').onclick = () => {
   // notice will meet the same point there.
   if (lang === 'ar' && seenNotice('welcome')) noticeOnce('arabic');
 };
+document.getElementById('exOpen').onclick = openExample;
+document.getElementById('exClose').onclick = closeExample;
+document.addEventListener('pointerdown', endReport, true);
 document.getElementById('noticeLang').onclick = () => { switchLang(); fillNotice(); };
 document.getElementById('q').oninput = e => { filters.q = e.target.value; renderBaseline(); };
 document.getElementById('cwq').oninput = renderCrosswalk;
@@ -2731,6 +2944,7 @@ function showFilm(){
 }
 if (start === 'film') showFilm();
 if (start === 'start') showStart();
+if (start === 'example') openExample();
 // A link to a section, or the back button, opens that section.
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
@@ -2738,6 +2952,7 @@ window.addEventListener('hashchange', () => {
   else if (h === 'film') showFilm();
   else if (h === 'start') showStart();
   else if (h === 'tour') startTour();
+  else if (h === 'example') openExample();
 });
 // Every visit opens on what the toolkit is and is not, and a link to #tour
 // is offered the tour from there.

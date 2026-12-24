@@ -1,7 +1,7 @@
 // Scores an assessment file against the Kuwait NBCC catalog.
 
 import { CONTROLS, FUNCTIONS, REGULATION, getControl, appliesTo, normalizeProfile } from './catalog.js';
-import { countAfter } from './messages.js';
+import { countAfter } from './counting.js';
 
 /*
  * Status model.
@@ -165,8 +165,8 @@ export function assess(assessment = {}, options = {}) {
           control: control.id,
           issue: `${naCount} check(s) marked not applicable without a written justification.`,
           issueAr: `بنود قيل إنها لا تنطبق دون تبرير مكتوب، وعددها ${naCount}.`,
-          fix: 'Add a na.justification field recording why the requirement does not apply to this entity.',
-          fixAr: 'أضف حقل na.justification يسجل سبب عدم انطباق المتطلب على هذه الجهة.'
+          fix: 'Write down why the requirement does not apply to this entity. In the file the reason goes in na.justification.',
+          fixAr: 'اكتب سبب عدم انطباق المتطلب على هذه الجهة، وموضعه في الملف هو الحقل na.justification.'
         });
       }
       if (ex.present && !ex.valid) {
