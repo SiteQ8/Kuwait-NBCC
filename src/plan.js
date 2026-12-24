@@ -44,7 +44,7 @@ export const PHASES = [
     id: 2,
     key: 'engineer',
     name: 'Engineer',
-    nameAr: 'التنفيذ الهندسي',
+    nameAr: 'التنفيذ التقني',
     monthsFromPublication: 13,
     blurb:
       'Deliver the technical work that needs design, budget and change windows, such as hardening, segmentation, vulnerability management and central logging.',
