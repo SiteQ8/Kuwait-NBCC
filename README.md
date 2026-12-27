@@ -90,8 +90,8 @@ Work is ranked by how much it unblocks, how early its phase falls, how much of i
 
 | Phase | Due | Intent |
 |---|---|---|
-| Establish | 2026-10-05 | Accountability, policy and the inventories everything depends on |
-| Engineer | 2027-05-05 | The technical work that needs design, budget and change windows |
+| Foundations | 2026-10-05 | Accountability, policy and the inventories everything depends on |
+| Technical work | 2027-05-05 | The technical work that needs design, budget and change windows |
 | Evidence | 2027-10-05 | Prove the baseline works and assemble the pack |
 
 <img src="assets/readme/workbench-plan.jpg" width="100%" alt="The plan screen: the work that is left against the working days that remain, then each phase ranked by what every control unblocks">

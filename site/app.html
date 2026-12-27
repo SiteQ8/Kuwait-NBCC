@@ -1199,10 +1199,10 @@ function scaleSVG(w){
   const ticks = inner.map(m => {
     const mx = (track * m.frac).toFixed(1);
     return `<line class="ax-tick" x1="${mx}" y1="${y-10}" x2="${mx}" y2="${y+10}" stroke-width="1.5"/>
-      ${compact ? '' : cap(mx, 'middle', m.due, lang === 'ar' ? m.nameAr : m.name)}`;
+      ${compact ? '' : cap(mx, 'middle', m.due, t('axisPhase', m))}`;
   }).join('');
 
-  const endLabel = atEnd.length ? (lang === 'ar' ? atEnd[0].nameAr : atEnd[0].name) : t('axisDue');
+  const endLabel = atEnd.length ? t('axisPhase', atEnd[0]) : t('axisDue');
 
   // Today says how much of the window is left, wherever there is room for it
   // between the captions either side. Where there is none it stays unsaid
@@ -1211,7 +1211,7 @@ function scaleSVG(w){
   const busy = [[0, capW(REG.publishedOn, compact ? '' : t('axisPublished'))],
     [w - capW(REG.deadline, compact ? '' : endLabel), w]];
   if (!compact) for (const m of inner) {
-    const mx = track * m.frac, half = capW(m.due, lang === 'ar' ? m.nameAr : m.name) / 2;
+    const mx = track * m.frac, half = capW(m.due, t('axisPhase', m)) / 2;
     busy.push([mx - half, mx + half]);
   }
   const words = s.remaining < 0 ? t('axisOver', Math.abs(s.remaining))
@@ -1258,6 +1258,7 @@ const STR = {
     frontText:'English, per Article 6 of the Decision',
     axisPublished:'published',
     axisDue:'every control in place',
+    axisPhase:(m)=>({1:'foundations due',2:'technical work due',3:'full compliance due'})[m.id] || m.name,
     axisAlt:(p)=>`The compliance window, ${p}% elapsed`,
     axisToday:n=>`today, ${n} day${n===1?'':'s'} left`,
     axisTodayShort:n=>`${n} day${n===1?'':'s'} left`,
@@ -1335,7 +1336,10 @@ const STR = {
     docPdf:'PDF', docMd:'Markdown', pdfPages:n=>`PDF, ${n} page${n===1?'':'s'}, printed from the same text`,
     clFullT:'The whole baseline on one worksheet',
     clFullP:(c,k)=>`All ${c} controls and ${k} checks in one printable worksheet, grouped by the desk that owns them, with a box to tick for every check and a line for every piece of evidence.`,
-    refH:'References', refP:'Sources from outside the Annex worth keeping beside it.',
+    refH:'References', refP:'The official text, and sources from outside the Annex worth keeping beside it.',
+    decT:'Decision No. 2 of 2026 as published in Kuwait Al Youm', decMeta:'Kuwait Al Youm, issue 1785, 5 April 2026, 12 pages',
+    decP:'The nine articles of the Decision in Arabic and its Annex in English, as printed in the official gazette. Under Article 6 the English Annex is the authoritative technical text, so wherever this toolkit differs from these pages, the pages prevail.',
+    decOpen:'Open the PDF',
     cisT:'CIS Controls v8.1.2 Worksheet in Arabic', cisMeta:'Center for Internet Security, June 2026',
     cisP:'Prepared by Ali AlEnezi with the support of the Center for Internet Security, and published by CIS. Section 1 of the Annex aligns the baseline with CIS Controls v8.1 IG1, so this is the worksheet that carries an entity\'s CIS work further, in Arabic.',
     cisOpen:'Open at CIS',
@@ -1412,6 +1416,7 @@ const STR = {
     frontText:'الإنجليزية، وفق المادة السادسة من القرار',
     axisPublished:'النشر',
     axisDue:'الضوابط كلها مطبقة',
+    axisPhase:(m)=>({1:'نهاية التأسيس',2:'نهاية التنفيذ التقني',3:'الامتثال الكامل'})[m.id] || m.nameAr,
     axisAlt:(p)=>`مدة الامتثال، وقد مضى منها ${p}٪`,
     axisToday:n=>`اليوم، ويتبقى ${arCount(n,'day')}`,
     axisTodayShort:n=>`يتبقى ${arCount(n,'day')}`,
@@ -1493,7 +1498,10 @@ const STR = {
     docPdf:'PDF', docMd:'Markdown', pdfPages:n=>`PDF في ${arAfter(n,'page')} مطبوع من النص نفسه`,
     clFullT:'الضوابط كاملة في ورقة عمل واحدة',
     clFullP:(c,k)=>`${arCount(c,'control')} و${arCount(k,'check')} في ورقة عمل واحدة تطبعها، مرتبة بحسب الإدارة المسؤولة عن كل منها، وفيها مربع لكل بند وسطر لكل دليل.`,
-    refH:'مراجع', refP:'مصادر من خارج الملحق يحسن أن تبقى بجانبه.',
+    refH:'مراجع', refP:'النص الرسمي، ومصادر من خارج الملحق يحسن أن تبقى بجانبه.',
+    decT:'القرار رقم (2) لسنة 2026 كما نشر في جريدة الكويت اليوم', decMeta:'الكويت اليوم، العدد 1785، 5 أبريل 2026، 12 صفحة',
+    decP:'مواد القرار التسع بالعربية وملحقه بالإنجليزية كما نشرت في الجريدة الرسمية، والملحق الإنجليزي هو النص الفني المعتمد بنص المادة السادسة، فإذا اختلف ما في الأداة عما في هذه الصفحات فالعبرة بها.',
+    decOpen:'افتح ملف PDF',
     cisT:'ورقة عمل ضوابط CIS الإصدار 8.1.2 باللغة العربية', cisMeta:'مركز أمن الإنترنت، يونيو 2026',
     cisP:'أعدها علي العنزي بدعم من مركز أمن الإنترنت ونشرها المركز، ولأن القسم الأول من الملحق يوائم هذه الضوابط مع ضوابط CIS الإصدار 8.1 للمجموعة الأولى ففي هذه الورقة ما تكمل به الجهة عملها على ضوابط CIS بالعربية.',
     cisOpen:'افتحها في موقع CIS',
@@ -2596,14 +2604,24 @@ function renderDocs(){
 }
 
 /*
- * Sources outside the Annex. The CIS worksheet sits here because Section 1 of
+ * The official text first, as printed in Kuwait Al Youm issue 1785, then the
+ * sources outside the Annex. The CIS worksheet sits here because Section 1 of
  * the Annex aligns the baseline with CIS Controls v8.1 IG1.
  */
+const GAZETTE_PDF = 'gazette/decision-2-2026.pdf';
 const CIS_AR = 'https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-2-worksheet-arabic';
 function renderRefs(){
   document.getElementById('refH').textContent = t('refH');
   document.getElementById('refP').textContent = t('refP');
   document.getElementById('refList').innerHTML = `<div class="doc">
+      <div class="doc-h">
+        <span class="doc-t" lang="${lang}">${esc(t('decT'))}</span>
+        <span class="doc-meta"><span>${esc(t('decMeta'))}</span></span>
+        <span class="doc-acts"><a class="btn" href="${GAZETTE_PDF}" target="_blank" rel="noopener" type="application/pdf">${t('decOpen')}</a></span>
+      </div>
+      <p class="doc-p">${esc(t('decP'))}</p>
+    </div>
+    <div class="doc">
       <div class="doc-h">
         <span class="doc-t" lang="${lang}">${esc(t('cisT'))}</span>
         <span class="doc-meta"><span>${esc(t('cisMeta'))}</span></span>

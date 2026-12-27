@@ -32,7 +32,7 @@ export const PHASES = [
   {
     id: 1,
     key: 'establish',
-    name: 'Establish',
+    name: 'Foundations',
     nameAr: 'التأسيس',
     monthsFromPublication: 6,
     blurb:
@@ -43,7 +43,7 @@ export const PHASES = [
   {
     id: 2,
     key: 'engineer',
-    name: 'Engineer',
+    name: 'Technical work',
     nameAr: 'التنفيذ التقني',
     monthsFromPublication: 13,
     blurb:
